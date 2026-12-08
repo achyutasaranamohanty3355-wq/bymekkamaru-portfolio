@@ -206,14 +206,13 @@ body{animation:pageSoftIn .55s cubic-bezier(.2,.7,.25,1) both}
 /* Android/touch animation hardening + restrained glitch */
 .spider-visual{transform-origin:50% 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,filter;isolation:isolate}
 .spider-visual svg{display:block;transform:translateZ(0);-webkit-transform:translateZ(0)}
-.spider-visual[data-action="backflip"]{animation:spiderFlip .9s cubic-bezier(.2,.8,.25,1) both}
-.spider-visual[data-action="swing"]{animation:spiderSwing 1.15s ease-in-out both}
-.spider-visual[data-action="sense"]{animation:spiderSense .95s ease-in-out both}
-.spider-visual[data-action="uppercut"]{animation:spiderUppercut .65s cubic-bezier(.2,.75,.25,1) both}
-.spider-visual[data-action="dance"]{animation:spiderDance 1.05s ease-in-out both}
-.spider-visual[data-action="miguel"]{filter:drop-shadow(0 0 24px rgba(239,68,68,.8));animation:spiderMiguel .85s ease-in-out both}
-.spider-visual[data-action="sense"]:after{content:'';position:absolute;inset:8%;border:2px solid rgba(121,168,255,.7);border-radius:50%;pointer-events:none;animation:senseRing .95s ease-out both}
-.spider-visual[data-action="miguel"] .spider-eye{fill:#ff334f}
+.hero-art[data-action="backflip"] .spider-visual{animation:spiderFlip .9s cubic-bezier(.2,.8,.25,1) both}
+.hero-art[data-action="swing"] .spider-visual{animation:spiderSwing 1.15s ease-in-out both}
+.hero-art[data-action="sense"] .spider-visual{animation:spiderSense .95s ease-in-out both}
+.hero-art[data-action="uppercut"] .spider-visual{animation:spiderUppercut .65s cubic-bezier(.2,.75,.25,1) both}
+.hero-art[data-action="dance"] .spider-visual{animation:spiderDance 1.05s ease-in-out both}
+.hero-art[data-action="miguel"] .spider-visual{filter:drop-shadow(0 0 24px rgba(239,68,68,.8));animation:spiderMiguel .85s ease-in-out both}
+.hero-art[data-action="miguel"] .spider-eye{fill:#ff334f}
 @keyframes spiderFlip{0%{transform:translate3d(0,0,0) rotateY(0) rotateZ(0)}55%{transform:translate3d(0,-18px,0) rotateY(210deg) rotateZ(10deg)}100%{transform:translate3d(0,0,0) rotateY(360deg) rotateZ(18deg)}}
 @keyframes spiderSwing{0%,100%{transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(24px,-18px,0) rotate(22deg)}70%{transform:translate3d(-18px,8px,0) rotate(-18deg)}}
 @keyframes spiderSense{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
