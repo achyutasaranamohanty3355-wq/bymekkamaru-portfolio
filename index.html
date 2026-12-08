@@ -289,6 +289,14 @@ spiderButtons.forEach(button=>button.addEventListener('click',()=>{
  spiderStage.dataset.action=action;
  spiderButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
  if(spiderStatus)spiderStatus.textContent=spiderLabels[action]+' / ACTIVATED';
+ if(reduce){
+  window.setTimeout(()=>{
+   if(spiderStage.dataset.action!==action)return;
+   spiderStage.removeAttribute('data-action');
+   spiderButtons.forEach(item=>item.setAttribute('aria-pressed','false'));
+   if(spiderStatus)spiderStatus.textContent=spiderLabels[action]+' / READY';
+  },1500);
+ }
 }));
 spiderVisual?.addEventListener('animationend',event=>{
  if(event.target!==spiderVisual||!spiderStage)return;
