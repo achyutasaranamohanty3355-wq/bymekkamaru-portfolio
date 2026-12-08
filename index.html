@@ -324,8 +324,8 @@ window.onYouTubeIframeAPIReady=function(){
     setMusicStatus('READY — TAP PLAY');
    },
    onStateChange:event=>{
-    if(event.data===YT.PlayerState.PLAYING)setMusicStatus('NOW PLAYING');
-    else if(event.data===YT.PlayerState.PAUSED)setMusicStatus('PAUSED');
+    if(event.data===YT.PlayerState.PLAYING){setMusicStatus('NOW PLAYING');playButton?.setAttribute('aria-pressed','true');pauseButton?.setAttribute('aria-pressed','false');}
+    else if(event.data===YT.PlayerState.PAUSED){setMusicStatus('PAUSED');playButton?.setAttribute('aria-pressed','false');pauseButton?.setAttribute('aria-pressed','true');}
     else if(event.data===YT.PlayerState.ENDED)setMusicStatus('TRACK ENDED');
     else if(event.data===YT.PlayerState.BUFFERING)setMusicStatus('BUFFERING…');
    },
@@ -338,6 +338,7 @@ ytApi.src='https://www.youtube.com/iframe_api';
 ytApi.async=true;
 ytApi.onerror=()=>{enableMusicControls(false);setMusicStatus('PLAYER BLOCKED — OPEN ON YOUTUBE',true);};
 document.head.appendChild(ytApi);
+window.setTimeout(()=>{if(!callingReady&&musicStatus?.textContent==='LOADING PLAYER…')setMusicStatus('PLAYER TAKING TOO LONG — OPEN ON YOUTUBE',true);},15000);
 playButton?.addEventListener('click',()=>{
  if(callingReady&&callingPlayer)callingPlayer.playVideo();
 });
