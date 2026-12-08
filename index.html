@@ -202,6 +202,39 @@ body{animation:pageSoftIn .55s cubic-bezier(.2,.7,.25,1) both}
 @media(max-width:900px){.spider-console{max-width:560px}.spider-visual{width:170px;height:170px}}
 @media(max-width:680px){.spider-console{margin:18px 0 0;padding:13px}.spider-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.spider-action{min-height:40px;font-size:9px}.spider-audio{grid-template-columns:1fr;gap:9px}.spider-audio-controls{justify-content:flex-start}.spider-volume{width:100px}.spider-visual{width:155px;height:155px}}
 @media(prefers-reduced-motion:reduce){.spider-visual,.hero-art[data-action] .spider-visual,.hero-art[data-action]:after{animation:none!important;transition:none!important}}
+
+/* Android/touch animation hardening + restrained glitch */
+.spider-visual{transform-origin:50% 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,filter;isolation:isolate}
+.spider-visual svg{display:block;transform:translateZ(0);-webkit-transform:translateZ(0)}
+.spider-visual[data-action="backflip"]{animation:spiderFlip .9s cubic-bezier(.2,.8,.25,1) both}
+.spider-visual[data-action="swing"]{animation:spiderSwing 1.15s ease-in-out both}
+.spider-visual[data-action="sense"]{animation:spiderSense .95s ease-in-out both}
+.spider-visual[data-action="uppercut"]{animation:spiderUppercut .65s cubic-bezier(.2,.75,.25,1) both}
+.spider-visual[data-action="dance"]{animation:spiderDance 1.05s ease-in-out both}
+.spider-visual[data-action="miguel"]{filter:drop-shadow(0 0 24px rgba(239,68,68,.8));animation:spiderMiguel .85s ease-in-out both}
+.spider-visual[data-action="sense"]:after{content:'';position:absolute;inset:8%;border:2px solid rgba(121,168,255,.7);border-radius:50%;pointer-events:none;animation:senseRing .95s ease-out both}
+.spider-visual[data-action="miguel"] .spider-eye{fill:#ff334f}
+@keyframes spiderFlip{0%{transform:translate3d(0,0,0) rotateY(0) rotateZ(0)}55%{transform:translate3d(0,-18px,0) rotateY(210deg) rotateZ(10deg)}100%{transform:translate3d(0,0,0) rotateY(360deg) rotateZ(18deg)}}
+@keyframes spiderSwing{0%,100%{transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(24px,-18px,0) rotate(22deg)}70%{transform:translate3d(-18px,8px,0) rotate(-18deg)}}
+@keyframes spiderSense{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@keyframes spiderUppercut{0%,100%{transform:translate3d(0,0,0) scale(1)}45%{transform:translate3d(0,-55px,0) scale(1.08)}}
+@keyframes spiderDance{0%,100%{transform:rotate(0) translate3d(0,0,0)}25%{transform:rotate(-14deg) translate3d(0,-10px,0)}50%{transform:rotate(14deg) translate3d(0,-2px,0)}75%{transform:rotate(-8deg) translate3d(0,-9px,0)}}
+@keyframes spiderMiguel{0%,100%{transform:scale(1)}50%{transform:scale(1.12);filter:brightness(1.3)}}
+@keyframes senseRing{0%{transform:scale(.82);opacity:.9}100%{transform:scale(1.65);opacity:0}}
+.spider-action,.spider-audio-controls button,.spider-volume{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.spider-action{user-select:none;-webkit-user-select:none}
+.spider-action:focus-visible,.spider-audio-controls button:focus-visible{outline:2px solid #79a8ff;outline-offset:3px}
+.spider-audio-controls button:disabled{opacity:.42;cursor:wait}
+.spider-music-status{display:block;margin-top:4px;color:#9aabc4;font:8px 'DM Mono',monospace;letter-spacing:.04em}
+.spider-open-track{display:none;color:#a9c8ff;font:9px 'DM Mono',monospace;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+.spider-open-track.is-visible{display:inline-block}
+.spider-player-frame{max-width:100%;aspect-ratio:1;touch-action:pan-y}
+.spider-player-frame iframe{display:block;max-width:100%;aspect-ratio:1}
+.hero h1,.section-head h2,.detailhero h1{position:relative;text-shadow:1px 0 rgba(239,68,68,.12),-1px 0 rgba(52,120,246,.14);animation:subtleHeadingGlitch 9s infinite}
+@keyframes subtleHeadingGlitch{0%,94%,96%,100%{text-shadow:1px 0 rgba(239,68,68,.12),-1px 0 rgba(52,120,246,.14);transform:translateX(0)}94.4%{text-shadow:2px 0 rgba(239,68,68,.38),-2px 0 rgba(52,120,246,.4);transform:translateX(1px)}95%{text-shadow:-2px 0 rgba(239,68,68,.25),2px 0 rgba(52,120,246,.3);transform:translateX(-1px)}}
+@media(hover:none),(pointer:coarse){.spider-action:hover,.spider-audio-controls button:hover{background:rgba(255,255,255,.04);border-color:rgba(195,215,255,.18)}.spider-action:active,.spider-audio-controls button:active{transform:scale(.97)}}
+@media(max-width:680px){.spider-player-frame{width:min(200px,100%);height:auto;min-height:200px}.spider-player-frame iframe{width:100%;height:200px}.spider-audio-controls{flex-wrap:wrap}.spider-volume{min-width:95px;min-height:28px}}
+@media(prefers-reduced-motion:reduce){.hero h1,.section-head h2,.detailhero h1{animation:none!important;text-shadow:none}.spider-visual,.spider-visual[data-action],.spider-visual[data-action]:after{animation:none!important;transition:none!important;will-change:auto}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
@@ -220,11 +253,11 @@ body{animation:pageSoftIn .55s cubic-bezier(.2,.7,.25,1) both}
  </div>
  <div class="spider-status" id="spiderStatus" aria-live="polite">SYSTEM READY — SELECT AN ACTION</div>
  <div class="spider-audio">
-  <div class="spider-track"><span class="spider-track-mark">♫</span><span><b>Calling — Theme Music</b><small>YOUTUBE AUDIO / USER-SUPPLIED LINK</small></span></div>
-  <div class="spider-audio-controls"><button type="button" id="spiderPlay" aria-label="Play Calling theme">▶</button><button type="button" id="spiderPause" aria-label="Pause Calling theme">Ⅱ</button><label class="sr-only" for="spiderVolume">Volume</label><input class="spider-volume" id="spiderVolume" type="range" min="0" max="100" value="55" aria-label="Music volume"></div>
+  <div class="spider-track"><span class="spider-track-mark">♫</span><span><b>Calling — Theme Music</b><small>YOUTUBE PLAYER / USER-SUPPLIED TRACK</small><small class="spider-music-status" id="spiderMusicStatus" aria-live="polite">LOADING PLAYER…</small><a class="spider-open-track" id="spiderOpenTrack" href="https://youtu.be/D5d5xinZI3E" target="_blank" rel="noopener noreferrer">Open track on YouTube ↗</a></span></div>
+  <div class="spider-audio-controls"><button type="button" id="spiderPlay" aria-label="Play Calling theme" disabled>▶</button><button type="button" id="spiderPause" aria-label="Pause Calling theme" disabled>Ⅱ</button><label class="sr-only" for="spiderVolume">Volume</label><input class="spider-volume" id="spiderVolume" type="range" min="0" max="100" value="55" aria-label="Calling theme volume"></div>
  </div>
  <div class="spider-player-frame" aria-label="Calling theme video player"><div id="callingPlayer"></div></div>
-</div></div><div class="hero-art reveal delay-2"><div class="orb"><div class="spider-visual" aria-label="Abstract animated spider emblem" role="img"><svg viewBox="0 0 220 220" aria-hidden="true"><path class="spider-leg" d="M91 91 54 61 28 69 15 53 M84 107 45 101 24 119 9 113 M88 126 52 151 30 148 17 168 M99 139 78 177 58 190 50 207 M129 91 166 61 192 69 205 53 M136 107 175 101 196 119 211 113 M132 126 168 151 190 148 203 168 M121 139 142 177 162 190 170 207"/><path class="spider-body" d="M110 62 C83 62 72 86 82 112 C87 126 98 139 110 145 C122 139 133 126 138 112 C148 86 137 62 110 62Z"/><path class="spider-body" d="M110 25 C91 25 83 43 89 59 C94 70 103 76 110 76 C117 76 126 70 131 59 C137 43 129 25 110 25Z"/><path class="spider-leg" d="M110 144 110 177"/><path class="spider-leg" d="M96 87 106 97 114 97 124 87"/><circle class="spider-eye" cx="101" cy="49" r="5"/><circle class="spider-eye" cx="119" cy="49" r="5"/></svg></div></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>DESIGNER PROFILE</span><b>Thoughtful by design.</b></div><div class="hero-art-caption"><span>DESIGNER PROFILE</span><b>Thoughtful by design.</b></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
+</div></div><div class="hero-art reveal delay-2"><div class="orb"><div class="spider-visual" aria-label="Abstract animated spider emblem" role="img"><svg viewBox="0 0 220 220" aria-hidden="true"><path class="spider-leg" d="M91 91 54 61 28 69 15 53 M84 107 45 101 24 119 9 113 M88 126 52 151 30 148 17 168 M99 139 78 177 58 190 50 207 M129 91 166 61 192 69 205 53 M136 107 175 101 196 119 211 113 M132 126 168 151 190 148 203 168 M121 139 142 177 162 190 170 207"/><path class="spider-body" d="M110 62 C83 62 72 86 82 112 C87 126 98 139 110 145 C122 139 133 126 138 112 C148 86 137 62 110 62Z"/><path class="spider-body" d="M110 25 C91 25 83 43 89 59 C94 70 103 76 110 76 C117 76 126 70 131 59 C137 43 129 25 110 25Z"/><path class="spider-leg" d="M110 144 110 177"/><path class="spider-leg" d="M96 87 106 97 114 97 124 87"/><circle class="spider-eye" cx="101" cy="49" r="5"/><circle class="spider-eye" cx="119" cy="49" r="5"/></svg></div></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>DESIGNER PROFILE</span><b>Thoughtful by design.</b></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">01 / SELECTED WORK</div><h2>Ideas into experiences.</h2></div><p>Three self-initiated product design projects exploring real-world needs, clearer journeys, and practical digital experiences.</p></div><div class="work-grid">
 <article class="project-card reveal" data-tilt><a class="card-visual-link" href="projects/worknexus.html" aria-label="Open WorkNexus case study"><div class="card-visual"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Find trusted local experts</b><div class="mini-metric">Home services</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>01 / SERVICE MARKETPLACE</span><span class="visual-index">CASE 001</span></div><div class="visual-title">WorkNexus</div><span class="visual-symbol">⌂</span></div></a><div class="card-body"><div class="card-kicker">PRODUCT DESIGN · DESKTOP + MOBILE</div><h3>WorkNexus India</h3><p class="card-goal">Make local home services more accessible, transparent, and trustworthy.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span><span class="tool">GOOGLE FORMS</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/worknexus.html">View case study <span>↗</span></a></div></div></article>
 <article class="project-card reveal delay-1" data-tilt><a class="card-visual-link" href="projects/agrisathi.html" aria-label="Open AgriSathi case study"><div class="card-visual agri"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Your farm, at a glance</b><div class="mini-metric">Farm dashboard</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>02 / SMART FARMING</span><span class="visual-index">CASE 002</span></div><div class="visual-title">AgriSathi</div><span class="visual-symbol">✳</span></div></a><div class="card-body"><div class="card-kicker">UI/UX DESIGN · ANDROID APP</div><h3>AgriSathi</h3><p class="card-goal">Bring useful farming information and everyday planning tools into one clearer experience.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/agrisathi.html">View case study <span>↗</span></a></div></div></article>
@@ -242,23 +275,76 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if('Intersec
 const sections=$$('main section[id]'),links=$$('#navLinks a[href^="#"]');if('IntersectionObserver'in window){const navIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>navIO.observe(s))}
 const glow=$('#cursorGlow');window.addEventListener('pointermove',e=>{glow.style.setProperty('--cx',e.clientX+'px');glow.style.setProperty('--cy',e.clientY+'px')},{passive:true});$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<900||reduce)return;const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%')})});
 
-/* Spider protocol actions and Calling theme player */
-const spiderArt=document.querySelector('.hero-art');
+/* Spider protocol actions — replay-safe on touch devices */
+const spiderVisual=document.querySelector('.spider-visual');
 const spiderButtons=[...document.querySelectorAll('[data-spider-action]')];
 const spiderStatus=document.getElementById('spiderStatus');
 const spiderLabels={backflip:'BACKFLIP SEQUENCE',swing:'WEB SWING ENGAGED',sense:'SPIDER-SENSE ACTIVATED',uppercut:'UPPERCUT COMBO',dance:'SPIDER DANCE MODE',miguel:'MIGUEL MODE — 2099'};
 spiderButtons.forEach(button=>button.addEventListener('click',()=>{
  const action=button.dataset.spiderAction;
- delete spiderArt.dataset.action;void spiderArt.offsetWidth;spiderArt.dataset.action=action;
+ if(!spiderVisual)return;
+ spiderVisual.removeAttribute('data-action');
+ void spiderVisual.offsetWidth;
+ spiderVisual.dataset.action=action;
  spiderButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
- if(spiderStatus)spiderStatus.textContent=spiderLabels[action]+' / COMPLETE';
+ if(spiderStatus)spiderStatus.textContent=spiderLabels[action]+' / ACTIVATED';
 }));
+spiderVisual?.addEventListener('animationend',event=>{
+ if(event.target!==spiderVisual)return;
+ if(spiderVisual.dataset.action!=='miguel')spiderVisual.removeAttribute('data-action');
+ if(spiderStatus)spiderStatus.textContent=(spiderStatus.textContent.split(' / ')[0]||'SPIDER ACTION')+' / READY';
+});
+/* YouTube IFrame API: playback begins only from a direct user tap. */
 let callingPlayer=null,callingReady=false;
+const musicStatus=document.getElementById('spiderMusicStatus');
+const playButton=document.getElementById('spiderPlay');
+const pauseButton=document.getElementById('spiderPause');
+const volumeControl=document.getElementById('spiderVolume');
+const openTrack=document.getElementById('spiderOpenTrack');
+function setMusicStatus(message,showFallback=false){
+ if(musicStatus)musicStatus.textContent=message;
+ if(openTrack)openTrack.classList.toggle('is-visible',showFallback);
+}
+function enableMusicControls(enabled){
+ if(playButton)playButton.disabled=!enabled;
+ if(pauseButton)pauseButton.disabled=!enabled;
+}
 window.onYouTubeIframeAPIReady=function(){
- callingPlayer=new YT.Player('callingPlayer',{height:'200',width:'200',videoId:'D5d5xinZI3E',playerVars:{playsinline:1,controls:0,rel:0,origin:location.origin},events:{onReady:()=>{callingReady=true;callingPlayer.setVolume(Number(document.getElementById('spiderVolume')?.value||55));}}});
+ if(!window.YT||!YT.Player){setMusicStatus('PLAYER UNAVAILABLE — USE YOUTUBE LINK',true);return;}
+ callingPlayer=new YT.Player('callingPlayer',{
+  height:'200',width:'200',videoId:'D5d5xinZI3E',
+  playerVars:{autoplay:0,controls:0,playsinline:1,rel:0,fs:0,iv_load_policy:3,modestbranding:1,origin:location.origin},
+  events:{
+   onReady:event=>{
+    callingReady=true;
+    enableMusicControls(true);
+    event.target.setVolume(Number(volumeControl?.value||55));
+    const frame=event.target.getIframe();
+    if(frame){frame.title='Calling theme music player';frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');}
+    setMusicStatus('READY — TAP PLAY');
+   },
+   onStateChange:event=>{
+    if(event.data===YT.PlayerState.PLAYING)setMusicStatus('NOW PLAYING');
+    else if(event.data===YT.PlayerState.PAUSED)setMusicStatus('PAUSED');
+    else if(event.data===YT.PlayerState.ENDED)setMusicStatus('TRACK ENDED');
+    else if(event.data===YT.PlayerState.BUFFERING)setMusicStatus('BUFFERING…');
+   },
+   onError:()=>{callingReady=false;enableMusicControls(false);setMusicStatus('EMBED UNAVAILABLE — OPEN ON YOUTUBE',true);}
+  }
+ });
 };
-const ytApi=document.createElement('script');ytApi.src='https://www.youtube.com/iframe_api';document.head.appendChild(ytApi);
-document.getElementById('spiderPlay')?.addEventListener('click',()=>{if(callingReady)callingPlayer.playVideo();else window.open('https://youtu.be/D5d5xinZI3E','_blank','noopener')});
-document.getElementById('spiderPause')?.addEventListener('click',()=>{if(callingReady)callingPlayer.pauseVideo()});
-document.getElementById('spiderVolume')?.addEventListener('input',event=>{if(callingReady)callingPlayer.setVolume(Number(event.target.value))});
+const ytApi=document.createElement('script');
+ytApi.src='https://www.youtube.com/iframe_api';
+ytApi.async=true;
+ytApi.onerror=()=>{enableMusicControls(false);setMusicStatus('PLAYER BLOCKED — OPEN ON YOUTUBE',true);};
+document.head.appendChild(ytApi);
+playButton?.addEventListener('click',()=>{
+ if(callingReady&&callingPlayer)callingPlayer.playVideo();
+});
+pauseButton?.addEventListener('click',()=>{
+ if(callingReady&&callingPlayer)callingPlayer.pauseVideo();
+});
+volumeControl?.addEventListener('input',event=>{
+ if(callingReady&&callingPlayer)callingPlayer.setVolume(Number(event.target.value));
+});
 </script></body></html>
