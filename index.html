@@ -234,6 +234,58 @@ body{animation:pageSoftIn .55s cubic-bezier(.2,.7,.25,1) both}
 @media(hover:none),(pointer:coarse){.spider-action:hover,.spider-audio-controls button:hover{background:rgba(255,255,255,.04);border-color:rgba(195,215,255,.18)}.spider-action:active,.spider-audio-controls button:active{transform:scale(.97)}}
 @media(max-width:680px){.spider-player-frame{width:min(200px,100%);height:auto;min-height:200px}.spider-player-frame iframe{width:100%;height:200px}.spider-audio-controls{flex-wrap:wrap}.spider-volume{min-width:95px;min-height:28px}}
 @media(prefers-reduced-motion:reduce){.hero h1,.section-head h2,.detailhero h1{animation:none!important;text-shadow:none}.spider-visual,.spider-visual[data-action],.spider-visual[data-action]:after{animation:none!important;transition:none!important;will-change:auto}}
+
+/* Full-site motion pass: restrained 3D depth, scroll choreography and responsive interaction. */
+:root{--motion-ease:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth}
+body{perspective:1200px}
+main{transform-style:preserve-3d}
+.section{position:relative;isolation:isolate}
+.section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.42;background:radial-gradient(ellipse at var(--section-x,78%) var(--section-y,10%),rgba(52,120,246,.075),transparent 48%)}
+.section:nth-of-type(even):before{background:radial-gradient(ellipse at var(--section-x,18%) var(--section-y,14%),rgba(239,68,68,.055),transparent 48%)}
+.section-head h2{position:relative;display:inline-block}
+.section-head h2:after{content:"";position:absolute;left:0;bottom:-10px;width:54px;height:2px;background:linear-gradient(90deg,var(--blue),var(--red));transform-origin:left;transform:scaleX(0);transition:transform .8s var(--motion-ease)}
+.section-head.reveal.in h2:after{transform:scaleX(1)}
+.hero{overflow:hidden}
+.hero-copy-wrap{transform-style:preserve-3d}
+.hero-copy-wrap .availability{box-shadow:0 0 0 0 rgba(85,214,163,.18);animation:availabilityPulse 3.8s ease-in-out infinite}
+@keyframes availabilityPulse{50%{box-shadow:0 0 0 7px rgba(85,214,163,0)}}
+.hero-art{transform-style:preserve-3d;transition:transform .45s var(--motion-ease)}
+.hero-art .orb{transform:translateZ(35px);transition:transform .7s var(--motion-ease),filter .7s}
+.hero-art:hover .orb{transform:translateZ(55px) scale(1.025);filter:drop-shadow(0 20px 30px rgba(52,120,246,.13))}
+.float-card{transform:translateZ(45px)}
+.project-card{transform-style:preserve-3d;will-change:transform}
+.project-card .card-visual{transform:translateZ(0);transition:transform .6s var(--motion-ease)}
+.project-card:hover .card-visual{transform:translateZ(12px)}
+.project-card .card-body{transform:translateZ(7px)}
+.project-card .visual-title{transition:letter-spacing .5s var(--motion-ease),transform .5s var(--motion-ease)}
+.project-card:hover .visual-title{letter-spacing:-.045em;transform:translateY(-3px)}
+.skill-panel,.contact-panel,.portrait-placeholder{transform-style:preserve-3d;transition:transform .55s var(--motion-ease),border-color .4s,box-shadow .4s}
+.skill-panel:hover{transform:translateY(-5px) rotateX(1deg);border-color:rgba(121,168,255,.35);box-shadow:0 18px 44px rgba(0,0,0,.2)}
+.contact-panel{position:relative;overflow:hidden}
+.contact-panel:after{content:"";position:absolute;inset:-60% auto -60% -25%;width:28%;transform:rotate(24deg) translateX(-180%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.055),transparent);pointer-events:none;transition:transform 1.1s var(--motion-ease)}
+.contact-panel:hover:after{transform:rotate(24deg) translateX(650%)}
+.btn.magnetic{position:relative;will-change:transform}
+.navlinks a{position:relative}
+.navlinks a:not(.nav-cta):before{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--blue2);transition:right .3s var(--motion-ease)}
+.navlinks a:not(.nav-cta):hover:before{right:0}
+.reveal{transition:opacity .85s var(--motion-ease),transform .85s var(--motion-ease),filter .85s var(--motion-ease);filter:blur(5px)}
+.reveal.in{filter:blur(0)}
+.spider-console{transform:translateZ(12px);box-shadow:0 20px 55px rgba(0,0,0,.2)}
+.cursor-glow{mix-blend-mode:screen;opacity:.8}
+@media(hover:hover) and (pointer:fine){.cursor-glow{background:radial-gradient(480px circle at var(--cx,50%) var(--cy,50%),rgba(52,120,246,.075),transparent 68%)}}
+@media(max-width:760px){
+ body{perspective:none}
+ .hero-art,.hero-art .orb,.project-card,.skill-panel,.contact-panel,.portrait-placeholder{transform:none!important}
+ .reveal{filter:none}
+ .section:before{opacity:.22}
+ .contact-panel:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .reveal{filter:none}
+}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
@@ -359,5 +411,39 @@ pauseButton?.addEventListener('click',()=>{
 });
 volumeControl?.addEventListener('input',event=>{
  if(callingReady&&callingPlayer)callingPlayer.setVolume(Number(event.target.value));
+});
+
+/* Site-wide pointer depth and gentle magnetic response. Disabled for touch/reduced-motion. */
+const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(finePointer&&!reduce){
+ const heroArt=document.querySelector('.hero-art');
+ heroArt?.addEventListener('pointermove',e=>{
+  const r=heroArt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  heroArt.style.transform='perspective(900px) rotateY('+(x*5)+'deg) rotateX('+(-y*4)+'deg)';
+ });
+ heroArt?.addEventListener('pointerleave',()=>heroArt.style.transform='');
+ document.querySelectorAll('.magnetic').forEach(el=>{
+  el.addEventListener('pointermove',e=>{
+   const r=el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+   el.style.transform='translate('+x*.09+'px,'+y*.13+'px) translateY(-2px)';
+  });
+  el.addEventListener('pointerleave',()=>el.style.transform='');
+ });
+}
+/* Let each section carry a subtle cursor-following light, without affecting layout. */
+document.querySelectorAll('main .section').forEach(section=>{
+ section.addEventListener('pointermove',e=>{
+  if(!finePointer||reduce)return;
+  const r=section.getBoundingClientRect();
+  section.style.setProperty('--section-x',((e.clientX-r.left)/r.width*100)+'%');
+  section.style.setProperty('--section-y',((e.clientY-r.top)/r.height*100)+'%');
+ },{passive:true});
+});
+/* Small title glitch accent on hover/focus, preserving the actual readable heading. */
+document.querySelectorAll('.section-head h2,.hero h1').forEach(heading=>{
+ heading.addEventListener('pointerenter',()=>heading.classList.add('glitch-active'));
+ heading.addEventListener('pointerleave',()=>heading.classList.remove('glitch-active'));
+ heading.addEventListener('focus',()=>heading.classList.add('glitch-active'));
+ heading.addEventListener('blur',()=>heading.classList.remove('glitch-active'));
 });
 </script></body></html>
