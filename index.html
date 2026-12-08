@@ -292,7 +292,10 @@ spiderButtons.forEach(button=>button.addEventListener('click',()=>{
 }));
 spiderVisual?.addEventListener('animationend',event=>{
  if(event.target!==spiderVisual||!spiderStage)return;
- if(spiderStage.dataset.action!=='miguel')spiderStage.removeAttribute('data-action');
+ if(spiderStage.dataset.action!=='miguel'){
+  spiderStage.removeAttribute('data-action');
+  spiderButtons.forEach(button=>button.setAttribute('aria-pressed','false'));
+ }
  if(spiderStatus)spiderStatus.textContent=(spiderStatus.textContent.split(' / ')[0]||'SPIDER ACTION')+' / READY';
 });
 /* YouTube IFrame API: playback begins only from a direct user tap. */
