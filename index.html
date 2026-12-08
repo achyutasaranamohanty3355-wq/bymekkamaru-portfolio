@@ -275,23 +275,25 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if('Intersec
 const sections=$$('main section[id]'),links=$$('#navLinks a[href^="#"]');if('IntersectionObserver'in window){const navIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>navIO.observe(s))}
 const glow=$('#cursorGlow');window.addEventListener('pointermove',e=>{glow.style.setProperty('--cx',e.clientX+'px');glow.style.setProperty('--cy',e.clientY+'px')},{passive:true});$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<900||reduce)return;const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%')})});
 
-/* Spider protocol actions — replay-safe on touch devices */
+/* Spider protocol actions — replay-safe on touch devices.
+   CSS animation states live on .hero-art, so keep the state on that stage. */
+const spiderStage=document.querySelector('.hero-art');
 const spiderVisual=document.querySelector('.spider-visual');
 const spiderButtons=[...document.querySelectorAll('[data-spider-action]')];
 const spiderStatus=document.getElementById('spiderStatus');
 const spiderLabels={backflip:'BACKFLIP SEQUENCE',swing:'WEB SWING ENGAGED',sense:'SPIDER-SENSE ACTIVATED',uppercut:'UPPERCUT COMBO',dance:'SPIDER DANCE MODE',miguel:'MIGUEL MODE — 2099'};
 spiderButtons.forEach(button=>button.addEventListener('click',()=>{
  const action=button.dataset.spiderAction;
- if(!spiderVisual)return;
- spiderVisual.removeAttribute('data-action');
+ if(!spiderVisual||!spiderStage)return;
+ spiderStage.removeAttribute('data-action');
  void spiderVisual.offsetWidth;
- spiderVisual.dataset.action=action;
+ spiderStage.dataset.action=action;
  spiderButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
  if(spiderStatus)spiderStatus.textContent=spiderLabels[action]+' / ACTIVATED';
 }));
 spiderVisual?.addEventListener('animationend',event=>{
- if(event.target!==spiderVisual)return;
- if(spiderVisual.dataset.action!=='miguel')spiderVisual.removeAttribute('data-action');
+ if(event.target!==spiderVisual||!spiderStage)return;
+ if(spiderStage.dataset.action!=='miguel')spiderStage.removeAttribute('data-action');
  if(spiderStatus)spiderStatus.textContent=(spiderStatus.textContent.split(' / ')[0]||'SPIDER ACTION')+' / READY';
 });
 /* YouTube IFrame API: playback begins only from a direct user tap. */
