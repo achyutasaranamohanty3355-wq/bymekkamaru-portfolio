@@ -434,8 +434,8 @@ main{transform-style:preserve-3d}
   .contact-panel:before{right:-180px;opacity:.55}
 }
 @keyframes heroIdleMobile{
-  0%,100%{transform:scale(.9) rotateY(-12deg) translateY(0)}
-  50%{transform:scale(.9) rotateY(10deg) translateY(-7px)}
+  0%,100%{transform:scale(.9) rotateY(calc(-12deg + var(--drag-turn,0deg))) translateY(0)}
+  50%{transform:scale(.9) rotateY(calc(10deg + var(--drag-turn,0deg))) translateY(-7px)}
 }
 @media(max-width:420px){
   .hero-art{min-height:405px}
