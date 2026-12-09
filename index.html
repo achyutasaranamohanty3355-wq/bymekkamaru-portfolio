@@ -574,11 +574,11 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 @media(prefers-reduced-motion:reduce){.spider-figure{animation:none!important}}
 
 /* Compact header audio control, matching the reference's sound toggle. */
-.header-sound-toggle{width:38px;height:38px;flex:0 0 38px;margin-left:14px;border:1px solid rgba(195,215,255,.18);border-radius:12px;background:rgba(255,255,255,.045);color:#dce8ff;font-size:17px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.navlinks{order:2}.header-sound-toggle{order:3;width:38px;height:38px;flex:0 0 38px;margin-left:14px;border:1px solid rgba(195,215,255,.18);border-radius:12px;background:rgba(255,255,255,.045);color:#dce8ff;font-size:17px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .header-sound-toggle:hover,.header-sound-toggle[aria-pressed="true"]{border-color:rgba(121,168,255,.55);background:rgba(52,120,246,.16)}
 .header-sound-toggle:disabled{opacity:.42;cursor:wait}
 .header-sound-toggle:focus-visible{outline:2px solid #8eb7ff;outline-offset:3px}
-@media(max-width:680px){.header-sound-toggle{margin-left:auto;margin-right:8px;width:40px;height:40px;flex-basis:40px}.menu-toggle{margin-left:0}}
+@media(max-width:680px){.navlinks{order:2}.header-sound-toggle{order:3;margin-left:auto;margin-right:8px;width:40px;height:40px;flex-basis:40px}.menu-toggle{margin-left:0}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
