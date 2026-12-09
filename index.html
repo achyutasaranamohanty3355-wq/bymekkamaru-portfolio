@@ -554,6 +554,10 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
  .project-card,.mini-panel,.mini-side span{will-change:auto;transition:none}
 }
 
+
+/* Mobile ergonomics: comfortable touch targets without changing the desktop composition. */
+@media(max-width:680px){.menu-toggle{width:44px;height:44px}.spider-action{min-height:44px;padding:9px 6px}.spider-audio-controls{gap:6px}.spider-audio-controls button{width:40px;height:40px;flex:0 0 40px}.spider-volume{width:clamp(48px,16vw,68px);min-height:28px}}
+@media(max-width:360px){.spider-audio{grid-template-columns:minmax(0,1fr)}.spider-audio-controls{justify-content:flex-end}.spider-actions{gap:6px}.spider-action{font-size:9px}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
