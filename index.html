@@ -522,6 +522,38 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 @keyframes accordionIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.skill-accordion .skill-list{animation:none}.skill-accordion summary:after{transition:none}}
 
+
+/* Project gallery: subtle living interface previews and clearer touch feedback */
+.work-grid{align-items:stretch}
+.project-card{will-change:transform}
+.project-card:focus-within{border-color:rgba(121,168,255,.62);box-shadow:0 0 0 3px rgba(52,120,246,.1),0 18px 48px rgba(0,0,0,.25)}
+.card-visual{isolation:isolate}
+.card-visual:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.08) 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.project-card:hover .card-visual:before,.project-card:focus-within .card-visual:before{transform:translateX(120%)}
+.mini-ui{animation:previewFloat 6s ease-in-out infinite;transform-origin:50% 50%}
+.project-card:nth-child(2) .mini-ui{animation-delay:-2s}
+.project-card:nth-child(3) .mini-ui{animation-delay:-4s}
+.mini-panel{position:relative;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s}
+.mini-panel:after{content:"";position:absolute;left:0;right:0;top:-45%;height:30%;background:linear-gradient(transparent,rgba(255,255,255,.13),transparent);transform:skewY(-12deg);animation:previewScan 5.5s ease-in-out infinite}
+.project-card:hover .mini-panel{transform:translateY(-5px) rotateX(4deg);box-shadow:0 18px 40px rgba(0,0,0,.38)}
+.mini-side span{transition:transform .3s,background .3s}
+.project-card:hover .mini-side span:nth-child(odd){transform:translateX(4px);background:rgba(121,168,255,.15)}
+.project-card:hover .mini-side span:nth-child(even){transform:translateX(-3px)}
+.card-bottom .card-link{transition:gap .25s,color .25s}
+.card-bottom .card-link:hover{gap:12px;color:#dbeaff}
+@keyframes previewFloat{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-7px) rotate(.5deg)}}
+@keyframes previewScan{0%,65%,100%{top:-45%;opacity:0}72%{opacity:1}92%{top:120%;opacity:0}}
+@media(max-width:680px){
+ .project-card:hover{transform:none}
+ .project-card:hover .mini-panel{transform:none}
+ .mini-ui{animation-duration:8s}
+}
+@media(prefers-reduced-motion:reduce){
+ .mini-ui,.mini-panel:after{animation:none!important}
+ .card-visual:before{transition:none}
+ .project-card,.mini-panel,.mini-side span{will-change:auto;transition:none}
+}
+
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
