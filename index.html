@@ -333,6 +333,123 @@ main{transform-style:preserve-3d}
 @media(max-width:680px){.spider-visual{width:178px;height:260px}.spider-figure{transform:scale(.86) rotateY(-17deg)}.hero-art .orb{width:220px}}
 @media(prefers-reduced-motion:reduce){.spider-figure{animation:none!important;transition:none!important}}
 
+
+
+/* byAchyuta visual pass — dimensional suit finish, web atmosphere and mobile stability */
+:root{--motion-ease:cubic-bezier(.18,.72,.22,1)}
+.hero-art{
+  perspective:1100px;
+  background:
+    radial-gradient(ellipse at 50% 74%,rgba(239,68,68,.13),transparent 38%),
+    radial-gradient(ellipse at 50% 40%,rgba(52,120,246,.2),transparent 58%),
+    linear-gradient(145deg,rgba(19,28,45,.78),rgba(7,11,19,.72));
+}
+.hero-art:after{
+  content:"";position:absolute;z-index:0;left:50%;bottom:54px;width:250px;height:42px;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse,rgba(65,132,255,.28),rgba(239,68,68,.12) 42%,transparent 72%);
+  filter:blur(13px);pointer-events:none;
+}
+.hero-art .orb{z-index:1;transform:translateZ(0)}
+.spider-visual{z-index:4;filter:drop-shadow(0 22px 25px rgba(0,0,0,.48)) drop-shadow(0 0 24px rgba(52,120,246,.24))}
+.spider-figure{animation:heroIdle 5.4s ease-in-out infinite;transform-origin:50% 80%}
+.spider-head{
+  background:
+    repeating-linear-gradient(0deg,transparent 0 10px,rgba(255,255,255,.055) 10.5px 11px),
+    linear-gradient(112deg,#641b2a 0%,#d9364a 23%,#172b49 49%,#07111f 76%,#314b70 100%);
+  box-shadow:inset 9px 0 14px rgba(255,255,255,.17),inset -10px -7px 16px rgba(0,0,0,.72),0 0 25px rgba(239,68,68,.18);
+}
+.visor{background:linear-gradient(90deg,#fff 0%,#c8e5ff 48%,#ef4444 100%);filter:drop-shadow(0 0 8px rgba(190,225,255,.85))}
+.spider-torso{
+  background:
+    repeating-linear-gradient(0deg,transparent 0 13px,rgba(210,230,255,.07) 13.5px 14px),
+    repeating-linear-gradient(90deg,transparent 0 13px,rgba(210,230,255,.055) 13.5px 14px),
+    linear-gradient(100deg,#711d31 0%,#d33248 20%,#182b49 43%,#08111e 73%,#344e72 100%);
+  box-shadow:inset 11px 0 17px rgba(255,255,255,.16),inset -13px 0 18px rgba(0,0,0,.66),0 0 16px rgba(239,68,68,.12);
+}
+.spider-torso:after{
+  content:"";position:absolute;inset:9px 13px 16px;opacity:.48;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(221,239,255,.38) 0deg 1deg,transparent 1.4deg 30deg);
+  mask-image:radial-gradient(ellipse at center,black 0 64%,transparent 68%);
+}
+.spider-shoulder,.spider-arm i,.spider-arm b,.spider-leg i,.spider-leg b,.spider-boot{
+  background:linear-gradient(105deg,#101c30 0%,#3b5577 35%,#8f2539 58%,#17243a 78%,#080e18 100%);
+  box-shadow:inset 4px 0 8px rgba(255,255,255,.12),inset -5px -4px 9px rgba(0,0,0,.45);
+}
+.spider-waist{background:linear-gradient(90deg,#101b2c,#9b2a40 30%,#293f60 62%,#0b1422)}
+.spider-web-cape{
+  opacity:.72;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 12px,rgba(239,68,68,.24) 12.5px 13px),
+    repeating-linear-gradient(90deg,transparent 0 12px,rgba(121,168,255,.2) 12.5px 13px),
+    linear-gradient(135deg,rgba(239,68,68,.3),rgba(35,80,140,.25));
+  filter:drop-shadow(0 0 9px rgba(239,68,68,.12));
+}
+.spider-figure:before{
+  content:"";position:absolute;z-index:10;top:85px;left:50%;width:2px;height:92px;
+  transform:translateX(-50%) translateZ(25px);
+  background:linear-gradient(transparent,rgba(255,255,255,.6),rgba(239,68,68,.8),transparent);
+  opacity:.5;filter:blur(.3px);
+}
+.hero-art .hero-profile-label{z-index:8}
+.hero-art-caption{z-index:7}
+.spider-console{position:relative;z-index:6}
+.project-card{transform-style:preserve-3d}
+.project-card:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;
+  background:linear-gradient(135deg,rgba(121,168,255,.5),transparent 35%,rgba(239,68,68,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .35s;
+}
+.project-card:hover:after{opacity:1}
+.contact-panel{
+  isolation:isolate;
+  background:
+    radial-gradient(circle at 86% 18%,rgba(239,68,68,.16),transparent 28%),
+    radial-gradient(ellipse at 8% 0%,rgba(52,120,246,.2),transparent 55%),
+    linear-gradient(135deg,rgba(21,30,48,.92),rgba(9,14,24,.92));
+}
+.contact-panel:before{
+  content:"";position:absolute;z-index:-1;right:-95px;top:50%;width:300px;height:300px;
+  transform:translateY(-50%);border:1px solid rgba(239,68,68,.17);border-radius:50%;
+  box-shadow:0 0 0 18px rgba(239,68,68,.025),0 0 0 38px rgba(52,120,246,.025),inset 0 0 60px rgba(239,68,68,.08);
+  pointer-events:none;
+}
+@media(max-width:760px){
+  .hero-art{min-height:440px;padding:12px;overflow:hidden}
+  .hero-art .orb{width:min(260px,72vw)}
+  .spider-visual{width:190px;height:275px}
+  .spider-figure{transform:scale(.9) rotateY(-12deg);animation:heroIdleMobile 6s ease-in-out infinite}
+  .hero-art-caption{left:15px;right:15px;bottom:15px;padding:11px 12px}
+  .hero-art-caption b{font-size:11px}
+  .float-card{font-size:8px;padding:8px 10px}
+  .float-a{right:12px;top:18px}.float-b{left:12px;bottom:82px}.float-c{right:12px;bottom:82px}
+  .spider-console{margin-top:14px}
+  .spider-player-frame{width:160px;height:90px}
+  .spider-player-frame iframe{width:160px;height:90px}
+  .spider-audio{grid-template-columns:minmax(0,1fr) auto}
+  .spider-volume{width:74px}
+  .project-card:first-child,.project-card:nth-child(2),.project-card:nth-child(3){grid-column:1/-1}
+  .project-card:first-child .card-visual{height:220px}
+  .contact-panel:before{right:-180px;opacity:.55}
+}
+@keyframes heroIdleMobile{
+  0%,100%{transform:scale(.9) rotateY(-12deg) translateY(0)}
+  50%{transform:scale(.9) rotateY(10deg) translateY(-7px)}
+}
+@media(max-width:420px){
+  .hero-art{min-height:405px}
+  .hero-art-caption{align-items:flex-start;flex-direction:column;gap:3px}
+  .spider-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spider-audio{grid-template-columns:1fr}
+  .spider-audio-controls{width:100%}
+  .spider-volume{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .spider-figure,.hero-art:after{animation:none!important}
+  .project-card:after{transition:none}
+}
+
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
