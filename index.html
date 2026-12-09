@@ -558,6 +558,20 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 /* Mobile ergonomics: comfortable touch targets without changing the desktop composition. */
 @media(max-width:680px){.menu-toggle{width:44px;height:44px}.spider-action{min-height:44px;padding:9px 6px}.spider-audio-controls{gap:6px}.spider-audio-controls button{width:40px;height:40px;flex:0 0 40px}.spider-volume{width:clamp(48px,16vw,68px);min-height:28px}}
 @media(max-width:360px){.spider-audio{grid-template-columns:minmax(0,1fr)}.spider-audio-controls{justify-content:flex-end}.spider-actions{gap:6px}.spider-action{font-size:9px}}
+
+/* Reference-inspired character stage: illuminated turntable + direct swipe rotation. */
+.spider-visual{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.spider-visual:active{cursor:grabbing}
+.spider-figure{--drag-turn:0deg}
+@keyframes heroIdle{0%,100%{transform:rotateY(calc(-17deg + var(--drag-turn))) rotateX(3deg) translateY(0)}50%{transform:rotateY(calc(8deg + var(--drag-turn))) rotateX(-2deg) translateY(-8px)}}
+.spider-pedestal{position:absolute;z-index:2;left:50%;bottom:25px;width:220px;height:28px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 34%,rgba(91,150,255,.38),rgba(18,31,54,.95) 48%,#070b13 72%);border:1px solid rgba(143,185,255,.48);box-shadow:0 15px 24px rgba(0,0,0,.5),0 0 25px rgba(52,120,246,.22),inset 0 3px 7px rgba(255,255,255,.18)}
+.spider-pedestal:before{content:"";position:absolute;inset:4px 14px 10px;border-radius:50%;border:1px solid rgba(239,68,68,.52);box-shadow:0 0 12px rgba(239,68,68,.2)}
+.spider-pedestal:after{content:"";position:absolute;left:16%;right:16%;bottom:-8px;height:9px;border-radius:50%;background:rgba(0,0,0,.7);filter:blur(5px)}
+.spider-swipe-hint{position:absolute;z-index:4;left:50%;bottom:74px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(195,215,255,.16);border-radius:99px;background:rgba(8,13,22,.72);backdrop-filter:blur(12px);color:#a9c8ff;font:9px 'DM Mono',monospace;letter-spacing:.12em;white-space:nowrap;pointer-events:none}
+.spider-swipe-hint span{color:#c9d5e9}
+.spider-visual:focus-visible{outline:2px solid #8eb7ff;outline-offset:8px;border-radius:22px}
+@media(max-width:680px){.spider-pedestal{width:min(210px,66vw);bottom:22px}.spider-swipe-hint{bottom:65px;font-size:8px}.hero-art-caption{display:none}}
+@media(prefers-reduced-motion:reduce){.spider-figure{animation:none!important}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
@@ -590,7 +604,7 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
   <div class="spider-boot boot-left"></div><div class="spider-boot boot-right"></div>
   <div class="spider-web-cape"></div>
  </div>
-</div></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>DESIGNER PROFILE</span><b>Thoughtful by design.</b></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
+</div><div class="spider-pedestal" aria-hidden="true"></div></div><div class="spider-swipe-hint">↔ <span>SWIPE TO ROTATE</span></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>DESIGNER PROFILE</span><b>Thoughtful by design.</b></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">01 / SELECTED WORK</div><h2>Ideas into experiences.</h2></div><p>Three self-initiated product design projects exploring real-world needs, clearer journeys, and practical digital experiences.</p></div><div class="work-grid">
 <article class="project-card reveal" data-tilt><a class="card-visual-link" href="projects/worknexus.html" aria-label="Open WorkNexus case study"><div class="card-visual"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Find trusted local experts</b><div class="mini-metric">Home services</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>01 / SERVICE MARKETPLACE</span><span class="visual-index">CASE 001</span></div><div class="visual-title">WorkNexus</div><span class="visual-symbol">⌂</span></div></a><div class="card-body"><div class="card-kicker">PRODUCT DESIGN · DESKTOP + MOBILE</div><h3>WorkNexus India</h3><p class="card-goal">Make local home services more accessible, transparent, and trustworthy.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span><span class="tool">GOOGLE FORMS</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/worknexus.html">View case study <span>↗</span></a></div></div></article>
 <article class="project-card reveal delay-1" data-tilt><a class="card-visual-link" href="projects/agrisathi.html" aria-label="Open AgriSathi case study"><div class="card-visual agri"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Your farm, at a glance</b><div class="mini-metric">Farm dashboard</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>02 / SMART FARMING</span><span class="visual-index">CASE 002</span></div><div class="visual-title">AgriSathi</div><span class="visual-symbol">✳</span></div></a><div class="card-body"><div class="card-kicker">UI/UX DESIGN · ANDROID APP</div><h3>AgriSathi</h3><p class="card-goal">Bring useful farming information and everyday planning tools into one clearer experience.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/agrisathi.html">View case study <span>↗</span></a></div></div></article>
@@ -655,6 +669,44 @@ spiderVisual?.addEventListener('animationend',event=>{
  }
  if(spiderStatus)spiderStatus.textContent=(spiderStatus.textContent.split(' / ')[0]||'SPIDER ACTION')+' / READY';
 });
+
+/* Accessible pointer/touch and keyboard rotation for the hero character. */
+const spiderFigure=document.querySelector('.spider-figure');
+if(spiderVisual&&spiderFigure){
+ let turn=0,startX=0,startTurn=0,dragging=false;
+ const applyTurn=()=>spiderFigure.style.setProperty('--drag-turn',turn+'deg');
+ spiderVisual.setAttribute('tabindex','0');
+ spiderVisual.setAttribute('role','group');
+ spiderVisual.setAttribute('aria-label','Interactive spider-tech character. Swipe or drag horizontally to rotate; use left and right arrow keys.');
+ spiderVisual.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='mouse'&&event.button!==0)return;
+  dragging=true;startX=event.clientX;startTurn=turn;
+  spiderFigure.style.animationPlayState='paused';
+  try{spiderVisual.setPointerCapture(event.pointerId)}catch(_){}
+ });
+ spiderVisual.addEventListener('pointermove',event=>{
+  if(!dragging)return;
+  turn=Math.max(-160,Math.min(160,startTurn+(event.clientX-startX)*.85));
+  applyTurn();
+ });
+ const finishRotation=()=>{
+  if(!dragging)return;
+  dragging=false;
+  spiderFigure.style.animationPlayState='';
+  if(spiderStatus)spiderStatus.textContent='CHARACTER ROTATED / READY';
+ };
+ spiderVisual.addEventListener('pointerup',finishRotation);
+ spiderVisual.addEventListener('pointercancel',finishRotation);
+ spiderVisual.addEventListener('lostpointercapture',finishRotation);
+ spiderVisual.addEventListener('keydown',event=>{
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+  event.preventDefault();
+  turn=Math.max(-160,Math.min(160,turn+(event.key==='ArrowRight'?18:-18)));
+  applyTurn();
+  if(spiderStatus)spiderStatus.textContent='CHARACTER ROTATED / READY';
+ });
+}
+
 /* YouTube IFrame API: playback begins only from a direct user tap. */
 let callingPlayer=null,callingReady=false;
 const musicStatus=document.getElementById('spiderMusicStatus');
