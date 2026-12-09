@@ -286,6 +286,53 @@ main{transform-style:preserve-3d}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .reveal{filter:none}
 }
+
+/* Original CSS-built 3D spider-tech hero. No external model or copyrighted character assets. */
+.spider-visual{width:210px;height:300px;display:grid;place-items:center;perspective:850px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.4));}
+.spider-figure{position:relative;width:166px;height:270px;transform-style:preserve-3d;transform:rotateY(-17deg) rotateX(3deg);animation:heroIdle 4.8s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(65,135,255,.22))}
+.spider-back-glow{position:absolute;inset:24px 24px 4px;border-radius:48%;background:radial-gradient(ellipse,rgba(51,126,255,.27),rgba(239,68,68,.1) 48%,transparent 72%);filter:blur(12px);transform:translateZ(-20px)}
+.spider-head{position:absolute;z-index:8;left:49px;top:4px;width:70px;height:83px;border-radius:48% 48% 43% 43%;background:linear-gradient(115deg,#17253d 0%,#526987 25%,#17243a 48%,#080e19 100%);border:1px solid rgba(180,211,255,.65);box-shadow:inset 8px 0 13px rgba(255,255,255,.14),inset -9px -5px 14px rgba(0,0,0,.7),0 0 22px rgba(64,133,255,.22);transform:translateZ(19px)}
+.spider-head:before{content:"";position:absolute;left:10px;right:10px;top:8px;height:28px;border-radius:50% 50% 38% 38%;border-top:1px solid rgba(255,255,255,.25);background:linear-gradient(120deg,rgba(255,255,255,.13),transparent 60%)}
+.visor{position:absolute;top:38px;width:23px;height:10px;background:linear-gradient(90deg,#ffb2b6,#ef4444 55%,#9d172d);clip-path:polygon(0 0,100% 25%,78% 100%,18% 78%);filter:drop-shadow(0 0 7px #ef4444)}
+.visor-left{left:9px;transform:rotate(8deg)}.visor-right{right:9px;transform:scaleX(-1) rotate(8deg)}
+.helmet-mark{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:700 10px 'Space Grotesk',sans-serif;color:#9fc6ff;opacity:.8}
+.spider-neck{position:absolute;z-index:5;top:73px;left:73px;width:24px;height:24px;background:linear-gradient(90deg,#101b2c,#536984,#101827);transform:translateZ(9px)}
+.spider-torso{position:absolute;z-index:6;top:83px;left:37px;width:91px;height:112px;clip-path:polygon(17% 0,83% 0,100% 18%,87% 88%,67% 100%,33% 100%,13% 88%,0 18%);background:linear-gradient(100deg,#111a2a 0%,#46617f 23%,#172943 48%,#090f1c 78%,#293b54 100%);border:1px solid rgba(169,205,255,.5);box-shadow:inset 10px 0 16px rgba(255,255,255,.13),inset -12px 0 16px rgba(0,0,0,.6);transform:translateZ(13px)}
+.spider-torso:before{content:"";position:absolute;inset:8px 12px 15px;border:1px solid rgba(166,204,255,.35);clip-path:polygon(50% 0,100% 24%,80% 100%,20% 100%,0 24%);background:linear-gradient(145deg,rgba(78,133,199,.22),rgba(7,12,22,.4))}
+.chest-core{position:absolute;z-index:2;left:0;right:0;top:34px;text-align:center;color:#ff727a;font-size:25px;text-shadow:0 0 8px #ef4444,0 0 20px rgba(239,68,68,.7)}
+.chest-line{position:absolute;left:50%;top:12px;width:1px;height:82px;background:linear-gradient(transparent,rgba(172,210,255,.55),transparent)}
+.spider-shoulder{position:absolute;z-index:7;top:86px;width:40px;height:37px;border-radius:42%;background:linear-gradient(135deg,#68829d,#17243a 60%,#090f1a);border:1px solid rgba(169,205,255,.42);transform:translateZ(17px)}
+.shoulder-left{left:16px;transform:translateZ(17px) rotate(-18deg)}.shoulder-right{right:16px;transform:translateZ(17px) rotate(18deg)}
+.spider-arm{position:absolute;z-index:4;top:105px;width:34px;height:104px;transform-style:preserve-3d}
+.spider-arm i{position:absolute;top:0;left:5px;width:25px;height:57px;border-radius:14px;background:linear-gradient(90deg,#0b1321,#536b87 45%,#14243a 75%,#080e18);border:1px solid rgba(166,202,255,.42);box-shadow:inset 4px 0 7px rgba(255,255,255,.13)}
+.spider-arm b{position:absolute;top:48px;left:8px;width:21px;height:55px;border-radius:12px;background:linear-gradient(90deg,#0b1321,#334e6c 45%,#0b1422);border:1px solid rgba(166,202,255,.35);transform:rotate(-7deg)}
+.arm-left{left:7px;transform:rotate(19deg) translateZ(6px)}.arm-right{right:5px;transform:rotate(-19deg) translateZ(6px)}
+.spider-arm:after{content:"";position:absolute;bottom:-3px;left:8px;width:20px;height:19px;border-radius:40%;background:linear-gradient(135deg,#7189a4,#17243a);border:1px solid rgba(169,205,255,.4)}
+.spider-waist{position:absolute;z-index:7;top:181px;left:51px;width:63px;height:26px;border-radius:8px 8px 14px 14px;background:linear-gradient(90deg,#101a2b,#526b86,#101827);border:1px solid rgba(169,205,255,.4);transform:translateZ(15px)}
+.spider-leg{position:absolute;z-index:3;top:193px;width:42px;height:73px;transform-style:preserve-3d}
+.spider-leg i{position:absolute;top:0;left:7px;width:28px;height:43px;border-radius:13px;background:linear-gradient(90deg,#0a1321,#536d89 43%,#17263c 78%,#080e18);border:1px solid rgba(169,205,255,.42)}
+.spider-leg b{position:absolute;top:37px;left:10px;width:24px;height:35px;border-radius:10px;background:linear-gradient(90deg,#0a1321,#425a75 48%,#0b1421);border:1px solid rgba(169,205,255,.4)}
+.leg-left{left:37px;transform:rotate(5deg) translateZ(11px)}.leg-right{right:35px;transform:rotate(-5deg) translateZ(11px)}
+.spider-boot{position:absolute;z-index:5;top:250px;width:39px;height:17px;border-radius:7px 13px 7px 7px;background:linear-gradient(90deg,#080d17,#405a78,#0b1421);border:1px solid rgba(169,205,255,.45)}
+.boot-left{left:34px;transform:rotate(7deg) translateZ(14px)}.boot-right{right:30px;transform:rotate(-7deg) translateZ(14px)}
+.spider-web-cape{position:absolute;z-index:1;top:94px;left:23px;width:120px;height:140px;background:linear-gradient(135deg,rgba(239,68,68,.24),rgba(35,80,140,.2));clip-path:polygon(20% 0,80% 0,100% 100%,50% 77%,0 100%);transform:translateZ(-12px);opacity:.8}
+.spider-figure:after{content:"";position:absolute;z-index:9;left:50%;bottom:-9px;width:112px;height:13px;transform:translateX(-50%) rotateX(65deg);border-radius:50%;background:rgba(105,157,255,.24);filter:blur(9px)}
+@keyframes heroIdle{0%,100%{transform:rotateY(-17deg) rotateX(3deg) translateY(0)}50%{transform:rotateY(8deg) rotateX(-2deg) translateY(-8px)}}
+.hero-art[data-action="swing"] .spider-figure{animation:heroSwing 1.1s ease-in-out}
+.hero-art[data-action="backflip"] .spider-figure{animation:heroFlip .85s cubic-bezier(.2,.8,.25,1)}
+.hero-art[data-action="uppercut"] .spider-figure{animation:heroPunch .55s ease-out}
+.hero-art[data-action="dance"] .spider-figure{animation:heroDance 1s ease-in-out}
+.hero-art[data-action="sense"] .spider-figure{animation:heroSense .9s ease-in-out}
+.hero-art[data-action="miguel"] .spider-figure{animation:heroRage .8s ease-in-out;filter:drop-shadow(0 0 18px rgba(239,68,68,.85))}
+@keyframes heroSwing{0%,100%{transform:rotateY(-17deg) rotateX(3deg) translateY(0)}35%{transform:rotateY(34deg) rotateZ(16deg) translate(20px,-15px)}70%{transform:rotateY(-35deg) rotateZ(-13deg) translate(-15px,6px)}}
+@keyframes heroFlip{to{transform:rotateY(343deg) rotateX(360deg) translateY(-8px)}}
+@keyframes heroPunch{45%{transform:rotateY(-8deg) rotateX(-16deg) translateY(-32px) scale(1.06)}}
+@keyframes heroDance{0%,100%{transform:rotateY(-17deg) rotateZ(0)}25%{transform:rotateY(25deg) rotateZ(-12deg) translateY(-8px)}50%{transform:rotateY(-25deg) rotateZ(12deg)}75%{transform:rotateY(18deg) rotateZ(-8deg) translateY(-6px)}}
+@keyframes heroSense{50%{transform:rotateY(0) scale(1.12);filter:drop-shadow(0 0 25px #79a8ff)}}
+@keyframes heroRage{0%,100%{transform:rotateY(-17deg) scale(1)}45%{transform:rotateY(18deg) scale(1.08)}}
+@media(max-width:680px){.spider-visual{width:178px;height:260px}.spider-figure{transform:scale(.86) rotateY(-17deg)}.hero-art .orb{width:220px}}
+@media(prefers-reduced-motion:reduce){.spider-figure{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
@@ -308,7 +355,17 @@ main{transform-style:preserve-3d}
   <div class="spider-audio-controls"><button type="button" id="spiderPlay" aria-label="Play Calling theme" disabled>▶</button><button type="button" id="spiderPause" aria-label="Pause Calling theme" disabled>Ⅱ</button><label class="sr-only" for="spiderVolume">Volume</label><input class="spider-volume" id="spiderVolume" type="range" min="0" max="100" value="55" aria-label="Calling theme volume"></div>
  </div>
  <div class="spider-player-frame" aria-label="Calling theme video player"><div id="callingPlayer"></div></div>
-</div></div><div class="hero-art reveal delay-2"><div class="orb"><div class="spider-visual" aria-label="Abstract animated spider emblem" role="img"><svg viewBox="0 0 220 220" aria-hidden="true"><path class="spider-leg" d="M91 91 54 61 28 69 15 53 M84 107 45 101 24 119 9 113 M88 126 52 151 30 148 17 168 M99 139 78 177 58 190 50 207 M129 91 166 61 192 69 205 53 M136 107 175 101 196 119 211 113 M132 126 168 151 190 148 203 168 M121 139 142 177 162 190 170 207"/><path class="spider-body" d="M110 62 C83 62 72 86 82 112 C87 126 98 139 110 145 C122 139 133 126 138 112 C148 86 137 62 110 62Z"/><path class="spider-body" d="M110 25 C91 25 83 43 89 59 C94 70 103 76 110 76 C117 76 126 70 131 59 C137 43 129 25 110 25Z"/><path class="spider-leg" d="M110 144 110 177"/><path class="spider-leg" d="M96 87 106 97 114 97 124 87"/><circle class="spider-eye" cx="101" cy="49" r="5"/><circle class="spider-eye" cx="119" cy="49" r="5"/></svg></div></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>DESIGNER PROFILE</span><b>Thoughtful by design.</b></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
+</div></div><div class="hero-art reveal delay-2"><div class="orb"><div class="spider-visual" aria-label="Original animated 3D spider-tech hero character" role="img">
+ <div class="spider-figure">
+  <div class="spider-back-glow"></div><div class="spider-head"><i class="visor visor-left"></i><i class="visor visor-right"></i><b class="helmet-mark">A</b></div>
+  <div class="spider-neck"></div><div class="spider-shoulder shoulder-left"></div><div class="spider-shoulder shoulder-right"></div>
+  <div class="spider-arm arm-left"><i></i><b></b></div><div class="spider-arm arm-right"><i></i><b></b></div>
+  <div class="spider-torso"><span class="chest-core">✦</span><i class="chest-line"></i></div><div class="spider-waist"></div>
+  <div class="spider-leg leg-left"><i></i><b></b></div><div class="spider-leg leg-right"><i></i><b></b></div>
+  <div class="spider-boot boot-left"></div><div class="spider-boot boot-right"></div>
+  <div class="spider-web-cape"></div>
+ </div>
+</div></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>DESIGNER PROFILE</span><b>Thoughtful by design.</b></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">01 / SELECTED WORK</div><h2>Ideas into experiences.</h2></div><p>Three self-initiated product design projects exploring real-world needs, clearer journeys, and practical digital experiences.</p></div><div class="work-grid">
 <article class="project-card reveal" data-tilt><a class="card-visual-link" href="projects/worknexus.html" aria-label="Open WorkNexus case study"><div class="card-visual"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Find trusted local experts</b><div class="mini-metric">Home services</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>01 / SERVICE MARKETPLACE</span><span class="visual-index">CASE 001</span></div><div class="visual-title">WorkNexus</div><span class="visual-symbol">⌂</span></div></a><div class="card-body"><div class="card-kicker">PRODUCT DESIGN · DESKTOP + MOBILE</div><h3>WorkNexus India</h3><p class="card-goal">Make local home services more accessible, transparent, and trustworthy.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span><span class="tool">GOOGLE FORMS</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/worknexus.html">View case study <span>↗</span></a></div></div></article>
 <article class="project-card reveal delay-1" data-tilt><a class="card-visual-link" href="projects/agrisathi.html" aria-label="Open AgriSathi case study"><div class="card-visual agri"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Your farm, at a glance</b><div class="mini-metric">Farm dashboard</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>02 / SMART FARMING</span><span class="visual-index">CASE 002</span></div><div class="visual-title">AgriSathi</div><span class="visual-symbol">✳</span></div></a><div class="card-body"><div class="card-kicker">UI/UX DESIGN · ANDROID APP</div><h3>AgriSathi</h3><p class="card-goal">Bring useful farming information and everyday planning tools into one clearer experience.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/agrisathi.html">View case study <span>↗</span></a></div></div></article>
