@@ -572,10 +572,17 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 .spider-visual:focus-visible{outline:2px solid #8eb7ff;outline-offset:8px;border-radius:22px}
 @media(max-width:680px){.spider-pedestal{width:min(210px,66vw);bottom:22px}.spider-swipe-hint{bottom:65px;font-size:8px}.hero-art-caption{display:none}}
 @media(prefers-reduced-motion:reduce){.spider-figure{animation:none!important}}
+
+/* Compact header audio control, matching the reference's sound toggle. */
+.header-sound-toggle{width:38px;height:38px;flex:0 0 38px;margin-left:14px;border:1px solid rgba(195,215,255,.18);border-radius:12px;background:rgba(255,255,255,.045);color:#dce8ff;font-size:17px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.header-sound-toggle:hover,.header-sound-toggle[aria-pressed="true"]{border-color:rgba(121,168,255,.55);background:rgba(52,120,246,.16)}
+.header-sound-toggle:disabled{opacity:.42;cursor:wait}
+.header-sound-toggle:focus-visible{outline:2px solid #8eb7ff;outline-offset:3px}
+@media(max-width:680px){.header-sound-toggle{margin-left:auto;margin-right:8px;width:40px;height:40px;flex-basis:40px}.menu-toggle{margin-left:0}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
-<header><div class="wrap nav"><a class="brand" href="#top" aria-label="byAchyuta home"><span class="brand-mark">A</span><span>byAchyuta</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button><nav class="navlinks" id="navLinks" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a class="nav-cta" href="#contact">Let's connect ↗</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#top" aria-label="byAchyuta home"><span class="brand-mark">A</span><span>byAchyuta</span></a><button class="header-sound-toggle" id="headerSoundToggle" type="button" aria-label="Mute music" aria-pressed="false" title="Toggle music mute" disabled>♫</button><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button><nav class="navlinks" id="navLinks" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a class="nav-cta" href="#contact">Let's connect ↗</a></nav></div></header>
 <main id="main">
 <section class="hero" id="top"><div class="hero-glow"></div><div class="wrap hero-grid"><div class="hero-copy-wrap reveal"><span class="availability">OPEN TO ENTRY-LEVEL ROLES & INTERNSHIPS</span><div class="eyebrow" style="margin-top:22px">PRODUCT DESIGN · UI/UX · DIGITAL EXPERIENCES</div><h1>Designing<br>with <span>intent.</span></h1><div class="role">Product Designer <span class="muted">/</span> UI/UX Designer</div><p class="hero-copy">I turn everyday problems into thoughtful digital experiences. I enjoy understanding user needs, shaping clear journeys, and creating interfaces that make complex things feel simple.</p><div class="actions"><a class="btn btn-primary magnetic" href="#work">Explore selected work <span>↘</span></a><a class="btn btn-quiet" href="#about">A little about me ↗</a></div>
 <div class="spider-console reveal" aria-label="Spider action control panel">
@@ -714,6 +721,7 @@ const playButton=document.getElementById('spiderPlay');
 const pauseButton=document.getElementById('spiderPause');
 const volumeControl=document.getElementById('spiderVolume');
 const openTrack=document.getElementById('spiderOpenTrack');
+const headerSoundToggle=document.getElementById('headerSoundToggle');
 function setMusicStatus(message,showFallback=false){
  if(musicStatus)musicStatus.textContent=message;
  if(openTrack)openTrack.classList.toggle('is-visible',showFallback);
@@ -721,6 +729,7 @@ function setMusicStatus(message,showFallback=false){
 function enableMusicControls(enabled){
  if(playButton)playButton.disabled=!enabled;
  if(pauseButton)pauseButton.disabled=!enabled;
+ if(headerSoundToggle)headerSoundToggle.disabled=!enabled;
 }
 window.onYouTubeIframeAPIReady=function(){
  if(!window.YT||!YT.Player){setMusicStatus('PLAYER UNAVAILABLE — USE YOUTUBE LINK',true);return;}
@@ -760,6 +769,12 @@ pauseButton?.addEventListener('click',()=>{
 });
 volumeControl?.addEventListener('input',event=>{
  if(callingReady&&callingPlayer)callingPlayer.setVolume(Number(event.target.value));
+});
+headerSoundToggle?.addEventListener('click',()=>{
+ if(!callingReady||!callingPlayer)return;
+ const muted=callingPlayer.isMuted();
+ if(muted){callingPlayer.unMute();headerSoundToggle.setAttribute('aria-pressed','false');headerSoundToggle.setAttribute('aria-label','Mute music');headerSoundToggle.textContent='♫';}
+ else{callingPlayer.mute();headerSoundToggle.setAttribute('aria-pressed','true');headerSoundToggle.setAttribute('aria-label','Unmute music');headerSoundToggle.textContent='×';}
 });
 
 /* Site-wide pointer depth and gentle magnetic response. Disabled for touch/reduced-motion. */
