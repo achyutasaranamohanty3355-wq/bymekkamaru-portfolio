@@ -592,6 +592,15 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 .project-card,.project-card:first-child,.project-card:nth-child(2),.project-card:nth-child(3){grid-column:auto;flex:0 0 min(520px,72vw);scroll-snap-align:center}
 @media(max-width:680px){.work-grid{gap:14px;margin-right:-16px;padding-right:16px;scroll-padding-inline:16px}.project-card,.project-card:first-child,.project-card:nth-child(2),.project-card:nth-child(3){flex-basis:min(88vw,430px)}.work-carousel-controls button{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.work-grid{scroll-behavior:auto}}
+
+/* Glass skill chamber and illuminated plinth, echoing the reference's skills tank. */
+.capsule-cylinder{position:absolute;z-index:0;left:50%;top:50%;width:142px;height:196px;transform:translate(-50%,-53%);border:1px solid rgba(171,205,255,.42);border-radius:48%/10%;background:linear-gradient(90deg,rgba(111,160,235,.1),rgba(196,222,255,.035) 22%,rgba(66,115,196,.12) 50%,rgba(196,222,255,.035) 78%,rgba(111,160,235,.1));box-shadow:inset 12px 0 22px rgba(188,216,255,.08),inset -12px 0 22px rgba(55,105,190,.1),0 0 30px rgba(52,120,246,.13);pointer-events:none}
+.capsule-cylinder:before,.capsule-cylinder:after{content:"";position:absolute;left:-2px;right:-2px;height:20px;border:1px solid rgba(164,201,255,.5);border-radius:50%;background:linear-gradient(90deg,rgba(30,50,82,.85),rgba(137,177,237,.2),rgba(18,31,54,.9));box-shadow:0 0 14px rgba(52,120,246,.16)}
+.capsule-cylinder:before{top:-9px}.capsule-cylinder:after{bottom:-9px}
+.capsule-base{position:absolute;z-index:1;left:50%;bottom:24px;width:174px;height:17px;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(121,168,255,.48);background:linear-gradient(90deg,#0a1220,#30496e 50%,#0a1220);box-shadow:0 9px 18px rgba(0,0,0,.5),0 0 18px rgba(52,120,246,.2)}
+.capsule-core{z-index:2}
+@media(max-width:680px){.capsule-cylinder{height:178px;width:130px}.capsule-base{bottom:20px;width:156px}}
+@media(prefers-reduced-motion:reduce){.capsule-cylinder,.capsule-base{box-shadow:none}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
@@ -633,7 +642,7 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 <section class="section" id="about"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">02 / ABOUT</div><h2>A curious mind. A user-first approach.</h2></div></div><div class="about-grid"><div class="portrait-placeholder reveal"><img class="portrait-photo" src="assets/profile-photo.webp" alt="Professional portrait of Achyuta, product and UI/UX designer" width="1254" height="1254" loading="lazy"></div><div class="about-copy reveal delay-1"><h3>Hey, I'm Achyuta — a fresher focused on product and UI/UX design.</h3><p>I enjoy breaking down everyday challenges, understanding what people need, and shaping those insights into thoughtful user flows and interfaces. My project work brings together problem identification, information architecture, wireframing, visual design, and prototyping.</p><p>I'm continuing to develop my skills through hands-on product concepts, with a focus on clear interaction patterns, responsive interfaces, and practical design decisions.</p><div class="facts"><span class="fact">ODISHA, INDIA</span><span class="fact">UI/UX DESIGN</span><span class="fact">OPEN TO INTERNSHIPS + ENTRY-LEVEL ROLES</span></div></div></div></div></section>
 <section class="section" id="skills"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">03 / CAPABILITIES</div><h2>What I bring to the table.</h2></div><p>A practical toolkit for understanding problems, structuring experiences, and crafting clear interfaces.</p></div><div class="skills-grid">
 <div class="skills-capsule reveal" aria-label="Animated design skill orbit">
- <div class="capsule-halo"></div><div class="capsule-orbit orbit-one"></div><div class="capsule-orbit orbit-two"></div>
+ <div class="capsule-cylinder" aria-hidden="true"></div><div class="capsule-base" aria-hidden="true"></div><div class="capsule-halo"></div><div class="capsule-orbit orbit-one"></div><div class="capsule-orbit orbit-two"></div>
  <div class="capsule-core"><span class="capsule-core-mark">A</span><span class="capsule-core-label">DESIGN<br>ENGINE</span></div>
  <span class="orbit-chip chip-one">UX</span><span class="orbit-chip chip-two">UI</span><span class="orbit-chip chip-three">FLOW</span><span class="orbit-chip chip-four">IDEA</span>
  <div class="capsule-foot"><span>THINK</span><i></i><span>DESIGN</span><i></i><span>REFINE</span></div>
