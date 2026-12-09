@@ -450,6 +450,64 @@ main{transform-style:preserve-3d}
   .project-card:after{transition:none}
 }
 
+
+
+/* Reference-inspired experience pass: skill reactor, web atmosphere and portal motion */
+.skills-grid{grid-template-columns:minmax(220px,.82fr) minmax(0,1.05fr) minmax(0,1.05fr);align-items:stretch}
+.skills-capsule{
+  position:relative;min-height:290px;overflow:hidden;isolation:isolate;display:grid;place-items:center;
+  border:1px solid rgba(121,168,255,.2);border-radius:22px;
+  background:radial-gradient(ellipse at 50% 45%,rgba(52,120,246,.18),transparent 52%),linear-gradient(145deg,#101a2b,#0a0e18);
+  box-shadow:inset 0 0 45px rgba(52,120,246,.08),0 20px 55px rgba(0,0,0,.22)
+}
+.skills-capsule:before,.skills-capsule:after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.055);border-radius:16px;pointer-events:none}
+.skills-capsule:after{inset:auto 12% 27px;height:1px;background:linear-gradient(90deg,transparent,rgba(121,168,255,.5),rgba(239,68,68,.4),transparent)}
+.capsule-halo{position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(52,120,246,.2),rgba(239,68,68,.07) 45%,transparent 70%);filter:blur(8px);animation:capsulePulse 4.8s ease-in-out infinite}
+.capsule-orbit{position:absolute;width:205px;height:82px;border:1px solid rgba(121,168,255,.45);border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 18px rgba(52,120,246,.12);animation:orbitSpin 12s linear infinite}
+.orbit-two{width:220px;height:110px;border-color:rgba(239,68,68,.35);transform:rotate(58deg);animation-duration:16s;animation-direction:reverse}
+.capsule-core{position:relative;z-index:2;width:112px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(174,205,255,.45);border-radius:48% 48% 35% 35%;background:linear-gradient(145deg,rgba(67,104,157,.42),rgba(9,17,31,.9) 60%,rgba(110,30,50,.35));box-shadow:inset 0 0 25px rgba(121,168,255,.2),0 12px 35px rgba(0,0,0,.5),0 0 25px rgba(52,120,246,.2);transform:translateZ(35px);animation:coreFloat 4.5s ease-in-out infinite}
+.capsule-core-mark{font:700 48px/.9 'Space Grotesk',sans-serif;color:#e6f0ff;text-shadow:0 0 18px rgba(121,168,255,.8)}
+.capsule-core-label{font:8px/1.3 'DM Mono',monospace;letter-spacing:.18em;text-align:center;color:#9dbbdf}
+.orbit-chip{position:absolute;z-index:3;padding:6px 9px;border:1px solid rgba(121,168,255,.34);border-radius:8px;background:rgba(9,15,26,.9);font:9px 'DM Mono',monospace;letter-spacing:.12em;color:#d6e5ff;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:chipFloat 4s ease-in-out infinite}
+.chip-one{top:24%;left:14%}.chip-two{top:24%;right:14%;animation-delay:-1s}.chip-three{bottom:29%;left:12%;animation-delay:-2s}.chip-four{bottom:29%;right:12%;animation-delay:-3s}
+.capsule-foot{position:absolute;bottom:15px;z-index:3;display:flex;align-items:center;gap:8px;font:8px 'DM Mono',monospace;letter-spacing:.1em;color:#9baec9}
+.capsule-foot i{width:3px;height:3px;border-radius:50%;background:#ef646c;box-shadow:0 0 8px #ef4444}
+.skill-panel{position:relative;overflow:hidden}
+.skill-panel:before{content:"";position:absolute;right:-45px;top:-60px;width:150px;height:150px;border:1px solid rgba(121,168,255,.11);border-radius:50%;box-shadow:0 0 0 15px rgba(121,168,255,.025),0 0 0 32px rgba(239,68,68,.018);pointer-events:none}
+.skill-panel h3{position:relative;display:flex;align-items:center;gap:10px}
+.skill-panel h3:before{content:"";width:7px;height:7px;border-radius:50%;background:#ef555d;box-shadow:0 0 12px rgba(239,68,68,.8)}
+.skill{transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s}
+.skill:hover{transform:translateY(-3px);background:rgba(52,120,246,.1);border-color:rgba(121,168,255,.45);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+/* Delicate corner-web graphics echo the supplied reference without covering content. */
+body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height:210px;pointer-events:none;opacity:.15;background:repeating-conic-gradient(from 0deg at 100% 0%,transparent 0deg 10deg,rgba(121,168,255,.42) 10.2deg 10.6deg,transparent 10.9deg 20deg);mask-image:radial-gradient(circle at 100% 0%,black 0 3%,transparent 72%)}
+.hero-art{overflow:hidden}
+.hero-art:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;background:repeating-conic-gradient(from 0deg at 0% 0%,transparent 0deg 12deg,rgba(121,168,255,.3) 12.2deg 12.5deg,transparent 12.8deg 24deg);mask-image:radial-gradient(circle at 0% 0%,black,transparent 55%)}
+.hero-art[data-action="swing"]:before{opacity:.7;animation:webFlash .8s ease-out}
+.hero-art[data-action="sense"] .spider-figure:after{content:"";position:absolute;inset:-35px -45px;border:1px solid rgba(121,168,255,.65);border-radius:50%;transform:translateZ(-8px);animation:senseRing .9s ease-out}
+.hero-art[data-action="swing"] .spider-figure:before{content:"";position:absolute;top:-95px;left:50%;width:1px;height:130px;background:linear-gradient(transparent,#e6f2ff,rgba(121,168,255,.1));transform:translateZ(15px);box-shadow:0 0 9px rgba(121,168,255,.8)}
+.hero-art[data-action="miguel"] .spider-head,.hero-art[data-action="miguel"] .spider-torso{filter:drop-shadow(0 0 9px rgba(239,68,68,.55))}
+.contact-panel{position:relative;overflow:hidden}
+.contact-panel:after{content:"";position:absolute;z-index:0;right:4%;top:50%;width:245px;height:245px;transform:translateY(-50%);border:1px solid rgba(239,68,68,.2);border-radius:50%;box-shadow:0 0 0 12px rgba(239,68,68,.025),0 0 0 28px rgba(121,168,255,.025),inset 0 0 35px rgba(239,68,68,.08);animation:portalBreathe 6s ease-in-out infinite;pointer-events:none}
+.contact-panel>*{position:relative;z-index:1}
+@keyframes orbitSpin{to{transform:rotate(332deg)}}
+@keyframes capsulePulse{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes coreFloat{0%,100%{transform:translateY(3px) rotateY(-7deg)}50%{transform:translateY(-8px) rotateY(7deg)}}
+@keyframes chipFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes webFlash{0%{opacity:.75}100%{opacity:.15}}
+@keyframes portalBreathe{0%,100%{scale:.96;opacity:.55}50%{scale:1.04;opacity:1}}
+@media(max-width:900px){.skills-grid{grid-template-columns:1fr 1fr}.skills-capsule{grid-column:1/-1;min-height:245px}.skills-capsule .capsule-orbit{width:185px}.contact-panel:after{right:-55px;opacity:.5}}
+@media(max-width:680px){
+ .skills-grid{grid-template-columns:1fr;gap:12px}.skills-capsule{grid-column:auto;min-height:235px}
+ .skill-panel{padding:20px}.contact-panel{padding:26px 22px;gap:20px}
+ .contact-panel:after{width:170px;height:170px;right:-75px;top:15%;transform:none}
+ body:after{width:120px;height:120px;opacity:.1}
+ .hero-art:before{opacity:.13}
+}
+@media(prefers-reduced-motion:reduce){
+ .capsule-halo,.capsule-orbit,.capsule-core,.orbit-chip,.contact-panel:after{animation:none!important}
+ .skill{transition:none}
+}
+
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
@@ -489,7 +547,14 @@ main{transform-style:preserve-3d}
 <article class="project-card reveal delay-2" data-tilt><a class="card-visual-link" href="projects/finsaathi.html" aria-label="Open FinSaathi case study"><div class="card-visual fin"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Your money overview</b><div class="mini-metric">₹ 24,850</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>03 / PERSONAL FINANCE</span><span class="visual-index">CASE 003</span></div><div class="visual-title">FinSaathi</div><span class="visual-symbol">₹</span></div></a><div class="card-body"><div class="card-kicker">UI/UX DESIGN · MOBILE APP</div><h3>FinSaathi</h3><p class="card-goal">Help young users understand everyday money activity and organise financial goals.</p><div class="tool-row"><span class="tool">FIGMA</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/finsaathi.html">View case study <span>↗</span></a></div></div></article>
 </div><p class="work-note reveal">Each card has a custom visual preview. Open a case study for the selected Figma screens, project context, design approach, and current scope.</p></div></section>
 <section class="section" id="about"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">02 / ABOUT</div><h2>A curious mind. A user-first approach.</h2></div></div><div class="about-grid"><div class="portrait-placeholder reveal"><img class="portrait-photo" src="assets/profile-photo.webp" alt="Professional portrait of Achyuta, product and UI/UX designer" width="1254" height="1254" loading="lazy"></div><div class="about-copy reveal delay-1"><h3>Hey, I'm Achyuta — a fresher focused on product and UI/UX design.</h3><p>I enjoy breaking down everyday challenges, understanding what people need, and shaping those insights into thoughtful user flows and interfaces. My project work brings together problem identification, information architecture, wireframing, visual design, and prototyping.</p><p>I'm continuing to develop my skills through hands-on product concepts, with a focus on clear interaction patterns, responsive interfaces, and practical design decisions.</p><div class="facts"><span class="fact">ODISHA, INDIA</span><span class="fact">UI/UX DESIGN</span><span class="fact">OPEN TO INTERNSHIPS + ENTRY-LEVEL ROLES</span></div></div></div></div></section>
-<section class="section" id="skills"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">03 / CAPABILITIES</div><h2>What I bring to the table.</h2></div><p>A practical toolkit for understanding problems, structuring experiences, and crafting clear interfaces.</p></div><div class="skills-grid"><div class="skill-panel reveal"><h3>Design capabilities</h3><div class="skill-list"><span class="skill primary">User-centered design</span><span class="skill primary">UX problem identification</span><span class="skill primary">User flows</span><span class="skill primary">Information architecture</span><span class="skill primary">Wireframing</span><span class="skill primary">Prototyping</span><span class="skill primary">UI design</span><span class="skill">Visual hierarchy</span><span class="skill">Responsive interfaces</span><span class="skill">Interaction design</span><span class="skill">Usability testing</span></div></div><div class="skill-panel reveal delay-1"><h3>Tools I use</h3><div class="skill-list"><span class="skill primary">Figma</span><span class="skill primary">FigJam</span><span class="skill">Google Forms</span><span class="skill">Google Sheets</span><span class="skill">Canva</span></div><p class="muted" style="font-size:12px;margin:18px 0 0">Currently developing deeper skills in advanced UX research, accessibility, design systems, and product thinking.</p></div></div></div></section>
+<section class="section" id="skills"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">03 / CAPABILITIES</div><h2>What I bring to the table.</h2></div><p>A practical toolkit for understanding problems, structuring experiences, and crafting clear interfaces.</p></div><div class="skills-grid">
+<div class="skills-capsule reveal" aria-label="Animated design skill orbit">
+ <div class="capsule-halo"></div><div class="capsule-orbit orbit-one"></div><div class="capsule-orbit orbit-two"></div>
+ <div class="capsule-core"><span class="capsule-core-mark">A</span><span class="capsule-core-label">DESIGN<br>ENGINE</span></div>
+ <span class="orbit-chip chip-one">UX</span><span class="orbit-chip chip-two">UI</span><span class="orbit-chip chip-three">FLOW</span><span class="orbit-chip chip-four">IDEA</span>
+ <div class="capsule-foot"><span>THINK</span><i></i><span>DESIGN</span><i></i><span>REFINE</span></div>
+</div>
+<div class="skill-panel reveal"><h3>Design capabilities</h3><div class="skill-list"><span class="skill primary">User-centered design</span><span class="skill primary">UX problem identification</span><span class="skill primary">User flows</span><span class="skill primary">Information architecture</span><span class="skill primary">Wireframing</span><span class="skill primary">Prototyping</span><span class="skill primary">UI design</span><span class="skill">Visual hierarchy</span><span class="skill">Responsive interfaces</span><span class="skill">Interaction design</span><span class="skill">Usability testing</span></div></div><div class="skill-panel reveal delay-1"><h3>Tools I use</h3><div class="skill-list"><span class="skill primary">Figma</span><span class="skill primary">FigJam</span><span class="skill">Google Forms</span><span class="skill">Google Sheets</span><span class="skill">Canva</span></div><p class="muted" style="font-size:12px;margin:18px 0 0">Currently developing deeper skills in advanced UX research, accessibility, design systems, and product thinking.</p></div></div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="contact-panel reveal"><div><div class="eyebrow">04 / CONTACT</div><h2>Have a thoughtful<br>project in mind?</h2><p>I'm open to UI/UX design internships, entry-level opportunities, and meaningful collaborations. If you have a product challenge worth solving, let's connect.</p><a class="btn btn-primary" href="mailto:achyutasaranamohanty3355@gmail.com?subject=Let's%20connect">Email me ↗</a></div><div class="contact-links"><a href="mailto:achyutasaranamohanty3355@gmail.com"><span>achyutasaranamohanty3355@gmail.com</span><strong>Send an email ↗</strong></a><a href="https://www.linkedin.com/in/achyuta-sarana-mohanty-3137ba239/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Connect ↗</strong></a><a href="https://www.figma.com/design/tzs6LCGLXNYzHa42tD5t7g/Portfolio-Projects?node-id=0-1" target="_blank" rel="noopener noreferrer"><span>Figma</span><strong>View design work ↗</strong></a></div></div></div></section>
 </main><footer><div class="wrap footer-inner"><span>© <span id="year"></span> byAchyuta. Designed with intent.</span><span class="mono">A / PRODUCT DESIGN</span></div></footer><button class="backtop" id="backTop" aria-label="Back to top">↑</button>
 <script>
