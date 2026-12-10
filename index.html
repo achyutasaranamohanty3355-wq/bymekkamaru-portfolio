@@ -287,6 +287,21 @@ main{transform-style:preserve-3d}
  .reveal{filter:none}
 }
 
+/* Full textured, rigged 3D hero model hosted by Sketchfab. */
+.hero-art .orb{width:min(390px,84vw);overflow:visible}
+.spider-visual.spider-real-model{position:relative;width:min(390px,88vw);height:430px;display:block;filter:drop-shadow(0 18px 32px rgba(0,0,0,.42));border:0;background:transparent}
+.spider-real-model iframe{display:block;width:100%;height:100%;border:0;background:transparent;border-radius:18px}
+.hero-art-caption{z-index:6}
+.hero-art-caption span{font-size:9px;letter-spacing:.1em;color:var(--blue2)}
+.hero-art-caption a{font:600 11px 'Space Grotesk',sans-serif;color:#dce8ff;text-decoration:none}
+.hero-art-caption a:hover{color:#fff;text-decoration:underline}
+@media(max-width:680px){
+ .hero-art .orb{width:min(330px,84vw)}
+ .spider-visual.spider-real-model{width:min(330px,86vw);height:370px}
+ .hero-art-caption{left:12px;right:12px;bottom:16px}
+ .hero-art-caption span{font-size:8px}
+ .hero-art-caption a{font-size:10px}
+}
 /* Original CSS-built 3D spider-tech hero. No external model or copyrighted character assets. */
 .spider-visual{width:210px;height:300px;display:grid;place-items:center;perspective:850px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.4));}
 .spider-figure{position:relative;width:166px;height:270px;transform-style:preserve-3d;transform:rotateY(-17deg) rotateX(3deg);animation:heroIdle 4.8s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(65,135,255,.22))}
@@ -668,17 +683,14 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
  </div>
  <div class="spider-status" id="spiderStatus" aria-live="polite">SYSTEM READY — SELECT AN ACTION</div>
 
-</div></div><div class="hero-art reveal delay-2"><div class="orb"><div class="spider-visual" aria-label="Original animated 3D spider-tech hero character" role="img">
- <div class="spider-figure">
-  <div class="spider-back-glow"></div><div class="spider-head"><i class="visor visor-left"></i><i class="visor visor-right"></i><b class="helmet-mark">A</b></div>
-  <div class="spider-neck"></div><div class="spider-shoulder shoulder-left"></div><div class="spider-shoulder shoulder-right"></div>
-  <div class="spider-arm arm-left"><i></i><b></b></div><div class="spider-arm arm-right"><i></i><b></b></div>
-  <div class="spider-torso"><span class="chest-core">✦</span><i class="chest-line"></i></div><div class="spider-waist"></div>
-  <div class="spider-leg leg-left"><i></i><b></b></div><div class="spider-leg leg-right"><i></i><b></b></div>
-  <div class="spider-boot boot-left"></div><div class="spider-boot boot-right"></div>
-  <div class="spider-web-cape"></div>
- </div>
-</div><div class="spider-pedestal" aria-hidden="true"></div></div><div class="spider-swipe-hint">↔ <span>SWIPE TO ROTATE</span></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>DESIGNER PROFILE</span><b>Thoughtful by design.</b></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
+</div></div><div class="hero-art reveal delay-2"><div class="orb"><div class="spider-visual spider-real-model" aria-label="Interactive full-body Spider-Man 3D model. Drag to rotate." role="group">
+ <iframe
+  title="Full-body Spider-Man 3D model by Mr. P on Sketchfab"
+  src="https://sketchfab.com/models/dd34b8b4dd16421d9cf14af58d02a729/embed?autostart=1&transparent=1&ui_controls=0&ui_infos=0&ui_watermark=1&ui_watermark_link=1&ui_hint=1&ui_help=0&ui_fullscreen=0&ui_annotations=0&ui_theme=dark"
+  allow="autoplay; fullscreen; xr-spatial-tracking"
+  allowfullscreen
+  loading="eager"></iframe>
+</div><div class="spider-pedestal" aria-hidden="true"></div></div><div class="spider-swipe-hint">↔ <span>SWIPE TO ROTATE</span></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>3D MODEL BY MR. P. / CC BY</span><a href="https://sketchfab.com/3d-models/spider-man-2004-2007-sam-raimi-trilogy-dd34b8b4dd16421d9cf14af58d02a729" target="_blank" rel="noopener noreferrer">View model &amp; creator ↗</a></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">01 / SELECTED WORK</div><h2>Ideas into experiences.</h2></div><p>Three self-initiated product design projects exploring real-world needs, clearer journeys, and practical digital experiences.</p></div><div class="work-carousel-bar"><span class="work-slide-status" id="workSlideStatus" aria-live="polite">01 / 03</span><div class="work-carousel-controls"><button type="button" id="workPrev" aria-label="Previous project" disabled>←</button><button type="button" id="workNext" aria-label="Next project">→</button></div></div><div class="work-grid" id="workTrack">
 <article class="project-card reveal" data-tilt><a class="card-visual-link" href="projects/worknexus.html" aria-label="Open WorkNexus case study"><div class="card-visual"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Find trusted local experts</b><div class="mini-metric">Home services</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>01 / SERVICE MARKETPLACE</span><span class="visual-index">CASE 001</span></div><div class="visual-title">WorkNexus</div><span class="visual-symbol">⌂</span></div></a><div class="card-body"><div class="card-kicker">PRODUCT DESIGN · DESKTOP + MOBILE</div><h3>WorkNexus India</h3><p class="card-goal">Make local home services more accessible, transparent, and trustworthy.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span><span class="tool">GOOGLE FORMS</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/worknexus.html">View case study <span>↗</span></a></div></div></article>
 <article class="project-card reveal delay-1" data-tilt><a class="card-visual-link" href="projects/agrisathi.html" aria-label="Open AgriSathi case study"><div class="card-visual agri"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Your farm, at a glance</b><div class="mini-metric">Farm dashboard</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>02 / SMART FARMING</span><span class="visual-index">CASE 002</span></div><div class="visual-title">AgriSathi</div><span class="visual-symbol">✳</span></div></a><div class="card-body"><div class="card-kicker">UI/UX DESIGN · ANDROID APP</div><h3>AgriSathi</h3><p class="card-goal">Bring useful farming information and everyday planning tools into one clearer experience.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/agrisathi.html">View case study <span>↗</span></a></div></div></article>
@@ -761,7 +773,7 @@ spiderVisual?.addEventListener('animationend',event=>{
 
 /* Accessible pointer/touch and keyboard rotation for the hero character. */
 const spiderFigure=document.querySelector('.spider-figure');
-if(spiderVisual&&spiderFigure){
+if(spiderVisual&&spiderFigure&&!spiderVisual.querySelector('iframe')){
  let turn=0,startX=0,startTurn=0,dragging=false;
  const applyTurn=()=>spiderFigure.style.setProperty('--drag-turn',turn+'deg');
  spiderVisual.setAttribute('tabindex','0');
