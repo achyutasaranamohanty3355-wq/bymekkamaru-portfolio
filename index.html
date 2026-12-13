@@ -290,13 +290,7 @@ main{transform-style:preserve-3d}
 /* Real-model presentation: transparent viewer, gentle living idle motion, and action feedback. */
 .spider-visual.spider-real-model{transform-origin:50% 78%;animation:spiderModelIdle 7.5s ease-in-out infinite;will-change:transform}
 .spider-real-model iframe{background:transparent!important;mix-blend-mode:normal}
-.hero-art[data-action="wristband"] .spider-real-model{animation:spiderModelInspect 1.8s ease-in-out}
-.hero-art[data-action="clean"] .spider-real-model{animation:spiderModelClean 1.9s ease-in-out}
-.hero-art[data-action="random"] .spider-real-model{animation:spiderModelRandom 1.6s ease-in-out}
-@keyframes spiderModelIdle{0%,100%{transform:translateY(1px) rotate(-.35deg)}50%{transform:translateY(-5px) rotate(.45deg)}}
-@keyframes spiderModelInspect{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-4px) rotate(-1deg)}65%{transform:translateY(-2px) rotate(1deg)}}
-@keyframes spiderModelClean{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(1.1deg)}55%{transform:translateY(-1px) rotate(-1.1deg)}}
-@keyframes spiderModelRandom{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-8px) rotate(-1.5deg)}70%{transform:translateY(-2px) rotate(1.5deg)}}
+@keyframes spiderModelIdle{0%,100%{transform:translateY(1px) rotate(-.25deg)}50%{transform:translateY(-4px) rotate(.3deg)}}
 /* Full textured, rigged 3D hero model hosted by Sketchfab. */
 .hero-art .orb{width:min(390px,84vw);overflow:visible}
 .spider-visual.spider-real-model{position:relative;width:min(390px,88vw);height:430px;display:block;filter:drop-shadow(0 18px 32px rgba(0,0,0,.42));border:0;background:transparent}
@@ -782,69 +776,94 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if('Intersec
 const sections=$$('main section[id]'),links=$$('#navLinks a[href^="#"]');if('IntersectionObserver'in window){const navIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>navIO.observe(s))}
 const glow=$('#cursorGlow');if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){window.addEventListener('pointermove',e=>{glow.style.setProperty('--cx',e.clientX+'px');glow.style.setProperty('--cy',e.clientY+'px')},{passive:true})}else{glow.hidden=true}$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<900||reduce)return;const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%')})});
 
-/* Spider Protocol — real Sketchfab clips first, subtle fallback motion second. */
+/* Spider Protocol — transparent Sketchfab viewer with real clip playback. */
 const spiderStage=document.querySelector('.hero-art');
 const spiderVisual=document.querySelector('.spider-visual');
 const spiderButtons=[...document.querySelectorAll('[data-spider-action]')];
 const spiderStatus=document.getElementById('spiderStatus');
 const spiderModelFrame=document.getElementById('spiderModelFrame');
-let spiderViewerApi=null,spiderModelAnimations=[],spiderModelReady=false,spiderCurrentClip=null;
+let spiderViewerApi=null,spiderModelAnimations=[],spiderModelReady=false,spiderCurrentClip=null,spiderManualAction=false;
 const spiderAnimationHints={
  backflip:['backflip','flip','somersault'],
  swing:['swing','web','hang'],
- sense:['idle','alert','sense'],
+ sense:['alert','sense','spider-sense'],
  uppercut:['punch','uppercut','attack'],
  dance:['dance'],
- miguel:['idle','pose','walk'],
- wristband:['wrist','watch','check','inspect','look'],
- clean:['wipe','clean','brush','dust','polish'],
- random:[]
+ miguel:['pose','walk','stance'],
+ wristband:['wrist','watch','check','inspect','look at','arm','device'],
+ clean:['wipe','clean','brush','dust','polish','scrub','rub']
 };
 function setSpiderModelStatus(message){if(spiderStatus)spiderStatus.textContent=message;}
 function animationName(anim){return String(anim?.[1]||'Animation').trim();}
+function findSpiderIdle(){
+ return spiderModelAnimations.find(a=>['idle','stand','breath','wait','loop'].some(h=>animationName(a).toLowerCase().includes(h)))||spiderModelAnimations[0]||null;
+}
 function chooseSpiderClip(action){
- const hints=spiderAnimationHints[action]||[];
  if(action==='random'){
   const pool=spiderModelAnimations.filter(a=>a[0]!==spiderCurrentClip);
-  return pool[Math.floor(Math.random()*Math.max(1,pool.length))]||spiderModelAnimations[0];
+  return pool[Math.floor(Math.random()*pool.length)]||spiderModelAnimations[0]||null;
  }
+ const hints=spiderAnimationHints[action]||[];
  return spiderModelAnimations.find(anim=>hints.some(h=>animationName(anim).toLowerCase().includes(h)))||null;
 }
 function playSpiderClip(clip,cycle='one'){
  if(!spiderViewerApi||!spiderModelReady||!clip)return false;
+ spiderManualAction=cycle==='one';
  spiderViewerApi.setCurrentAnimationByUID(clip[0],err=>{
-  if(err){setSpiderModelStatus('MODEL ANIMATION FAILED / TRY ANOTHER ACTION');return;}
-  spiderViewerApi.setCycleMode(cycle,()=>spiderViewerApi.play(()=>{}));
-  spiderCurrentClip=clip[0];
-  setSpiderModelStatus(animationName(clip).toUpperCase()+' / PLAYING');
+  if(err){spiderManualAction=false;setSpiderModelStatus('MODEL ANIMATION FAILED / CHECK VIEWER CONNECTION');return;}
+  spiderViewerApi.setCycleMode(cycle,cycleErr=>{
+   if(cycleErr){spiderManualAction=false;setSpiderModelStatus('ANIMATION MODE FAILED / TRY AGAIN');return;}
+   spiderViewerApi.play(playErr=>{
+    if(playErr){spiderManualAction=false;setSpiderModelStatus('ANIMATION PLAYBACK FAILED / TRY AGAIN');return;}
+    spiderCurrentClip=clip[0];
+    setSpiderModelStatus(animationName(clip).toUpperCase()+' / PLAYING');
+   });
+  });
  });
  return true;
+}
+function startSpiderAmbient(){
+ if(!spiderViewerApi||!spiderModelReady||!spiderModelAnimations.length)return;
+ const idle=findSpiderIdle();
+ if(spiderModelAnimations.length>1){
+  spiderManualAction=false;
+  spiderViewerApi.setCurrentAnimationByUID((idle||spiderModelAnimations[0])[0],err=>{
+   if(err){setSpiderModelStatus('IDLE ANIMATION COULD NOT BE SELECTED');return;}
+   spiderViewerApi.setCycleMode('loopAll',cycleErr=>{
+    if(cycleErr){playSpiderClip(idle||spiderModelAnimations[0],'loopOne');return;}
+    spiderViewerApi.play(()=>{});
+    setSpiderModelStatus('AUTO MOTION / '+spiderModelAnimations.length+' MODEL CLIPS IN ROTATION');
+   });
+  });
+ }else if(idle){
+  spiderManualAction=false;
+  playSpiderClip(idle,'loopOne');
+  setSpiderModelStatus('LIVING IDLE / '+animationName(idle).toUpperCase());
+ }else{
+  setSpiderModelStatus('MODEL LOADED / NO RIGGED ANIMATION CLIPS');
+ }
 }
 function playSpiderModelAction(action){
  if(!spiderModelReady||!spiderViewerApi){setSpiderModelStatus('3D MODEL LOADING / PLEASE WAIT');return false;}
  const clip=chooseSpiderClip(action);
  if(clip)return playSpiderClip(clip,'one');
- const special=action==='wristband'?'WRISTBAND CHECK':action==='clean'?'SUIT CLEANING':action==='random'?'RANDOM ACTION':'REQUESTED ACTION';
+ const labels={wristband:'WRISTBAND CHECK',clean:'SUIT CLEANING'};
  if(action==='wristband'||action==='clean'){
-  setSpiderModelStatus(special+' / NO MATCHING RIGGED CLIP IN THIS MODEL');
+  setSpiderModelStatus(labels[action]+' CLIP IS NOT INCLUDED IN THIS MODEL. AVAILABLE CLIPS: '+(spiderModelAnimations.map(animationName).join(', ')||'NONE'));
   return false;
  }
+ if(action==='random'&&spiderModelAnimations.length===1)return playSpiderClip(spiderModelAnimations[0],'one');
  if(spiderModelAnimations.length){
-  const fallback=spiderModelAnimations.find(a=>a[0]!==spiderCurrentClip)||spiderModelAnimations[0];
-  setSpiderModelStatus(special+' / USING AVAILABLE '+animationName(fallback).toUpperCase());
-  return playSpiderClip(fallback,'one');
+  setSpiderModelStatus('NO MATCHING '+action.toUpperCase()+' CLIP. TRY RANDOM ACTION.');
+  return false;
  }
- setSpiderModelStatus('MODEL HAS NO RIGGED ANIMATION CLIPS / SUBTLE DISPLAY MOTION ONLY');
+ setSpiderModelStatus('THIS MODEL HAS NO RIGGED ACTION CLIPS. ONLY VIEWER ROTATION IS AVAILABLE.');
  return false;
 }
 function initSpiderModel(){
  if(!spiderModelFrame||!window.Sketchfab)return;
  const client=new Sketchfab('1.12.1',spiderModelFrame);
  client.init('25f852c6e434494f8ab8e41aab7e0341',{
-  autostart:1,transparent:1,ui_controls:0,ui_infos:0,ui_watermark:1,
-  ui_watermark_link:1,ui_hint:1,ui_help:0,ui_fullscreen:0,
-  ui_annotations:0,ui_theme:'dark',preload:1
- },{
   success:api=>{
    spiderViewerApi=api;
    api.addEventListener('viewerready',()=>{
@@ -852,25 +871,23 @@ function initSpiderModel(){
     try{api.setBackground({transparent:true},()=>{});}catch(e){}
     api.getAnimations((err,animations)=>{
      spiderModelAnimations=err?[]:(animations||[]);
-     const idle=spiderModelAnimations.find(a=>['idle','stand','breath','wait','loop'].some(h=>animationName(a).toLowerCase().includes(h)))||spiderModelAnimations[0];
-     if(idle){
-      playSpiderClip(idle,'loopOne');
-      setSpiderModelStatus('3D MODEL READY / IDLE: '+animationName(idle).toUpperCase());
-     }else{
-      setSpiderModelStatus('3D MODEL READY / NO RIGGED CLIPS — DISPLAY MOTION ACTIVE');
-     }
+     if(err)setSpiderModelStatus('MODEL LOADED / ANIMATION LIST UNAVAILABLE');
+     else startSpiderAmbient();
     });
    });
    api.addEventListener('animationEnded',()=>{
-    if(spiderModelReady&&spiderModelAnimations.length){
-     const idle=spiderModelAnimations.find(a=>['idle','stand','breath','wait','loop'].some(h=>animationName(a).toLowerCase().includes(h)))||spiderModelAnimations[0];
-     if(idle&&spiderCurrentClip!==idle[0])playSpiderClip(idle,'loopOne');
-     else setSpiderModelStatus('ANIMATION COMPLETE / IDLE READY');
-    }
+    if(!spiderModelReady||!spiderManualAction)return;
+    spiderManualAction=false;
+    spiderButtons.forEach(button=>button.setAttribute('aria-pressed','false'));
+    if(spiderStage)spiderStage.removeAttribute('data-action');
+    startSpiderAmbient();
    });
    api.start();
   },
-  error:()=>setSpiderModelStatus('3D VIEWER FAILED TO LOAD / REFRESH TO RETRY')
+  error:()=>setSpiderModelStatus('3D VIEWER FAILED TO LOAD / REFRESH TO RETRY'),
+  autostart:1,transparent:1,ui_controls:0,ui_infos:0,ui_watermark:1,
+  ui_watermark_link:1,ui_hint:1,ui_help:0,ui_fullscreen:0,
+  ui_annotations:0,ui_theme:'dark',preload:1,autospin:0.08
  });
 }
 const sketchfabApiScript=document.createElement('script');
@@ -883,15 +900,15 @@ spiderButtons.forEach(button=>button.addEventListener('click',()=>{
  const action=button.dataset.spiderAction;
  if(!spiderVisual||!spiderStage)return;
  const started=playSpiderModelAction(action);
- spiderStage.dataset.action=action;
- spiderButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button&&started)));
+ if(started){
+  spiderStage.dataset.action=action;
+  spiderButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ }else{
+  button.setAttribute('aria-pressed','false');
+  spiderStage.removeAttribute('data-action');
+ }
 }));
-spiderVisual?.addEventListener('animationend',event=>{
- if(event.target!==spiderVisual||!spiderStage)return;
- if(spiderStage.dataset.action!=='miguel')spiderStage.removeAttribute('data-action');
- spiderButtons.forEach(button=>button.setAttribute('aria-pressed','false'));
-});
-/* Sketchfab owns pointer/touch rotation; transparent viewer blends into the portfolio scene. */
+/* The iframe stays transparent; Sketchfab handles actual rigged motion and touch rotation. */
 
 /* Audio-only Calling theme player. Playback is controlled from the single header component. */
 let callingPlayer=null,callingReady=false;
