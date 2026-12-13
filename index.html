@@ -712,17 +712,9 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 </div>
 <section class="hero" id="top"><div class="hero-glow"></div><div class="wrap hero-grid"><div class="hero-copy-wrap reveal"><span class="availability">OPEN TO ENTRY-LEVEL ROLES & INTERNSHIPS</span><div class="eyebrow" style="margin-top:22px">PRODUCT DESIGN · UI/UX · DIGITAL EXPERIENCES</div><h1>Designing<br>with <span>intent.</span></h1><div class="role">Product Designer <span class="muted">/</span> UI/UX Designer</div><p class="hero-copy">I turn everyday problems into thoughtful digital experiences. I enjoy understanding user needs, shaping clear journeys, and creating interfaces that make complex things feel simple.</p><div class="actions"><a class="btn btn-primary magnetic" href="#work">Explore selected work <span>↘</span></a><a class="btn btn-quiet" href="#about">A little about me ↗</a></div>
 <div class="spider-console reveal" aria-label="Spider action control panel">
- <div class="spider-console-head"><strong>SPIDER PROTOCOL</strong><span>INTERACTIVE MODE / 2099</span></div>
- <div class="spider-actions">
-  <button class="spider-action" type="button" data-spider-action="backflip" aria-pressed="false">↻ Backflip</button>
-  <button class="spider-action" type="button" data-spider-action="swing" aria-pressed="false">⌁ Web swing</button>
-  <button class="spider-action" type="button" data-spider-action="sense" aria-pressed="false">◎ Spider-sense</button>
-  <button class="spider-action" type="button" data-spider-action="uppercut" aria-pressed="false">↑ Uppercut</button>
-  <button class="spider-action" type="button" data-spider-action="dance" aria-pressed="false">♫ Spider dance</button>
-  <button class="spider-action" type="button" data-spider-action="miguel" aria-pressed="false">✦ Miguel mode</button>
-  <button class="spider-action" type="button" data-spider-action="wristband" aria-pressed="false">⌚ Check wristband</button>
-  <button class="spider-action" type="button" data-spider-action="clean" aria-pressed="false">✋ Clean suit</button>
-  <button class="spider-action" type="button" data-spider-action="random" aria-pressed="false">✧ Random action</button>
+ <div class="spider-console-head"><strong>SPIDER PROTOCOL</strong><span>LIVE RIG ACTIONS</span></div>
+ <div class="spider-actions" id="spiderActions" aria-label="Available rigged Spider-Man animations">
+  <span class="spider-action spider-action-loading" aria-live="polite">Loading rig actions…</span>
  </div>
  <div class="spider-status" id="spiderStatus" aria-live="polite">SYSTEM READY — SELECT AN ACTION</div>
 
@@ -776,36 +768,46 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if('Intersec
 const sections=$$('main section[id]'),links=$$('#navLinks a[href^="#"]');if('IntersectionObserver'in window){const navIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>navIO.observe(s))}
 const glow=$('#cursorGlow');if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){window.addEventListener('pointermove',e=>{glow.style.setProperty('--cx',e.clientX+'px');glow.style.setProperty('--cy',e.clientY+'px')},{passive:true})}else{glow.hidden=true}$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<900||reduce)return;const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%')})});
 
-/* Spider Protocol — Sketchfab init callbacks, transparency and real animation tracks. */
+/* Spider Protocol — controls are built only from clips returned by the live rig. */
 const spiderStage=document.querySelector('.hero-art');
-const spiderVisual=document.querySelector('.spider-visual');
-const spiderButtons=[...document.querySelectorAll('[data-spider-action]')];
+let spiderButtons=[],spiderViewerApi=null,spiderModelAnimations=[],spiderModelReady=false,spiderCurrentClip=null,spiderActionTimer=null;
 const spiderStatus=document.getElementById('spiderStatus');
 const spiderModelFrame=document.getElementById('spiderModelFrame');
-let spiderViewerApi=null,spiderModelAnimations=[],spiderModelReady=false,spiderCurrentClip=null,spiderActionTimer=null;
-const spiderAnimationHints={
- backflip:['jump','flip','somersault'],
- swing:['web shoot','web','swing'],
- sense:['secondary idle','idle','stance'],
- uppercut:['web shoot','jump','attack'],
- dance:['walk','run'],
- miguel:['secondary idle','run','walk'],
- wristband:['secondary idle','idle'],
- clean:['walk','secondary idle','idle'],
- random:[]
-};
+const spiderActions=document.getElementById('spiderActions');
 function setSpiderModelStatus(message){if(spiderStatus)spiderStatus.textContent=message;}
 function animationName(anim){return String(anim?.[1]||'Animation').trim();}
-function pickSpiderClip(action){
- if(!spiderModelAnimations.length)return null;
- if(action==='random'){
-  const pool=spiderModelAnimations.filter(a=>a[0]!==spiderCurrentClip);
-  return pool[Math.floor(Math.random()*pool.length)]||spiderModelAnimations[0];
+function buildSpiderRigButtons(animations){
+ if(!spiderActions)return;
+ spiderActions.replaceChildren();
+ spiderButtons=[];
+ animations.forEach((clip,index)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='spider-action';
+  button.dataset.clipIndex=String(index);
+  button.setAttribute('aria-pressed','false');
+  button.setAttribute('aria-label','Play rig animation: '+animationName(clip));
+  button.textContent=animationName(clip);
+  button.addEventListener('click',()=>runSpiderAction(clip,button));
+  spiderActions.appendChild(button);
+  spiderButtons.push(button);
+ });
+ if(animations.length>1){
+  const randomButton=document.createElement('button');
+  randomButton.type='button';
+  randomButton.className='spider-action spider-action-random';
+  randomButton.textContent='✧ Random available clip';
+  randomButton.setAttribute('aria-label','Play a random available rig animation');
+  randomButton.addEventListener('click',()=>{
+   const pool=spiderModelAnimations.filter(clip=>clip[0]!==spiderCurrentClip);
+   const clip=pool[Math.floor(Math.random()*pool.length)]||spiderModelAnimations[0];
+   const target=spiderButtons.find(button=>button.dataset.clipIndex===String(spiderModelAnimations.indexOf(clip)));
+   runSpiderAction(clip,target);
+  });
+  spiderActions.appendChild(randomButton);
  }
- const hints=spiderAnimationHints[action]||[];
- return spiderModelAnimations.find(anim=>hints.some(h=>animationName(anim).toLowerCase().includes(h)))||null;
 }
-function playSpiderClip(clip,action){
+function playSpiderClip(clip,button){
  if(!spiderViewerApi||!spiderModelReady||!clip)return false;
  clearTimeout(spiderActionTimer);
  spiderViewerApi.setCurrentAnimationByUID(clip[0],err=>{
@@ -815,9 +817,9 @@ function playSpiderClip(clip,action){
    spiderViewerApi.play(playErr=>{
     if(playErr){setSpiderModelStatus('PLAYBACK FAILED: '+animationName(clip));return;}
     spiderCurrentClip=clip[0];
-    spiderButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.spiderAction===action)));
-    if(spiderStage)spiderStage.dataset.action=action;
-    setSpiderModelStatus('PLAYING REAL MODEL CLIP: '+animationName(clip).toUpperCase());
+    spiderButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    if(spiderStage)spiderStage.dataset.action='rig-clip';
+    setSpiderModelStatus('PLAYING RIG CLIP: '+animationName(clip).toUpperCase());
     const duration=Number(clip[2])||3;
     spiderActionTimer=setTimeout(()=>startSpiderIdle(),Math.max(1200,duration*1000+250));
    });
@@ -836,17 +838,14 @@ function startSpiderIdle(){
    spiderCurrentClip=idle[0];
    spiderButtons.forEach(button=>button.setAttribute('aria-pressed','false'));
    if(spiderStage)spiderStage.removeAttribute('data-action');
-   setSpiderModelStatus('AUTO IDLE: '+animationName(idle).toUpperCase()+' / '+spiderModelAnimations.length+' CLIPS FOUND');
+   setSpiderModelStatus('AUTO IDLE: '+animationName(idle).toUpperCase()+' / '+spiderModelAnimations.length+' RIG ACTIONS AVAILABLE');
   });
  });
 }
-function runSpiderAction(action){
+function runSpiderAction(clip,button){
  if(!spiderModelReady||!spiderViewerApi){setSpiderModelStatus('MODEL IS STILL LOADING — TRY AGAIN IN A MOMENT');return;}
- const clip=pickSpiderClip(action);
- if(!clip){setSpiderModelStatus('NO MATCHING CLIP FOR '+action.toUpperCase()+' / AVAILABLE: '+spiderModelAnimations.map(animationName).join(', '));return;}
- const exact=(spiderAnimationHints[action]||[]).some(h=>animationName(clip).toLowerCase().includes(h));
- const ok=playSpiderClip(clip,action);
- if(ok&&!exact)setSpiderModelStatus(action.toUpperCase()+' / CLOSEST AVAILABLE RIGGED CLIP: '+animationName(clip).toUpperCase());
+ if(!clip||!spiderModelAnimations.some(item=>item[0]===clip[0])){setSpiderModelStatus('THIS CLIP IS NOT AVAILABLE IN THE CURRENT RIG');return;}
+ playSpiderClip(clip,button);
 }
 function initSpiderModel(){
  if(!spiderModelFrame||!window.Sketchfab){setSpiderModelStatus('SKETCHFAB API SCRIPT NOT AVAILABLE');return;}
@@ -862,13 +861,15 @@ function initSpiderModel(){
     api.getAnimations((err,animations)=>{
      if(err){setSpiderModelStatus('MODEL LOADED BUT CLIP LIST FAILED');return;}
      spiderModelAnimations=animations||[];
-     if(!spiderModelAnimations.length){setSpiderModelStatus('MODEL LOADED — NO ANIMATION TRACKS FOUND');return;}
-     setSpiderModelStatus('MODEL READY / '+spiderModelAnimations.length+' ANIMATION TRACKS FOUND');
+     if(!spiderModelAnimations.length){if(spiderActions)spiderActions.textContent='No rigged animation clips found.';setSpiderModelStatus('MODEL LOADED — NO ANIMATION TRACKS FOUND');return;}
+     buildSpiderRigButtons(spiderModelAnimations);
+     spiderModelReady=true;
+     setSpiderModelStatus('MODEL READY / '+spiderModelAnimations.length+' RIG ACTIONS FOUND');
      startSpiderIdle();
     });
    });
    api.addEventListener('animationEnded',()=>{clearTimeout(spiderActionTimer);startSpiderIdle();});
-   api.addEventListener('viewerstart',()=>setSpiderModelStatus('3D VIEWER STARTED / LOADING MODEL TRACKS'));
+   api.addEventListener('viewerstart',()=>setSpiderModelStatus('3D VIEWER STARTED / READING RIG ACTIONS'));
    api.start();
   },
   error:()=>setSpiderModelStatus('SKETCHFAB VIEWER INIT FAILED — CHECK MODEL ACCESS')
@@ -880,9 +881,7 @@ sketchfabApiScript.async=true;
 sketchfabApiScript.onload=initSpiderModel;
 sketchfabApiScript.onerror=()=>setSpiderModelStatus('SKETCHFAB API SCRIPT FAILED TO LOAD');
 document.head.appendChild(sketchfabApiScript);
-spiderButtons.forEach(button=>button.addEventListener('click',()=>{
- runSpiderAction(button.dataset.spiderAction);
-}));
+/* Rig action buttons are bound when the viewer returns its actual animation list. */
 /* Viewer transparency is requested at init and reinforced after viewerready. */
 
 /* Audio-only Calling theme player. Playback is controlled from the single header component. */
