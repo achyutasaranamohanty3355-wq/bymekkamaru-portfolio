@@ -727,8 +727,8 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
  <div class="spider-status" id="spiderStatus" aria-live="polite">SYSTEM READY — SELECT AN ACTION</div>
 
 </div></div><div class="hero-art reveal delay-2"><div class="orb"><div class="spider-visual spider-real-model" aria-label="Interactive full-body Spider-Man 3D model. Drag to rotate." role="group">
- <iframe id="spiderModelFrame" title="Interactive full-body Spider-Man 3D model by Mr. P on Sketchfab" src="about:blank" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe>
-</div><div class="spider-pedestal" aria-hidden="true"></div></div><div class="spider-swipe-hint">↔ <span>SWIPE TO ROTATE</span></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>3D MODEL BY MR. P. / CC BY</span><a href="https://sketchfab.com/3d-models/spider-man-2014-the-amazing-spider-man-2-25f852c6e434494f8ab8e41aab7e0341" target="_blank" rel="noopener noreferrer">View model &amp; creator ↗</a></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
+ <iframe id="spiderModelFrame" title="Interactive rigged Spider-Man animation model on Sketchfab" src="about:blank" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe>
+</div><div class="spider-pedestal" aria-hidden="true"></div></div><div class="spider-swipe-hint">↔ <span>SWIPE TO ROTATE</span></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>SPIDER-MAN RIG ANIMATION / CREATOR CREDIT</span><a href="https://sketchfab.com/3d-models/spider-man-2014-the-amazing-spider-man-2-b295516856864aefb7a32be51738bf18" target="_blank" rel="noopener noreferrer">View model &amp; creator ↗</a></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">01 / SELECTED WORK</div><h2>Ideas into experiences.</h2></div><p>Three self-initiated product design projects exploring real-world needs, clearer journeys, and practical digital experiences.</p></div><div class="work-carousel-bar"><span class="work-slide-status" id="workSlideStatus" aria-live="polite">01 / 03</span><div class="work-carousel-controls"><button type="button" id="workPrev" aria-label="Previous project" disabled>←</button><button type="button" id="workNext" aria-label="Next project">→</button></div></div><div class="work-grid" id="workTrack">
 <article class="project-card reveal" data-tilt><a class="card-visual-link" href="projects/worknexus.html" aria-label="Open WorkNexus case study"><div class="card-visual"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Find trusted local experts</b><div class="mini-metric">Home services</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>01 / SERVICE MARKETPLACE</span><span class="visual-index">CASE 001</span></div><div class="visual-title">WorkNexus</div><span class="visual-symbol">⌂</span></div></a><div class="card-body"><div class="card-kicker">PRODUCT DESIGN · DESKTOP + MOBILE</div><h3>WorkNexus India</h3><p class="card-goal">Make local home services more accessible, transparent, and trustworthy.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span><span class="tool">GOOGLE FORMS</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/worknexus.html">View case study <span>↗</span></a></div></div></article>
 <article class="project-card reveal delay-1" data-tilt><a class="card-visual-link" href="projects/agrisathi.html" aria-label="Open AgriSathi case study"><div class="card-visual agri"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Your farm, at a glance</b><div class="mini-metric">Farm dashboard</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>02 / SMART FARMING</span><span class="visual-index">CASE 002</span></div><div class="visual-title">AgriSathi</div><span class="visual-symbol">✳</span></div></a><div class="card-body"><div class="card-kicker">UI/UX DESIGN · ANDROID APP</div><h3>AgriSathi</h3><p class="card-goal">Bring useful farming information and everyday planning tools into one clearer experience.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/agrisathi.html">View case study <span>↗</span></a></div></div></article>
@@ -776,139 +776,114 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if('Intersec
 const sections=$$('main section[id]'),links=$$('#navLinks a[href^="#"]');if('IntersectionObserver'in window){const navIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>navIO.observe(s))}
 const glow=$('#cursorGlow');if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){window.addEventListener('pointermove',e=>{glow.style.setProperty('--cx',e.clientX+'px');glow.style.setProperty('--cy',e.clientY+'px')},{passive:true})}else{glow.hidden=true}$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<900||reduce)return;const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%')})});
 
-/* Spider Protocol — transparent Sketchfab viewer with real clip playback. */
+/* Spider Protocol — Sketchfab init callbacks, transparency and real animation tracks. */
 const spiderStage=document.querySelector('.hero-art');
 const spiderVisual=document.querySelector('.spider-visual');
 const spiderButtons=[...document.querySelectorAll('[data-spider-action]')];
 const spiderStatus=document.getElementById('spiderStatus');
 const spiderModelFrame=document.getElementById('spiderModelFrame');
-let spiderViewerApi=null,spiderModelAnimations=[],spiderModelReady=false,spiderCurrentClip=null,spiderManualAction=false;
+let spiderViewerApi=null,spiderModelAnimations=[],spiderModelReady=false,spiderCurrentClip=null,spiderActionTimer=null;
 const spiderAnimationHints={
- backflip:['backflip','flip','somersault'],
- swing:['swing','web','hang'],
- sense:['alert','sense','spider-sense'],
- uppercut:['punch','uppercut','attack'],
- dance:['dance'],
- miguel:['pose','walk','stance'],
- wristband:['wrist','watch','check','inspect','look at','arm','device'],
- clean:['wipe','clean','brush','dust','polish','scrub','rub']
+ backflip:['jump','flip','somersault'],
+ swing:['web shoot','web','swing'],
+ sense:['secondary idle','idle','stance'],
+ uppercut:['web shoot','jump','attack'],
+ dance:['walk','run'],
+ miguel:['secondary idle','run','walk'],
+ wristband:['secondary idle','idle'],
+ clean:['walk','secondary idle','idle'],
+ random:[]
 };
 function setSpiderModelStatus(message){if(spiderStatus)spiderStatus.textContent=message;}
 function animationName(anim){return String(anim?.[1]||'Animation').trim();}
-function findSpiderIdle(){
- return spiderModelAnimations.find(a=>['idle','stand','breath','wait','loop'].some(h=>animationName(a).toLowerCase().includes(h)))||spiderModelAnimations[0]||null;
-}
-function chooseSpiderClip(action){
+function pickSpiderClip(action){
+ if(!spiderModelAnimations.length)return null;
  if(action==='random'){
   const pool=spiderModelAnimations.filter(a=>a[0]!==spiderCurrentClip);
-  return pool[Math.floor(Math.random()*pool.length)]||spiderModelAnimations[0]||null;
+  return pool[Math.floor(Math.random()*pool.length)]||spiderModelAnimations[0];
  }
  const hints=spiderAnimationHints[action]||[];
  return spiderModelAnimations.find(anim=>hints.some(h=>animationName(anim).toLowerCase().includes(h)))||null;
 }
-function playSpiderClip(clip,cycle='one'){
+function playSpiderClip(clip,action){
  if(!spiderViewerApi||!spiderModelReady||!clip)return false;
- spiderManualAction=cycle==='one';
+ clearTimeout(spiderActionTimer);
  spiderViewerApi.setCurrentAnimationByUID(clip[0],err=>{
-  if(err){spiderManualAction=false;setSpiderModelStatus('MODEL ANIMATION FAILED / CHECK VIEWER CONNECTION');return;}
-  spiderViewerApi.setCycleMode(cycle,cycleErr=>{
-   if(cycleErr){spiderManualAction=false;setSpiderModelStatus('ANIMATION MODE FAILED / TRY AGAIN');return;}
+  if(err){setSpiderModelStatus('CLIP SELECTION FAILED: '+animationName(clip));return;}
+  spiderViewerApi.setCycleMode('one',cycleErr=>{
+   if(cycleErr){setSpiderModelStatus('PLAYBACK MODE FAILED: '+animationName(clip));return;}
    spiderViewerApi.play(playErr=>{
-    if(playErr){spiderManualAction=false;setSpiderModelStatus('ANIMATION PLAYBACK FAILED / TRY AGAIN');return;}
+    if(playErr){setSpiderModelStatus('PLAYBACK FAILED: '+animationName(clip));return;}
     spiderCurrentClip=clip[0];
-    setSpiderModelStatus(animationName(clip).toUpperCase()+' / PLAYING');
+    spiderButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.spiderAction===action)));
+    if(spiderStage)spiderStage.dataset.action=action;
+    setSpiderModelStatus('PLAYING REAL MODEL CLIP: '+animationName(clip).toUpperCase());
+    const duration=Number(clip[2])||3;
+    spiderActionTimer=setTimeout(()=>startSpiderIdle(),Math.max(1200,duration*1000+250));
    });
   });
  });
  return true;
 }
-function startSpiderAmbient(){
+function startSpiderIdle(){
  if(!spiderViewerApi||!spiderModelReady||!spiderModelAnimations.length)return;
- const idle=findSpiderIdle();
- if(spiderModelAnimations.length>1){
-  spiderManualAction=false;
-  spiderViewerApi.setCurrentAnimationByUID((idle||spiderModelAnimations[0])[0],err=>{
-   if(err){setSpiderModelStatus('IDLE ANIMATION COULD NOT BE SELECTED');return;}
-   spiderViewerApi.setCycleMode('loopAll',cycleErr=>{
-    if(cycleErr){playSpiderClip(idle||spiderModelAnimations[0],'loopOne');return;}
-    spiderViewerApi.play(()=>{});
-    setSpiderModelStatus('AUTO MOTION / '+spiderModelAnimations.length+' MODEL CLIPS IN ROTATION');
-   });
+ const idle=spiderModelAnimations.find(a=>/secondary idle|idle/i.test(animationName(a)))||spiderModelAnimations[0];
+ spiderViewerApi.setCurrentAnimationByUID(idle[0],err=>{
+  if(err){setSpiderModelStatus('MODEL READY / IDLE CLIP UNAVAILABLE');return;}
+  spiderViewerApi.setCycleMode('loopOne',cycleErr=>{
+   if(cycleErr){setSpiderModelStatus('MODEL READY / IDLE LOOP UNAVAILABLE');return;}
+   spiderViewerApi.play(()=>{});
+   spiderCurrentClip=idle[0];
+   spiderButtons.forEach(button=>button.setAttribute('aria-pressed','false'));
+   if(spiderStage)spiderStage.removeAttribute('data-action');
+   setSpiderModelStatus('AUTO IDLE: '+animationName(idle).toUpperCase()+' / '+spiderModelAnimations.length+' CLIPS FOUND');
   });
- }else if(idle){
-  spiderManualAction=false;
-  playSpiderClip(idle,'loopOne');
-  setSpiderModelStatus('LIVING IDLE / '+animationName(idle).toUpperCase());
- }else{
-  setSpiderModelStatus('MODEL LOADED / NO RIGGED ANIMATION CLIPS');
- }
+ });
 }
-function playSpiderModelAction(action){
- if(!spiderModelReady||!spiderViewerApi){setSpiderModelStatus('3D MODEL LOADING / PLEASE WAIT');return false;}
- const clip=chooseSpiderClip(action);
- if(clip)return playSpiderClip(clip,'one');
- const labels={wristband:'WRISTBAND CHECK',clean:'SUIT CLEANING'};
- if(action==='wristband'||action==='clean'){
-  setSpiderModelStatus(labels[action]+' CLIP IS NOT INCLUDED IN THIS MODEL. AVAILABLE CLIPS: '+(spiderModelAnimations.map(animationName).join(', ')||'NONE'));
-  return false;
- }
- if(action==='random'&&spiderModelAnimations.length===1)return playSpiderClip(spiderModelAnimations[0],'one');
- if(spiderModelAnimations.length){
-  setSpiderModelStatus('NO MATCHING '+action.toUpperCase()+' CLIP. TRY RANDOM ACTION.');
-  return false;
- }
- setSpiderModelStatus('THIS MODEL HAS NO RIGGED ACTION CLIPS. ONLY VIEWER ROTATION IS AVAILABLE.');
- return false;
+function runSpiderAction(action){
+ if(!spiderModelReady||!spiderViewerApi){setSpiderModelStatus('MODEL IS STILL LOADING — TRY AGAIN IN A MOMENT');return;}
+ const clip=pickSpiderClip(action);
+ if(!clip){setSpiderModelStatus('NO MATCHING CLIP FOR '+action.toUpperCase()+' / AVAILABLE: '+spiderModelAnimations.map(animationName).join(', '));return;}
+ const exact=(spiderAnimationHints[action]||[]).some(h=>animationName(clip).toLowerCase().includes(h));
+ const ok=playSpiderClip(clip,action);
+ if(ok&&!exact)setSpiderModelStatus(action.toUpperCase()+' / CLOSEST AVAILABLE RIGGED CLIP: '+animationName(clip).toUpperCase());
 }
 function initSpiderModel(){
- if(!spiderModelFrame||!window.Sketchfab)return;
+ if(!spiderModelFrame||!window.Sketchfab){setSpiderModelStatus('SKETCHFAB API SCRIPT NOT AVAILABLE');return;}
  const client=new Sketchfab('1.12.1',spiderModelFrame);
- client.init('25f852c6e434494f8ab8e41aab7e0341',{
+ client.init('b295516856864aefb7a32be51738bf18',{
+  autostart:1,preload:1,transparent:1,autospin:0,
+  ui_controls:0,ui_infos:0,ui_watermark:1,ui_watermark_link:1,
+  ui_hint:1,ui_help:0,ui_fullscreen:0,ui_annotations:0,ui_theme:'dark',
   success:api=>{
    spiderViewerApi=api;
    api.addEventListener('viewerready',()=>{
-    spiderModelReady=true;
     try{api.setBackground({transparent:true},()=>{});}catch(e){}
     api.getAnimations((err,animations)=>{
-     spiderModelAnimations=err?[]:(animations||[]);
-     if(err)setSpiderModelStatus('MODEL LOADED / ANIMATION LIST UNAVAILABLE');
-     else startSpiderAmbient();
+     if(err){setSpiderModelStatus('MODEL LOADED BUT CLIP LIST FAILED');return;}
+     spiderModelAnimations=animations||[];
+     if(!spiderModelAnimations.length){setSpiderModelStatus('MODEL LOADED — NO ANIMATION TRACKS FOUND');return;}
+     setSpiderModelStatus('MODEL READY / '+spiderModelAnimations.length+' ANIMATION TRACKS FOUND');
+     startSpiderIdle();
     });
    });
-   api.addEventListener('animationEnded',()=>{
-    if(!spiderModelReady||!spiderManualAction)return;
-    spiderManualAction=false;
-    spiderButtons.forEach(button=>button.setAttribute('aria-pressed','false'));
-    if(spiderStage)spiderStage.removeAttribute('data-action');
-    startSpiderAmbient();
-   });
+   api.addEventListener('animationEnded',()=>{clearTimeout(spiderActionTimer);startSpiderIdle();});
+   api.addEventListener('viewerstart',()=>setSpiderModelStatus('3D VIEWER STARTED / LOADING MODEL TRACKS'));
    api.start();
   },
-  error:()=>setSpiderModelStatus('3D VIEWER FAILED TO LOAD / REFRESH TO RETRY'),
-  autostart:1,transparent:1,ui_controls:0,ui_infos:0,ui_watermark:1,
-  ui_watermark_link:1,ui_hint:1,ui_help:0,ui_fullscreen:0,
-  ui_annotations:0,ui_theme:'dark',preload:1,autospin:0.08
+  error:()=>setSpiderModelStatus('SKETCHFAB VIEWER INIT FAILED — CHECK MODEL ACCESS')
  });
 }
 const sketchfabApiScript=document.createElement('script');
 sketchfabApiScript.src='https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js';
 sketchfabApiScript.async=true;
 sketchfabApiScript.onload=initSpiderModel;
-sketchfabApiScript.onerror=()=>setSpiderModelStatus('3D VIEWER API UNAVAILABLE');
+sketchfabApiScript.onerror=()=>setSpiderModelStatus('SKETCHFAB API SCRIPT FAILED TO LOAD');
 document.head.appendChild(sketchfabApiScript);
 spiderButtons.forEach(button=>button.addEventListener('click',()=>{
- const action=button.dataset.spiderAction;
- if(!spiderVisual||!spiderStage)return;
- const started=playSpiderModelAction(action);
- if(started){
-  spiderStage.dataset.action=action;
-  spiderButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
- }else{
-  button.setAttribute('aria-pressed','false');
-  spiderStage.removeAttribute('data-action');
- }
+ runSpiderAction(button.dataset.spiderAction);
 }));
-/* The iframe stays transparent; Sketchfab handles actual rigged motion and touch rotation. */
+/* Viewer transparency is requested at init and reinforced after viewerready. */
 
 /* Audio-only Calling theme player. Playback is controlled from the single header component. */
 let callingPlayer=null,callingReady=false;
