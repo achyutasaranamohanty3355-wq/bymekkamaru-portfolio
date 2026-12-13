@@ -674,6 +674,20 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 @media(max-width:680px){.upgrade-notice-wrap{padding-top:14px}.upgrade-notice{padding:14px 15px 15px;border-radius:15px}.upgrade-notice p{font-size:12px;line-height:1.6}.upgrade-kicker{font-size:9px;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){.upgrade-notice{backdrop-filter:none;-webkit-backdrop-filter:none}}
 
+
+/* First-upgrade disclaimer: clearly labelled glass panel directly below the header. */
+.upgrade-notice-wrap{position:relative;z-index:4;padding-top:20px;padding-bottom:4px}
+.upgrade-notice{position:relative;overflow:hidden;padding:18px 22px 19px;border:1px solid rgba(137,177,237,.32);border-radius:20px;background:linear-gradient(115deg,rgba(35,56,91,.68),rgba(17,25,41,.76) 58%,rgba(50,34,48,.48));backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 14px 38px rgba(0,0,0,.22),0 0 28px rgba(52,120,246,.07)}
+.upgrade-notice:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#79a8ff,#ef7777);box-shadow:0 0 18px rgba(121,168,255,.42)}
+.upgrade-notice:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,rgba(255,255,255,.045),transparent 42%)}
+.upgrade-notice-top{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.upgrade-indicator{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#f2bd65;box-shadow:0 0 12px rgba(242,189,101,.65)}
+.upgrade-kicker{font:700 11px 'DM Mono',monospace;letter-spacing:.16em;color:#dce8ff}
+.upgrade-phase{margin-left:auto;font:9px 'DM Mono',monospace;letter-spacing:.1em;color:#9aaac4}
+.upgrade-notice p{position:relative;z-index:1;margin:0;color:#dce3ef;font-size:13px;line-height:1.7;max-width:1050px}
+@media(max-width:680px){.upgrade-notice-wrap{padding-top:14px;padding-bottom:2px}.upgrade-notice{padding:15px 16px 16px;border-radius:17px}.upgrade-notice p{font-size:12px;line-height:1.65}.upgrade-kicker{font-size:10px;letter-spacing:.14em}.upgrade-phase{font-size:8px;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){.upgrade-notice{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
@@ -684,9 +698,9 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 </div><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button><nav class="navlinks" id="navLinks" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a class="nav-cta" href="#contact">Let's connect ↗</a></nav></div></header>
 <main id="main">
 <div class="wrap upgrade-notice-wrap">
- <aside class="upgrade-notice" role="status" aria-label="Portfolio upgrade notice">
-  <div class="upgrade-notice-top"><span class="upgrade-indicator" aria-hidden="true"></span><span class="upgrade-kicker">PORTFOLIO UPDATE IN PROGRESS</span><span class="upgrade-phase">PHASE 01</span></div>
-  <p>This portfolio is currently undergoing its first major upgrade. Some 3D features, animations, and interactive controls may be temporarily unavailable or may not work as expected while improvements are being made. Thank you for your patience as I make the experience better.</p>
+ <aside class="upgrade-notice" role="note" aria-label="Portfolio upgrade disclaimer">
+  <div class="upgrade-notice-top"><span class="upgrade-indicator" aria-hidden="true"></span><strong class="upgrade-kicker">DISCLAIMER</strong><span class="upgrade-phase">FIRST MAJOR UPGRADE</span></div>
+  <p>This portfolio is currently undergoing its first major upgrade. During this process, some 3D features, animations, and interactive buttons may be temporarily unavailable or may not function as intended. I’m actively improving the experience, and appreciate your understanding while these updates are in progress.</p>
  </aside>
 </div>
 <section class="hero" id="top"><div class="hero-glow"></div><div class="wrap hero-grid"><div class="hero-copy-wrap reveal"><span class="availability">OPEN TO ENTRY-LEVEL ROLES & INTERNSHIPS</span><div class="eyebrow" style="margin-top:22px">PRODUCT DESIGN · UI/UX · DIGITAL EXPERIENCES</div><h1>Designing<br>with <span>intent.</span></h1><div class="role">Product Designer <span class="muted">/</span> UI/UX Designer</div><p class="hero-copy">I turn everyday problems into thoughtful digital experiences. I enjoy understanding user needs, shaping clear journeys, and creating interfaces that make complex things feel simple.</p><div class="actions"><a class="btn btn-primary magnetic" href="#work">Explore selected work <span>↘</span></a><a class="btn btn-quiet" href="#about">A little about me ↗</a></div>
