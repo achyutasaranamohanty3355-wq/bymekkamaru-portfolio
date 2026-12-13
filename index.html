@@ -849,12 +849,12 @@ function initSpiderModel(){
    spiderViewerApi=api;
    api.addEventListener('viewerready',()=>{
     spiderModelReady=true;
-    try{api.setBackground({color:[8,10,16],transparent:true},()=>{});}catch(e){}
+    try{api.setBackground({transparent:true},()=>{});}catch(e){}
     api.getAnimations((err,animations)=>{
      spiderModelAnimations=err?[]:(animations||[]);
      const idle=spiderModelAnimations.find(a=>['idle','stand','breath','wait','loop'].some(h=>animationName(a).toLowerCase().includes(h)))||spiderModelAnimations[0];
      if(idle){
-      playSpiderClip(idle,'loop');
+      playSpiderClip(idle,'loopOne');
       setSpiderModelStatus('3D MODEL READY / IDLE: '+animationName(idle).toUpperCase());
      }else{
       setSpiderModelStatus('3D MODEL READY / NO RIGGED CLIPS — DISPLAY MOTION ACTIVE');
@@ -864,7 +864,7 @@ function initSpiderModel(){
    api.addEventListener('animationEnded',()=>{
     if(spiderModelReady&&spiderModelAnimations.length){
      const idle=spiderModelAnimations.find(a=>['idle','stand','breath','wait','loop'].some(h=>animationName(a).toLowerCase().includes(h)))||spiderModelAnimations[0];
-     if(idle&&spiderCurrentClip!==idle[0])playSpiderClip(idle,'loop');
+     if(idle&&spiderCurrentClip!==idle[0])playSpiderClip(idle,'loopOne');
      else setSpiderModelStatus('ANIMATION COMPLETE / IDLE READY');
     }
    });
