@@ -675,18 +675,21 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 @media(prefers-reduced-motion:reduce){.upgrade-notice{backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 
-/* First-upgrade disclaimer: clearly labelled glass panel directly below the header. */
+/* First-upgrade disclaimer: prominent red-lit glass panel directly below the header. */
 .upgrade-notice-wrap{position:relative;z-index:4;padding-top:20px;padding-bottom:4px}
-.upgrade-notice{position:relative;overflow:hidden;padding:18px 22px 19px;border:1px solid rgba(137,177,237,.32);border-radius:20px;background:linear-gradient(115deg,rgba(35,56,91,.68),rgba(17,25,41,.76) 58%,rgba(50,34,48,.48));backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 14px 38px rgba(0,0,0,.22),0 0 28px rgba(52,120,246,.07)}
-.upgrade-notice:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#79a8ff,#ef7777);box-shadow:0 0 18px rgba(121,168,255,.42)}
-.upgrade-notice:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,rgba(255,255,255,.045),transparent 42%)}
+.upgrade-notice{position:relative;isolation:isolate;overflow:hidden;padding:18px 22px 19px;border:1px solid rgba(255,66,82,.78);border-radius:20px;background:linear-gradient(115deg,rgba(42,22,35,.78),rgba(18,17,29,.82) 58%,rgba(49,20,32,.62));backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:inset 0 0 13px rgba(255,35,58,.16),inset 0 1px 0 rgba(255,255,255,.13),0 0 5px rgba(255,28,50,.72),0 0 15px rgba(255,25,48,.48),0 0 32px rgba(255,20,45,.28),0 14px 38px rgba(0,0,0,.28);animation:noticeRedPulse 3.8s ease-in-out infinite}
+.upgrade-notice:before{content:"";position:absolute;z-index:0;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,rgba(255,65,80,.28),#ff263f 22%,#ffd0d5 31%,#ff263f 40%,rgba(255,65,80,.24) 66%,#ff263f 82%,rgba(255,65,80,.28));background-size:260% 100%;animation:noticeBorderFeed 4.2s linear infinite; -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.upgrade-notice:after{content:"";position:absolute;z-index:0;inset:1px;border-radius:19px;pointer-events:none;background:linear-gradient(110deg,rgba(255,255,255,.065),transparent 38%,rgba(255,30,55,.055) 72%,transparent);box-shadow:inset 0 0 22px rgba(255,30,55,.13)}
 .upgrade-notice-top{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin-bottom:9px}
-.upgrade-indicator{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#f2bd65;box-shadow:0 0 12px rgba(242,189,101,.65)}
-.upgrade-kicker{font:700 11px 'DM Mono',monospace;letter-spacing:.16em;color:#dce8ff}
-.upgrade-phase{margin-left:auto;font:9px 'DM Mono',monospace;letter-spacing:.1em;color:#9aaac4}
-.upgrade-notice p{position:relative;z-index:1;margin:0;color:#dce3ef;font-size:13px;line-height:1.7;max-width:1050px}
-@media(max-width:680px){.upgrade-notice-wrap{padding-top:14px;padding-bottom:2px}.upgrade-notice{padding:15px 16px 16px;border-radius:17px}.upgrade-notice p{font-size:12px;line-height:1.65}.upgrade-kicker{font-size:10px;letter-spacing:.14em}.upgrade-phase{font-size:8px;letter-spacing:.06em}}
-@media(prefers-reduced-motion:reduce){.upgrade-notice{backdrop-filter:none;-webkit-backdrop-filter:none}}
+.upgrade-indicator{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#ff5365;box-shadow:0 0 7px #ff263f,0 0 15px rgba(255,38,63,.9);animation:noticeIndicatorPulse 1.8s ease-in-out infinite}
+.upgrade-kicker{font:700 11px 'DM Mono',monospace;letter-spacing:.16em;color:#fff0f2;text-shadow:0 0 10px rgba(255,60,80,.55)}
+.upgrade-phase{margin-left:auto;font:9px 'DM Mono',monospace;letter-spacing:.1em;color:#d6a5ad}
+.upgrade-notice p{position:relative;z-index:1;margin:0;color:#f0e3e7;font-size:13px;line-height:1.7;max-width:1050px}
+@keyframes noticeBorderFeed{0%{background-position:0% 50%;filter:brightness(.88)}50%{filter:brightness(1.5)}100%{background-position:260% 50%;filter:brightness(.88)}}
+@keyframes noticeRedPulse{0%,100%{box-shadow:inset 0 0 10px rgba(255,35,58,.13),inset 0 1px 0 rgba(255,255,255,.13),0 0 4px rgba(255,28,50,.58),0 0 13px rgba(255,25,48,.36),0 0 26px rgba(255,20,45,.2),0 14px 38px rgba(0,0,0,.28)}50%{box-shadow:inset 0 0 18px rgba(255,35,58,.24),inset 0 1px 0 rgba(255,255,255,.16),0 0 7px rgba(255,28,50,.9),0 0 20px rgba(255,25,48,.62),0 0 40px rgba(255,20,45,.34),0 14px 38px rgba(0,0,0,.28)}}
+@keyframes noticeIndicatorPulse{0%,100%{opacity:.72;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+@media(max-width:680px){.upgrade-notice-wrap{padding-top:14px;padding-bottom:2px}.upgrade-notice{padding:15px 16px 16px;border-radius:17px}.upgrade-notice:after{border-radius:16px}.upgrade-notice p{font-size:12px;line-height:1.65}.upgrade-kicker{font-size:10px;letter-spacing:.14em}.upgrade-phase{font-size:8px;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){.upgrade-notice,.upgrade-notice:before,.upgrade-indicator{animation:none!important}.upgrade-notice{backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 </style>
 </head>
