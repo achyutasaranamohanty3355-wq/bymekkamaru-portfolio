@@ -82,35 +82,44 @@ function addSuitDetails() {
   bones.spine_03.add(emblem);
 }
 function rememberRig(root) {
-  bones = {};
+  // Normalize common Blender, Mixamo and Unreal humanoid bone names into one action rig.
+  const found = [];
   root.traverse(node => {
-    if (node.isBone) bones[node.name] = node;
+    if (node.isBone) found.push(node);
     if (node.name === 'Eyebrows') node.visible = false;
     if (node.isSkinnedMesh) {
       node.castShadow = true; node.receiveShadow = true;
-      const geometry = node.geometry, position = geometry.attributes.position;
-      const colors = new Float32Array(position.count * 3);
-      const red = new THREE.Color('#c91d32'), blue = new THREE.Color('#173c85'), dark = new THREE.Color('#090f21');
-      for (let i = 0; i < position.count; i++) {
-        const x = position.getX(i), y = position.getY(i);
-        let color = y < .68 ? blue : y > 1.57 ? red : Math.abs(x) > .31 && y < 1.5 ? blue : red;
-        if (y > .67 && y < .78) color = color.clone().lerp(dark, .13);
-        colors[i * 3] = color.r; colors[i * 3 + 1] = color.g; colors[i * 3 + 2] = color.b;
-      }
-      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-      node.material = new THREE.MeshStandardMaterial({
-        color: 0xffffff, vertexColors: true, metalness: .12, roughness: .55,
-        emissive: new THREE.Color('#10060c'), emissiveIntensity: .16
+      // Preserve the model's authored Spider-Verse textures and material maps.
+      const mats = Array.isArray(node.material) ? node.material : [node.material];
+      mats.forEach(mat => {
+        if (!mat) return;
+        if ('roughness' in mat) mat.roughness = Math.max(.28, Math.min(.82, mat.roughness ?? .55));
+        mat.needsUpdate = true;
       });
     }
-    if (node.name === 'Eyes') node.material = new THREE.MeshStandardMaterial({
-      color: 0xf2f7ff, emissive: 0x9bbdff, emissiveIntensity: .18, roughness: .22, metalness: .08
-    });
   });
-  for (const [name, bone] of Object.entries(bones)) restPose.set(name, bone.quaternion.clone());
-  if (!bones.pelvis || !bones.spine_03 || !bones.Head || !bones.upperarm_l || !bones.upperarm_r) {
-    throw new Error('The loaded character is missing required humanoid rig bones.');
+  const norm = name => name.toLowerCase().replace(/mixamorig|armature|skeleton/g, '').replace(/[^a-z0-9]/g, '');
+  const choose = patterns => found.find(b => patterns.some(p => p.test(norm(b.name))));
+  bones = {
+    pelvis: choose([/^hips$/, /^pelvis$/]),
+    spine_02: choose([/^spine1$/, /^spine02$/, /^spine2$/, /^chest$/]),
+    spine_03: choose([/^spine2$/, /^spine03$/, /^spine3$/, /^upperchest$/]),
+    Head: choose([/^head$/]),
+    upperarm_l: choose([/^leftarm$/, /^leftupperarm$/, /^upperarmleft$/, /^lupperarm$/]),
+    upperarm_r: choose([/^rightarm$/, /^rightupperarm$/, /^upperarmright$/, /^rupperarm$/]),
+    lowerarm_l: choose([/^leftforearm$/, /^leftlowerarm$/, /^forearmleft$/, /^llowerarm$/]),
+    lowerarm_r: choose([/^rightforearm$/, /^rightlowerarm$/, /^forearmright$/, /^rlowerarm$/]),
+    thigh_l: choose([/^leftupleg$/, /^leftthigh$/, /^thighleft$/, /^lthigh$/]),
+    thigh_r: choose([/^rightupleg$/, /^rightthigh$/, /^thighright$/, /^rthigh$/]),
+    calf_l: choose([/^leftleg$/, /^leftcalf$/, /^calfleft$/, /^lcalf$/]),
+    calf_r: choose([/^rightleg$/, /^rightcalf$/, /^calfright$/, /^rcalf$/])
+  };
+  for (const [name, bone] of Object.entries(bones)) {
+    if (bone) restPose.set(name, bone.quaternion.clone());
   }
+  const required = ['pelvis', 'spine_03', 'Head', 'upperarm_l', 'upperarm_r'];
+  const missing = required.filter(name => !bones[name]);
+  if (missing.length) throw new Error('Unsupported humanoid rig; missing: ' + missing.join(', '));
   addSuitDetails();
 }
 function restoreRigPose() {
