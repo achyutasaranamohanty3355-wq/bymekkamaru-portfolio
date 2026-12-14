@@ -64,3 +64,7 @@
 
 .model-credit{position:absolute;z-index:5;bottom:-25px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#9898a8;font:7px var(--mono);letter-spacing:.08em;text-align:center}
 @media(max-width:640px){.model-credit{font-size:6px;bottom:-23px;letter-spacing:.045em}}
+
+/* Keep the audio-only YouTube iframe at the required minimum size while visually off-canvas. */
+.youtube-player{position:fixed!important;width:200px!important;height:200px!important;min-width:200px!important;min-height:200px!important;left:-220px!important;top:0!important;bottom:auto!important;overflow:hidden!important;opacity:.001!important;pointer-events:none!important;z-index:-1!important}
+.youtube-player iframe{width:200px!important;height:200px!important;border:0!important}

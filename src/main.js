@@ -240,11 +240,13 @@ function setMusicButton(playing, label = '') {
 }
 window.onYouTubeIframeAPIReady = () => {
   ytPlayer = new YT.Player('youtubePlayer', {
-    height: '0', width: '0', videoId: 'D5d5xinZI3E',
-    playerVars: { playsinline: 1, controls: 0, rel: 0, modestbranding: 1 },
+    height: '200', width: '200', videoId: 'D5d5xinZI3E',
+    playerVars: { playsinline: 1, controls: 0, rel: 0, modestbranding: 1, origin: window.location.origin },
     events: {
       onReady: () => {
         ytReady = true;
+        const playerFrame = $('#youtubePlayer').querySelector('iframe');
+        if (playerFrame) playerFrame.referrerPolicy = 'strict-origin-when-cross-origin';
         ytPlayer.setVolume(100);
         setMusicButton(false);
         if (wantsPlay) ytPlayer.playVideo();
@@ -261,7 +263,7 @@ window.onYouTubeIframeAPIReady = () => {
         musicButton.textContent = '!';
         musicButton.setAttribute('aria-pressed', 'false');
         musicButton.setAttribute('aria-label', 'Calling theme unavailable');
-        musicButton.title = 'YouTube could not load this track';
+        musicButton.title = 'YouTube playback error ' + event.data + ' — open the song on YouTube';
       }
     }
   });
