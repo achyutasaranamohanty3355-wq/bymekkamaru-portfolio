@@ -61,3 +61,6 @@
 @media(prefers-reduced-motion:reduce){
   .music-control-glass:before,.music-control-glass .music-song-button[aria-pressed="true"]{animation:none}
 }
+
+.model-credit{position:absolute;z-index:5;bottom:-25px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#9898a8;font:7px var(--mono);letter-spacing:.08em;text-align:center}
+@media(max-width:640px){.model-credit{font-size:6px;bottom:-23px;letter-spacing:.045em}}
