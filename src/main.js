@@ -40,7 +40,7 @@ document.querySelectorAll('.glitch').forEach(el => el.dataset.text = el.textCont
 
 // Rigged full-body suit avatar with custom skeleton-driven Spider Protocol actions.
 const canvas = $('#spiderCanvas'), fallback = $('#modelFallback'), loaderUI = $('#modelLoader');
-let THREE, renderer, scene, camera, controls, avatar, raf, visible = true, sceneTime = 0;
+let renderer, scene, camera, controls, avatar, raf, visible = true, sceneTime = 0;
 let activeMove = 'idle', moveStarted = 0, userInteracting = false, resumeTimer;
 let bones = {}, restPose = new Map();
 const protocolButtons = [...document.querySelectorAll('.protocol-action')];
