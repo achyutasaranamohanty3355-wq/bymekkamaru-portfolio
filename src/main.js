@@ -177,7 +177,34 @@ window.onYouTubeIframeAPIReady = () => {
   ytPlayer = new YT.Player('youtubePlayer', {
     height: '0', width: '0', videoId: 'D5d5xinZI3E',
     playerVars: { playsinline: 1, controls: 0, rel: 0 },
-    events: { onReady: () => { ytReady = true; if (wantsPlay) ytPlayer.playVideo(); } }
+    events: {
+      onReady: () => {
+        ytReady = true;
+        $('#musicPlay').textContent = '▶';
+        $('#musicPlay').setAttribute('aria-label', 'Play music');
+        $('#musicMute').textContent = '♫';
+        $('#musicMute').setAttribute('aria-label', 'Mute music');
+        if (wantsPlay) {
+          ytPlayer.playVideo();
+          $('#musicPlay').textContent = 'Ⅱ';
+          $('#musicPlay').setAttribute('aria-label', 'Pause music');
+        }
+      },
+      onStateChange: event => {
+        if (event.data === YT.PlayerState.PLAYING) {
+          $('#musicPlay').textContent = 'Ⅱ';
+          $('#musicPlay').setAttribute('aria-label', 'Pause music');
+        } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+          $('#musicPlay').textContent = '▶';
+          $('#musicPlay').setAttribute('aria-label', 'Play music');
+        }
+      },
+      onError: () => {
+        $('#musicPlay').textContent = '!';
+        $('#musicPlay').setAttribute('aria-label', 'Music unavailable');
+        $('#musicPlay').title = 'YouTube could not load this track';
+      }
+    }
   });
 };
 const api = document.createElement('script'); api.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(api);
