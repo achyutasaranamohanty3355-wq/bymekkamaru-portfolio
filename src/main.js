@@ -1,7 +1,5 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger.js';
 import './style.css';
@@ -44,7 +42,7 @@ document.querySelectorAll('.glitch').forEach(el => el.dataset.text = el.textCont
 // Procedural Three.js character and original scripted Spider Protocol animations.
 // This character is built from original geometry; it does not require an external GLB or clip files.
 const canvas = $('#spiderCanvas'), fallback = $('#modelFallback'), loaderUI = $('#modelLoader');
-let renderer, scene, camera, controls, avatar, raf, visible = true;
+let renderer, scene, camera, controls, avatar, raf, visible = true, sceneTime = 0;
 let activeMove = 'idle', moveStarted = 0, userInteracting = false, resumeTimer;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const protocolButtons = [...document.querySelectorAll('.protocol-action')];
@@ -122,7 +120,7 @@ function resetPose() {
 }
 function playMove(key) {
   if (!avatar) return;
-  activeMove = key; moveStarted = performance.now() / 1000;
+  activeMove = key; moveStarted = sceneTime;
   protocolButtons.forEach(b => b.classList.toggle('active', b.dataset.action === key));
   status('ACTIVE ROUTINE: ' + key.replace('uppercut', 'uppercut').toUpperCase() + ' · PROCEDURAL');
 }
@@ -221,6 +219,7 @@ function initScene() {
     const render = () => {
       raf = requestAnimationFrame(render);
       const delta = Math.min(clock.getDelta(), .05);
+      sceneTime = clock.elapsedTime;
       if (visible && document.visibilityState === 'visible') {
         if (!userInteracting) animateAvatar(clock.elapsedTime);
         controls.update(); renderer.render(scene, camera);
