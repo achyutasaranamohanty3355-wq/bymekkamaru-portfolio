@@ -230,7 +230,7 @@ $('#protocolActions').addEventListener('click', e => {
 initScene();
 
 // YouTube IFrame API controls: playback starts only after an explicit visitor action.
-let ytPlayer, ytReady = false, wantsPlay = false;
+let ytPlayer, ytReady = false, wantsPlay = false, ytUnavailable = false;
 const musicButton = $('#musicPlay');
 function setMusicButton(playing, label = '') {
   musicButton.textContent = playing ? 'Ⅱ' : '♫';
@@ -258,12 +258,13 @@ window.onYouTubeIframeAPIReady = () => {
           setMusicButton(false);
         }
       },
-      onError: () => {
+      onError: event => {
         wantsPlay = false;
-        musicButton.textContent = '!';
+        ytUnavailable = true;
+        musicButton.textContent = '↗';
         musicButton.setAttribute('aria-pressed', 'false');
-        musicButton.setAttribute('aria-label', 'Calling theme unavailable');
-        musicButton.title = 'YouTube playback error ' + event.data + ' — open the song on YouTube';
+        musicButton.setAttribute('aria-label', 'Open Calling on YouTube');
+        musicButton.title = 'Embedded playback is unavailable (YouTube error ' + event.data + '). Click to open Calling on YouTube.';
       }
     }
   });
@@ -273,6 +274,10 @@ api.src = 'https://www.youtube.com/iframe_api';
 api.async = true;
 document.head.appendChild(api);
 musicButton.addEventListener('click', () => {
+  if (ytUnavailable) {
+    window.open('https://youtu.be/D5d5xinZI3E?si=uBCQvSy7hoPqFAo_', '_blank', 'noopener,noreferrer');
+    return;
+  }
   if (!ytReady) {
     wantsPlay = !wantsPlay;
     musicButton.textContent = wantsPlay ? '…' : '♫';
