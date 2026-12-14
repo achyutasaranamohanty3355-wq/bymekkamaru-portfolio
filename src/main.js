@@ -1,5 +1,4 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+let THREE, OrbitControls;
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger.js';
 import './style.css';
@@ -186,8 +185,15 @@ function resize() {
   const w = Math.max(1, box.width), h = Math.max(1, box.height);
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
 }
-function initScene() {
+async function initScene() {
   try {
+    // Load the 3D engine separately so the portfolio's initial UI bundle stays lighter.
+    const [threeModule, orbitModule] = await Promise.all([
+      import('three'),
+      import('three/addons/controls/OrbitControls.js')
+    ]);
+    THREE = threeModule;
+    OrbitControls = orbitModule.OrbitControls;
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
