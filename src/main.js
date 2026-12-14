@@ -44,7 +44,8 @@ document.querySelectorAll('.glitch').forEach(el => el.dataset.text = el.textCont
 const canvas = $('#spiderCanvas'), fallback = $('#modelFallback'), loaderUI = $('#modelLoader');
 let renderer, scene, camera, controls, avatar, raf, visible = true, sceneTime = 0;
 let activeMove = 'idle', moveStarted = 0, userInteracting = false, resumeTimer;
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Reuse the reduced-motion preference declared above.
+
 const protocolButtons = [...document.querySelectorAll('.protocol-action')];
 
 function status(message) {
