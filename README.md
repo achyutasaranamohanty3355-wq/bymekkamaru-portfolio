@@ -1,6 +1,6 @@
 # byAchyuta — Spider-Verse Portfolio
 
-A Vite + vanilla JavaScript portfolio using Three.js for the interactive hero, GSAP ScrollTrigger for motion-safe section reveals, and CSS for the Spider-Verse-inspired visual system.
+A Vite + vanilla JavaScript portfolio using Three.js for an original procedural 3D hero character and six scripted Spider Protocol actions. GSAP ScrollTrigger powers motion-safe section reveals.
 
 ## Requirements
 
@@ -14,65 +14,56 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Create a production build with:
+Create and inspect a production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Add the 3D character
+## 3D character and Spider Protocol
 
-Place your optimized, licensed model at:
+The hero character is assembled from original Three.js geometry and materials at runtime. It does not require a downloaded `.glb`, rig, or animation clip files.
 
-```text
-public/models/spiderman.glb
-```
+The six controls are procedural JavaScript routines:
 
-The viewer automatically centers and scales the model. It uses embedded animation clips only. Spider Protocol buttons are enabled only when the GLB contains a clip whose name matches the action (idle/stand/breath, swing/web, flip, dance, punch/attack, or wave/greet). If no matching clips exist, the relevant buttons remain disabled; no animation is fabricated.
+- Idle — breathing-like bob and subtle turn.
+- Web Swing — body lean, arm reach, and alternating leg motion.
+- Backflip — looping aerial rotation and tuck pose (stylized rather than a physically simulated stunt).
+- Dance — rhythmic torso, arm, and leg movement.
+- Uppercut — repeated striking pose.
+- Wave — raised arm and hand motion.
 
-If the file is missing, cannot be decoded, or WebGL is unavailable, the page shows its CSS fallback artwork.
+These are original scripted approximations, not motion-capture clips. The character is a Spider-Verse-inspired fan-style design made from primitive geometry; it is not an official Spider-Man model or a replica of a film/game asset.
 
-### Model licensing and optimization
-
-Use only a model you created, purchased with suitable web-distribution rights, or downloaded under a license that explicitly permits this use. Check attribution, redistribution, and commercial-use requirements before publishing. Spider-Man is a copyrighted character; this portfolio must not ship ripped game/movie assets or unlicensed character files.
-
-For a model you are licensed to use, optimize a copy before adding it:
-
-```bash
-npx @gltf-transform/cli optimize input.glb output.glb --compress meshopt --texture-compress webp
-```
-
-The viewer configures Three.js MeshoptDecoder. Keep the final GLB ideally below 5 MB for mobile performance.
+If WebGL is unavailable, the page falls back to its CSS artwork and disables the 3D controls.
 
 ## Edit portfolio content
 
 - `index.html`: name, headline, section copy, project links, contact details, social links, and metadata.
 - `src/style.css`: colors, typography, spacing, responsive breakpoints, and visual effects. Main palette: red `#E23636`, blue `#1E3A8A`, near-black `#0B0B10`.
-- `src/main.js`: navigation, scroll effects, Three.js viewer, Spider Protocol clip matching, and YouTube music controls.
-- `public/models/spiderman.glb`: optional licensed character model.
+- `src/main.js`: navigation, scroll effects, procedural Three.js character, scripted Spider Protocol routines, and YouTube music controls.
 - `projects/`: existing WorkNexus, FinSaathi, and AgriSathi case-study pages. Keep these paths intact when editing the homepage.
 
 ## Accessibility and performance
 
-- Semantic sections and navigation, keyboard-operable controls, visible browser focus styles, and an accessible canvas label.
+- Semantic sections and navigation, keyboard-operable controls, visible focus styles, and an accessible canvas label.
 - Reduced-motion preference disables scroll reveals and auto-rotation.
-- Renderer pixel ratio is capped at 2; the render loop pauses when the hero is off-screen or the document is hidden.
-- The hero is responsive and the canvas allows vertical page scrolling on touch devices.
-- Music playback begins only after a visitor presses Play; the YouTube player is hidden and has no thumbnail UI.
+- Renderer pixel ratio is capped at 2; rendering pauses when the hero is off-screen or the document is hidden.
+- The canvas allows vertical page scrolling on touch devices.
+- Music playback starts only after a visitor presses Play; the YouTube player is hidden and has no thumbnail UI.
 
 ## Deploy
 
 ### Vercel
 
-Import the GitHub repository, select the intended branch, and use the defaults:
+Import the GitHub repository and select the intended branch. Vite defaults:
 
-- Framework: Vite (or Other with Vite auto-detection)
 - Build command: `npm run build`
 - Output directory: `dist`
 - Install command: `npm install`
 
-Deploy the upgrade branch as a Preview first. Promote it to Production only after checking the desktop and mobile experience and confirming all assets are licensed.
+Deploy the upgrade branch as a Preview first. Promote it to Production only after testing desktop and mobile.
 
 ### Netlify
 
@@ -82,7 +73,3 @@ Deploy the upgrade branch as a Preview first. Promote it to Production only afte
 ### GitHub Pages
 
 Build with `npm run build` and publish the `dist` directory. If deploying under a repository subpath, set Vite's `base` option to the repository path in `vite.config.js` and ensure project-page links use paths compatible with that base.
-
-## Current asset note
-
-This repository intentionally does not include a Spider-Man GLB by default. Until a licensed model is added at the path above, the CSS fallback is expected and the six action controls remain disabled.
