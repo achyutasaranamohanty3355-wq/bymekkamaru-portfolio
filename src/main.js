@@ -263,6 +263,7 @@ window.onYouTubeIframeAPIReady = () => {
         $('#musicPlay').setAttribute('aria-label', 'Play music');
         $('#musicMute').textContent = '♫';
         $('#musicMute').setAttribute('aria-label', 'Mute music');
+        $('#musicMute').setAttribute('aria-pressed', 'false');
         if (wantsPlay) {
           ytPlayer.playVideo();
           $('#musicPlay').textContent = 'Ⅱ';
@@ -298,6 +299,6 @@ $('#musicPlay').addEventListener('click', () => {
 });
 $('#musicMute').addEventListener('click', () => {
   if (!ytReady) return;
-  if (ytPlayer.isMuted()) { ytPlayer.unMute(); $('#musicMute').textContent = '♫'; $('#musicMute').setAttribute('aria-label','Mute music'); }
-  else { ytPlayer.mute(); $('#musicMute').textContent = '×'; $('#musicMute').setAttribute('aria-label','Unmute music'); }
+  if (ytPlayer.isMuted()) { ytPlayer.unMute(); $('#musicMute').textContent = '♫'; $('#musicMute').setAttribute('aria-label','Mute music'); $('#musicMute').setAttribute('aria-pressed','false'); }
+  else { ytPlayer.mute(); $('#musicMute').textContent = '×'; $('#musicMute').setAttribute('aria-label','Unmute music'); $('#musicMute').setAttribute('aria-pressed','true'); }
 });
