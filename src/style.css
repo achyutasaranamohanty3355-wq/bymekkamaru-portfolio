@@ -14,3 +14,50 @@
 @keyframes musicBorderFlow{to{background-position:240% 0}}
 @media(max-width:640px){.about-portrait-frame{min-height:260px;max-height:320px}.about-portrait{min-height:260px;max-height:320px}.music-control-glass{gap:5px;padding:5px 6px}.music-label{font-size:7px}.music-control-glass .icon-button{width:32px;height:32px}.music-control-glass .music-song-button{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.music-control-glass:before{animation:none}.about-portrait{transition:none}}
+
+/* Music module: one primary song control, glass depth and a visible animated red edge. */
+.music-control-glass{
+  isolation:isolate;position:relative;gap:12px;padding:8px 10px 8px 14px;
+  border:1px solid rgba(255,76,91,.96);
+  background:linear-gradient(125deg,rgba(58,19,31,.92),rgba(17,17,29,.94) 58%,rgba(46,17,30,.92));
+  box-shadow:inset 0 0 20px rgba(255,36,58,.2),inset 0 1px 0 rgba(255,255,255,.16),
+    0 0 7px rgba(255,34,55,.72),0 0 22px rgba(255,30,52,.42),0 8px 28px rgba(0,0,0,.42);
+  backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%);
+}
+.music-control-glass:before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:0;
+  background:linear-gradient(110deg,rgba(255,74,90,.12),#ff243e 20%,#fff0f1 34%,#ff243e 48%,rgba(255,74,90,.12) 72%);
+  background-size:260% 100%;animation:musicBorderFlow 2.8s linear infinite;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.music-control-glass:after{
+  content:"";position:absolute;inset:3px;border-radius:12px;pointer-events:none;z-index:0;
+  box-shadow:inset 0 0 16px rgba(255,40,60,.15),0 0 12px rgba(255,40,60,.16);
+}
+.music-control-glass .music-label{position:relative;z-index:1;color:#ffe0e3;font:9px var(--mono);letter-spacing:.1em;white-space:nowrap;text-shadow:0 0 10px rgba(255,100,115,.35)}
+.music-control-glass .music-song-button{
+  position:relative;z-index:2;display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;
+  border:1px solid rgba(255,151,161,.86);border-radius:50%;color:#fff;
+  background:radial-gradient(circle at 35% 28%,rgba(255,126,138,.42),rgba(226,54,54,.24) 58%,rgba(18,12,21,.9));
+  box-shadow:inset 0 0 14px rgba(255,44,63,.26),0 0 12px rgba(255,42,63,.38),0 0 22px rgba(255,42,63,.22);
+  font-size:17px;line-height:1;cursor:pointer;touch-action:manipulation;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.music-control-glass .music-song-button:hover,.music-control-glass .music-song-button:focus-visible{
+  transform:scale(1.06);border-color:#fff;box-shadow:inset 0 0 16px rgba(255,44,63,.38),0 0 17px rgba(255,42,63,.72);outline:none;
+}
+.music-control-glass .music-song-button[aria-pressed="true"]{
+  animation:musicPlayingPulse 1.8s ease-in-out infinite;
+  box-shadow:inset 0 0 18px rgba(255,44,63,.42),0 0 16px rgba(255,42,63,.72),0 0 28px rgba(255,42,63,.38);
+}
+@keyframes musicBorderFlow{to{background-position:260% 0}}
+@keyframes musicPlayingPulse{50%{box-shadow:inset 0 0 22px rgba(255,44,63,.52),0 0 22px rgba(255,42,63,.88),0 0 36px rgba(255,42,63,.5)}}
+@media(max-width:640px){
+  .music-control-glass{gap:7px;padding:6px 7px 6px 10px}
+  .music-control-glass .music-label{font-size:7px}
+  .music-control-glass .music-song-button{flex-basis:36px;width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .music-control-glass:before,.music-control-glass .music-song-button[aria-pressed="true"]{animation:none}
+}
