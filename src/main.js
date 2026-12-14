@@ -49,6 +49,38 @@ function status(message) {
   $('#clipStatus').textContent = message;
   $('#protocolNote').textContent = message;
 }
+function addSuitDetails() {
+  const maskRed = new THREE.MeshStandardMaterial({ color: 0xc91d32, roughness: .48, metalness: .12 });
+  const lensWhite = new THREE.MeshStandardMaterial({ color: 0xf3f8ff, emissive: 0x8fbaff, emissiveIntensity: .22, roughness: .18 });
+  const emblemDark = new THREE.MeshStandardMaterial({ color: 0x071020, roughness: .42, metalness: .12 });
+  // A smooth red mask and bright angular eye lenses are attached to the real head bone.
+  const mask = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 22), maskRed);
+  mask.scale.set(.105, .135, .105); mask.position.set(0, .09, .018);
+  bones.Head.add(mask);
+  for (const side of [-1, 1]) {
+    const lens = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), lensWhite);
+    lens.scale.set(.038, .055, .018);
+    lens.position.set(side * .043, .115, .105);
+    lens.rotation.z = side * -.2;
+    bones.Head.add(lens);
+  }
+  // Spider emblem and light web-thread details sit on the upper chest and follow the torso rig.
+  const emblem = new THREE.Group();
+  emblem.position.set(0, .005, .126);
+  const abdomen = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 12), emblemDark);
+  abdomen.scale.set(.024, .057, .009); abdomen.position.y = -.012; emblem.add(abdomen);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 10), emblemDark);
+  head.scale.set(.021, .026, .009); head.position.y = .047; emblem.add(head);
+  const pairs = [
+    [-.018,.035,0,-.062,.085,0],[-.026,.018,0,-.09,.045,0],[-.022,-.005,0,-.085,-.04,0],[-.014,-.03,0,-.052,-.085,0],
+    [.018,.035,0,.062,.085,0],[.026,.018,0,.09,.045,0],[.022,-.005,0,.085,-.04,0],[.014,-.03,0,.052,-.085,0]
+  ];
+  const linePositions = new Float32Array(pairs.flat());
+  const lineGeometry = new THREE.BufferGeometry();
+  lineGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+  emblem.add(new THREE.LineSegments(lineGeometry, new THREE.LineBasicMaterial({ color: 0x050b16 })));
+  bones.spine_03.add(emblem);
+}
 function rememberRig(root) {
   bones = {};
   root.traverse(node => {
@@ -79,6 +111,7 @@ function rememberRig(root) {
   if (!bones.pelvis || !bones.spine_03 || !bones.Head || !bones.upperarm_l || !bones.upperarm_r) {
     throw new Error('The loaded character is missing required humanoid rig bones.');
   }
+  addSuitDetails();
 }
 function restoreRigPose() {
   for (const [name, bone] of Object.entries(bones)) {
