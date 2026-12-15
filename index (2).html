@@ -1,0 +1,1669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080a10"><meta name="color-scheme" content="dark"><meta name="robots" content="index,follow"><meta name="description" content="byAchyuta — Product and UI/UX design portfolio by Achyuta. Explore WorkNexus, AgriSathi and FinSaathi.">
+<meta property="og:type" content="website"><meta property="og:title" content="byAchyuta — Product & UI/UX Designer"><meta property="og:description" content="Thoughtful digital experiences, shaped with intent. Explore selected product design work."><meta property="og:image" content="assets/og-preview.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="byAchyuta — Product & UI/UX Designer"><meta name="twitter:description" content="Thoughtful digital experiences, shaped with intent.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>byAchyuta — Product & UI/UX Designer</title>
+<style>
+:root{--bg:#080a10;--surface:#10141e;--surface2:#151b28;--text:#f4f6fb;--muted:#9ba5b7;--blue:#3478f6;--blue2:#79a8ff;--red:#ef4444;--gold:#ffb703;--line:rgba(205,218,245,.12);--max:1160px;--ease:cubic-bezier(.2,.75,.25,1);--motion-ease:cubic-bezier(.18,.72,.22,1);--glass:rgba(18,24,37,.58);--glass-edge:rgba(195,215,255,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:radial-gradient(ellipse at 76% 8%,rgba(52,120,246,.16),transparent 34%),radial-gradient(ellipse at 8% 55%,rgba(239,68,68,.075),transparent 32%),#070a11;color:var(--text);font:16px/1.65 'DM Sans',sans-serif;overflow-x:hidden;perspective:1200px;animation:pageSoftIn .55s cubic-bezier(.2,.7,.25,1) both}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.42;background:radial-gradient(ellipse at 78% 8%,rgba(52,120,246,.14),transparent 35%),radial-gradient(ellipse at 8% 45%,rgba(239,68,68,.06),transparent 34%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,64px 64px,64px 64px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height:210px;pointer-events:none;opacity:.15;background:repeating-conic-gradient(from 0deg at 100% 0%,transparent 0deg 10deg,rgba(121,168,255,.42) 10.2deg 10.6deg,transparent 10.9deg 20deg);mask-image:radial-gradient(circle at 100% 0%,black 0 3%,transparent 72%)}
+@keyframes pageSoftIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.mono,.eyebrow,.micro{font-family:'DM Mono',monospace}.muted{color:var(--muted)}
+.skip{position:absolute;top:-60px;left:12px;background:var(--blue);padding:10px 14px;border-radius:8px;z-index:99}.skip:focus{top:12px}
+.progress{position:fixed;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--blue),#8eb7ff,var(--red));z-index:100;box-shadow:0 0 16px #3478f6}
+.cursor-glow{position:fixed;inset:0;pointer-events:none;z-index:-1;mix-blend-mode:screen;opacity:.8;background:radial-gradient(480px circle at var(--cx,50%) var(--cy,50%),rgba(52,120,246,.075),transparent 68%)}
+
+/* Header & Navigation */
+header{position:sticky;top:0;z-index:50;background:rgba(7,10,17,.68);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);border-bottom:1px solid rgba(205,218,245,.11)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font:700 17px 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.brand-mark{width:36px;height:36px;border-radius:13px;display:grid;place-items:center;border:1px solid rgba(52,120,246,.55);color:#a9c7ff;background:linear-gradient(145deg,rgba(52,120,246,.26),rgba(239,68,68,.13));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 28px rgba(52,120,246,.14)}
+.navlinks{order:2;display:flex;align-items:center;gap:30px;color:var(--muted);font-size:13px}
+.navlinks a{position:relative;transition:color .2s}
+.navlinks a:not(.nav-cta):before{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--blue2);transition:right .3s var(--motion-ease)}
+.navlinks a:not(.nav-cta):hover:before{right:0}
+.navlinks a:hover,.navlinks a.active{color:#fff}
+.navlinks a.active:after{content:'';display:block;height:2px;background:var(--blue);border-radius:9px;margin-top:5px}
+.nav-cta{border:1px solid rgba(239,68,68,.5);border-radius:99px;padding:9px 15px;color:#fff!important}
+.menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);background:var(--surface);border-radius:50%;color:#fff;cursor:pointer}
+.menu-toggle span{display:block;width:17px;height:1.5px;background:currentColor;margin:5px auto;transition:.25s}
+
+/* Single circular header music toggle (single-click play/pause + continuous repeat) */
+.header-music-btn{
+ order:3;display:grid;place-items:center;
+ width:42px;height:42px;flex:0 0 42px;margin-left:14px;padding:0;
+ border:1px solid rgba(195,215,255,.2);border-radius:50%;
+ background:rgba(18,24,38,.78);color:#e4edff;cursor:pointer;
+ box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 22px rgba(0,0,0,.22);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ transition:border-color .2s,background .2s,color .2s,box-shadow .2s,transform .18s;
+}
+.header-music-btn:hover{border-color:rgba(121,168,255,.55);background:rgba(52,120,246,.16);color:#fff}
+.header-music-btn:active{transform:scale(.93)}
+.header-music-btn[aria-pressed="true"]{border-color:rgba(121,168,255,.72);background:linear-gradient(145deg,rgba(52,120,246,.28),rgba(239,68,68,.18));color:#fff;box-shadow:0 0 0 3px rgba(52,120,246,.16),0 0 20px rgba(52,120,246,.32)}
+.header-music-btn:disabled{opacity:.42;cursor:wait}
+.header-music-btn svg{width:19px;height:19px;display:block}
+.header-music-btn .icon-sound-on{display:none}
+.header-music-btn[aria-pressed="true"] .icon-sound-off{display:none}
+.header-music-btn[aria-pressed="true"] .icon-sound-on{display:block}
+.audio-engine{position:fixed;right:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
+.audio-engine iframe{width:200px;height:200px;border:0}
+
+/* Shared Glass Bento Surfaces */
+.hero-copy-wrap,.hero-art,.project-card,.portrait-placeholder,.about-copy,.skill-panel,.contact-panel,.tube-stage{
+ border:1px solid var(--glass-edge);
+ background:linear-gradient(145deg,rgba(25,34,52,.72),rgba(10,15,25,.66));
+ backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.075),0 22px 70px rgba(0,0,0,.22);
+}
+
+/* Hero Section */
+.hero{min-height:680px;display:flex;align-items:center;position:relative;padding:64px 0 76px;isolation:isolate;overflow:hidden}
+.hero-glow{position:absolute;width:480px;height:480px;border-radius:50%;background:rgba(52,120,246,.11);filter:blur(110px);right:5%;top:12%;z-index:-1;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(360px,.8fr);gap:20px;align-items:stretch}
+.hero-copy-wrap{border-radius:30px;padding:clamp(28px,5vw,56px);position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center}
+.hero-copy-wrap:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-180px;top:-180px;background:rgba(52,120,246,.19);filter:blur(42px);z-index:-1}
+.hero-copy-wrap:after{content:"";position:absolute;left:0;top:22px;bottom:22px;width:2px;background:linear-gradient(180deg,transparent,var(--blue),var(--red),transparent);opacity:.9}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue2)}
+.availability{display:inline-flex;align-items:center;gap:9px;width:fit-content;border:1px solid var(--line);background:rgba(16,20,30,.68);padding:8px 12px;border-radius:99px;color:#c5cedd;font:10px 'DM Mono',monospace;box-shadow:0 0 0 0 rgba(85,214,163,.18);animation:availabilityPulse 3.8s ease-in-out infinite}
+.availability:before{content:'';width:7px;height:7px;border-radius:50%;background:#55d6a3;box-shadow:0 0 12px #55d6a3}
+@keyframes availabilityPulse{50%{box-shadow:0 0 0 7px rgba(85,214,163,0)}}
+.hero h1{font:700 clamp(56px,7vw,88px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.075em;margin:24px 0 18px;position:relative;text-shadow:1px 0 rgba(239,68,68,.12),-1px 0 rgba(52,120,246,.14);animation:subtleHeadingGlitch 9s infinite}
+.hero h1 span{color:var(--blue2);text-shadow:0 0 40px rgba(52,120,246,.28)}
+.role{font:600 19px 'Space Grotesk',sans-serif;color:#dce4f2}
+.hero-copy{max-width:600px;color:var(--muted);font-size:16px;margin:16px 0 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border:1px solid var(--line);border-radius:14px;font-size:12px;font-weight:700;transition:transform .22s var(--ease),box-shadow .22s,border-color .22s,background .22s}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.965)}
+.btn-primary{background:linear-gradient(135deg,#3478f6,#2865db);border-color:var(--blue);color:#fff;box-shadow:0 12px 34px rgba(52,120,246,.24)}
+.btn-primary:hover{box-shadow:0 14px 40px rgba(52,120,246,.38)}
+.btn-quiet{background:rgba(255,255,255,.045);backdrop-filter:blur(12px)}.btn-quiet:hover{border-color:rgba(121,168,255,.55)}
+
+/* Subtle MigzTech Glitch Headings */
+.section-head h2{position:relative;display:inline-block;font:600 clamp(34px,4vw,46px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.055em;margin:10px 0 0;text-shadow:1px 0 rgba(239,68,68,.12),-1px 0 rgba(52,120,246,.14);animation:subtleHeadingGlitch 9s infinite}
+@keyframes subtleHeadingGlitch{0%,94%,96%,100%{text-shadow:1px 0 rgba(239,68,68,.12),-1px 0 rgba(52,120,246,.14);transform:translateX(0)}94.4%{text-shadow:2px 0 rgba(239,68,68,.38),-2px 0 rgba(52,120,246,.4);transform:translateX(1px)}95%{text-shadow:-2px 0 rgba(239,68,68,.25),2px 0 rgba(52,120,246,.3);transform:translateX(-1px)}}
+.hero h1.glitch-active,.section-head h2.glitch-active{text-shadow:2px 0 rgba(239,68,68,.58),-2px 0 rgba(52,120,246,.62);transform:translateX(1px);transition:transform .12s ease,text-shadow .12s ease}
+
+/* Hero 3D Spider-Man 2099 Stage */
+.hero-art{min-height:540px;position:relative;display:grid;place-items:center;border-radius:30px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 74%,rgba(239,68,68,.14),transparent 40%),radial-gradient(ellipse at 50% 40%,rgba(52,120,246,.22),transparent 58%),linear-gradient(145deg,rgba(19,28,45,.82),rgba(7,11,19,.8))}
+.hero-art:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-conic-gradient(from 0deg at 0% 0%,transparent 0deg 12deg,rgba(121,168,255,.3) 12.2deg 12.5deg,transparent 12.8deg 24deg);mask-image:radial-gradient(circle at 0% 0%,black,transparent 55%)}
+.hero-art:after{content:"";position:absolute;z-index:0;left:50%;bottom:54px;width:250px;height:42px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(65,132,255,.32),rgba(239,68,68,.16) 44%,transparent 72%);filter:blur(13px);pointer-events:none}
+.orb{width:min(380px,84vw);aspect-ratio:1;border-radius:50%;position:relative;z-index:1;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,rgba(83,144,255,.22),rgba(52,120,246,.03) 48%,transparent 70%);border:1px solid rgba(121,168,255,.22);box-shadow:inset 0 0 80px rgba(52,120,246,.12),0 0 90px rgba(52,120,246,.1)}
+.orb:before,.orb:after{content:'';position:absolute;inset:22px;border:1px dashed rgba(121,168,255,.26);border-radius:50%;animation:spin 32s linear infinite;pointer-events:none}
+.orb:after{inset:-20px;border-style:solid;border-color:rgba(239,68,68,.24);background:radial-gradient(circle at 85% 29%,#ef4444 0 5px,rgba(239,68,68,.55) 6px,transparent 11px);filter:drop-shadow(0 0 7px rgba(239,68,68,.65));animation-direction:reverse;animation-duration:44s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float-card{position:absolute;z-index:5;padding:9px 12px;border:1px solid rgba(195,215,255,.19);border-radius:12px;background:rgba(14,21,34,.72);backdrop-filter:blur(16px);font:9px 'DM Mono',monospace;color:#c4ccda;box-shadow:0 16px 40px rgba(0,0,0,.28);animation:float 6s ease-in-out infinite;pointer-events:none}
+.float-a{top:26px;right:18px}.float-b{left:18px;top:26px;border-color:rgba(52,120,246,.35);animation-delay:-2s}
+
+.spider-visual.spider-real-model{position:relative;z-index:4;width:min(390px,88vw);height:450px;display:block;filter:drop-shadow(0 20px 34px rgba(0,0,0,.48));touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.spider-visual.spider-real-model:active{cursor:grabbing}
+.spider-real-model canvas{display:block;width:100%;height:100%;outline:none;touch-action:pan-y;cursor:grab}
+.spider-real-model canvas:active{cursor:grabbing}
+.spider-pedestal{position:absolute;z-index:2;left:50%;bottom:24px;width:225px;height:28px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 34%,rgba(91,150,255,.4),rgba(18,31,54,.96) 48%,#070b13 72%);border:1px solid rgba(143,185,255,.5);box-shadow:0 15px 24px rgba(0,0,0,.55),0 0 28px rgba(52,120,246,.26),inset 0 3px 7px rgba(255,255,255,.18);pointer-events:none}
+.spider-pedestal:before{content:"";position:absolute;inset:4px 14px 10px;border-radius:50%;border:1px solid rgba(239,68,68,.55);box-shadow:0 0 12px rgba(239,68,68,.24)}
+.spider-swipe-hint{position:absolute;z-index:6;left:50%;bottom:66px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid rgba(195,215,255,.16);border-radius:99px;background:rgba(8,13,22,.74);backdrop-filter:blur(12px);color:#a9c8ff;font:9px 'DM Mono',monospace;letter-spacing:.12em;white-space:nowrap;pointer-events:none}
+.spider-swipe-hint span{color:#c9d5e9}
+.hero-art-caption{position:absolute;z-index:7;bottom:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border:1px solid rgba(195,215,255,.14);border-radius:14px;background:rgba(8,13,22,.64);backdrop-filter:blur(18px);font-family:'DM Mono',monospace}
+.hero-art-caption span{font-size:9px;letter-spacing:.11em;color:var(--blue2)}
+.hero-art-caption span:last-child{color:#dce8ff}
+
+/* Anchored Spider Protocol FAB + Radial Wheel (pinned inside .hero-art, scrolls with page) */
+.spider-fab{
+ position:absolute;z-index:12;right:18px;bottom:68px;
+ width:50px;height:50px;border-radius:50%;
+ border:1.5px solid rgba(255,255,255,.28);
+ background:linear-gradient(135deg,#3478f6 0%,#7b4dff 48%,#ef4444 100%);
+ color:#fff;display:grid;place-items:center;cursor:pointer;
+ box-shadow:0 10px 28px rgba(52,120,246,.42),0 0 18px rgba(239,68,68,.28),inset 0 1px 1px rgba(255,255,255,.35);
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ transition:transform .22s var(--ease),box-shadow .22s ease;
+}
+.spider-fab:hover{transform:scale(1.07);box-shadow:0 12px 34px rgba(52,120,246,.55),0 0 24px rgba(239,68,68,.42)}
+.spider-fab:active{transform:scale(.94)}
+.spider-fab[aria-expanded="true"]{box-shadow:0 0 0 4px rgba(121,168,255,.24),0 12px 32px rgba(239,68,68,.45)}
+.spider-fab svg{width:22px;height:22px;display:block;transition:transform .28s var(--ease)}
+.spider-fab[aria-expanded="true"] svg{transform:rotate(90deg)}
+
+.spider-wheel{
+ position:absolute;z-index:11;left:50%;top:47%;
+ width:284px;height:284px;transform:translate(-50%,-50%) scale(.86);
+ border-radius:50%;opacity:0;visibility:hidden;pointer-events:none;
+ transition:opacity .26s var(--ease),transform .28s var(--ease),visibility .26s;
+}
+.spider-wheel.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.spider-wheel-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+.spider-wheel-wedge{fill:rgba(11,16,28,.8);stroke:rgba(195,215,255,.16);stroke-width:1.2;transition:fill .2s ease,stroke .2s ease}
+.spider-wheel-wedge.is-active{fill:rgba(52,120,246,.36);stroke:rgba(121,168,255,.8)}
+.spider-wheel-wedge.is-miguel{fill:rgba(239,68,68,.38);stroke:rgba(239,68,68,.85)}
+.spider-wheel-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(22,30,48,.96),rgba(7,10,17,.98));border:1.5px solid rgba(195,215,255,.22);box-shadow:inset 0 0 24px rgba(52,120,246,.16),0 8px 24px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:8px;pointer-events:none}
+.spider-wheel-center strong{font:600 13px/1.15 'Space Grotesk',sans-serif;color:#f4f7ff}
+.spider-wheel-center span{font:8px/1.2 'DM Mono',monospace;letter-spacing:.12em;color:#8fa8cf;text-transform:uppercase}
+.spider-wheel-btn{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border:0;border-radius:50%;background:transparent;color:#d7e5ff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 16px/1 'DM Mono',monospace;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .18s ease}
+.spider-wheel-btn small{font:8px/1 'DM Mono',monospace;letter-spacing:.06em;color:#9eb3d4;text-transform:uppercase}
+.spider-wheel-btn:hover,.spider-wheel-btn:focus-visible,.spider-wheel-btn[aria-pressed="true"]{color:#fff}
+.spider-wheel-btn[aria-pressed="true"] small{color:#ffd0d4}
+.spider-wheel-btn[data-index="0"]{transform:translate(0,-94px)}
+.spider-wheel-btn[data-index="1"]{transform:translate(81px,-47px)}
+.spider-wheel-btn[data-index="2"]{transform:translate(81px,47px)}
+.spider-wheel-btn[data-index="3"]{transform:translate(0,94px)}
+.spider-wheel-btn[data-index="4"]{transform:translate(-81px,47px)}
+.spider-wheel-btn[data-index="5"]{transform:translate(-81px,-47px)}
+
+/* Sections */
+.section{padding:86px 0;position:relative;isolation:isolate}
+.section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.42;background:radial-gradient(ellipse at var(--section-x,78%) var(--section-y,10%),rgba(52,120,246,.075),transparent 48%)}
+.section:nth-of-type(even):before{background:radial-gradient(ellipse at var(--section-x,18%) var(--section-y,14%),rgba(239,68,68,.055),transparent 48%)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:28px}
+.section-head h2:after{content:"";position:absolute;left:0;bottom:-10px;width:54px;height:2px;background:linear-gradient(90deg,var(--blue),var(--red));transform-origin:left;transform:scaleX(0);transition:transform .8s var(--motion-ease)}
+.section-head.reveal.in h2:after{transform:scaleX(1)}
+.section-head p{max-width:440px;color:var(--muted);font-size:14px;margin:0}
+
+/* Work Carousel */
+.work-carousel-bar{display:flex;align-items:center;justify-content:space-between;margin:-7px 2px 14px}
+.work-slide-status{font:10px 'DM Mono',monospace;letter-spacing:.14em;color:#91a9ce}
+.work-carousel-controls{display:flex;gap:8px}
+.work-carousel-controls button{width:40px;height:40px;border:1px solid rgba(195,215,255,.18);border-radius:50%;background:rgba(255,255,255,.045);color:#e8efff;font-size:18px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.work-carousel-controls button:hover:not(:disabled){border-color:rgba(121,168,255,.6);background:rgba(52,120,246,.16);transform:translateY(-2px)}
+.work-carousel-controls button:disabled{opacity:.32;cursor:not-allowed}
+.work-grid{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;padding:8px 3px 22px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none}
+.work-grid::-webkit-scrollbar{display:none}
+.project-card{--mx:50%;--my:50%;position:relative;display:flex;flex-direction:column;min-width:0;flex:0 0 min(520px,72vw);scroll-snap-align:center;overflow:hidden;border-radius:25px;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s;isolation:isolate}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(121,168,255,.46);box-shadow:0 26px 70px rgba(0,0,0,.3),0 0 42px rgba(52,120,246,.09)}
+.card-visual-link{display:block;color:inherit}
+.card-visual{height:240px;position:relative;overflow:hidden;display:grid;place-items:center;border-bottom:1px solid rgba(195,215,255,.12);background:radial-gradient(circle at 70% 30%,rgba(52,120,246,.27),transparent 48%),linear-gradient(140deg,rgba(22,35,58,.88),rgba(9,14,24,.92));isolation:isolate}
+.card-visual.agri{background:radial-gradient(circle at 72% 28%,rgba(85,214,163,.2),transparent 46%),linear-gradient(140deg,rgba(16,39,34,.9),rgba(9,14,24,.94))}
+.card-visual.fin{background:radial-gradient(circle at 72% 28%,rgba(239,68,68,.2),transparent 46%),linear-gradient(140deg,rgba(40,22,34,.9),rgba(9,14,24,.94))}
+.card-visual:after{content:'';position:absolute;inset:13px;border:1px solid rgba(255,255,255,.12);border-radius:17px;pointer-events:none}
+.visual-top{position:absolute;top:24px;left:25px;right:25px;display:flex;justify-content:space-between;color:#b6c2d6;font:9px 'DM Mono',monospace;letter-spacing:.12em;z-index:3}
+.visual-index{color:#8ea0bb}
+.visual-title{font:700 clamp(32px,3.6vw,48px)/1 'Space Grotesk',sans-serif;letter-spacing:-.07em;position:relative;z-index:3;padding:8px 14px;border-radius:12px;background:rgba(8,10,16,.55);backdrop-filter:blur(8px);text-shadow:0 12px 40px rgba(0,0,0,.48)}
+.visual-symbol{position:absolute;right:28px;bottom:20px;font:400 48px 'Space Grotesk',sans-serif;color:rgba(145,180,255,.35);z-index:3}
+.visual-lines{position:absolute;inset:0;opacity:.3;background:repeating-linear-gradient(135deg,transparent 0 19px,rgba(255,255,255,.035) 20px 21px);z-index:1;pointer-events:none}
+.mini-ui{position:absolute;inset:54px 25px 22px;display:flex;align-items:center;justify-content:center;gap:10px;animation:previewFloat 6s ease-in-out infinite;z-index:2}
+.mini-panel{width:68%;height:112px;border:1px solid rgba(255,255,255,.16);border-radius:11px;background:rgba(8,13,22,.84);padding:10px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.mini-panel b{display:block;font:700 10px 'Space Grotesk',sans-serif;color:#f5f8ff;margin-bottom:9px}
+.mini-panel i{display:block;height:5px;border-radius:9px;background:rgba(154,184,231,.25);margin:6px 0}
+.mini-panel i:nth-child(3){width:72%}.mini-panel i:nth-child(4){width:48%}
+.mini-side{width:25%;display:grid;gap:7px}.mini-side span{height:29px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.agri .mini-panel{background:rgba(10,31,24,.88)}.fin .mini-panel{background:rgba(32,17,27,.9)}
+.mini-metric{font:700 15px 'Space Grotesk',sans-serif;color:#a9c8ff}.agri .mini-metric{color:#8de3b6}.fin .mini-metric{color:#ff9aa0}
+@keyframes previewFloat{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-7px) rotate(.5deg)}}
+.card-body{padding:23px 24px 22px;display:flex;flex-direction:column;flex:1}
+.card-kicker{font:9px 'DM Mono',monospace;letter-spacing:.12em;color:var(--blue2);text-transform:uppercase}
+.card-body h3{font:600 26px 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:9px 0 8px}
+.card-goal{font-size:13px;color:#cbd6e8;min-height:42px;margin:0 0 17px}
+.tool-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.tool{border:1px solid rgba(195,215,255,.14);border-radius:99px;padding:5px 8px;color:var(--muted);background:rgba(255,255,255,.035);font:9px 'DM Mono',monospace}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:21px;padding-top:15px;border-top:1px solid rgba(195,215,255,.13)}
+.card-status{font:9px 'DM Mono',monospace;color:#aab4c4}
+.card-link{display:inline-flex;align-items:center;gap:8px;color:#a9c8ff;font-size:12px;font-weight:700}
+.work-note{margin-top:14px;padding:14px 17px;border:1px solid rgba(195,215,255,.12);border-radius:15px;background:rgba(16,23,36,.48);backdrop-filter:blur(16px);color:#9ba9bf;font-size:11px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:16px;align-items:stretch}
+.portrait-placeholder{border-radius:25px;min-height:410px;padding:12px;position:relative;overflow:hidden}
+.portrait-photo{display:block;width:100%;height:100%;border-radius:17px;min-height:385px;max-height:480px;object-fit:cover;object-position:center 22%;transition:transform .7s var(--ease)}
+.portrait-placeholder:hover .portrait-photo{transform:scale(1.03)}
+.about-copy{border-radius:25px;padding:clamp(25px,4vw,42px);display:flex;flex-direction:column;justify-content:center}
+.about-copy h3{font:600 clamp(25px,3vw,34px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0 0 16px}
+.about-copy p{font-size:14px;color:#aebbd0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.fact{font:9px 'DM Mono',monospace;border:1px solid rgba(195,215,255,.15);padding:8px 11px;border-radius:99px;background:rgba(255,255,255,.025);color:#c1ccdc}
+
+/* Skills + 3D Stasis Containment Tube */
+.skills-grid{display:grid;grid-template-columns:minmax(260px,.95fr) minmax(0,1.02fr) minmax(0,1.02fr);gap:16px;align-items:stretch}
+.tube-stage{
+ position:relative;min-height:380px;border-radius:24px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse at 50% 45%,rgba(52,120,246,.22),rgba(239,68,68,.07) 48%,rgba(8,12,22,.94) 80%);
+ display:flex;flex-direction:column;justify-content:space-between;
+}
+.tube-canvas-wrap{position:absolute;inset:0;z-index:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.tube-canvas-wrap:active{cursor:grabbing}
+.tube-canvas-wrap canvas{display:block;width:100%;height:100%;outline:none;touch-action:pan-y}
+.tube-hud-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;pointer-events:none;font:9px 'DM Mono',monospace;letter-spacing:.12em;color:#93b4e8}
+.tube-hud-top i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#55d6a3;box-shadow:0 0 10px #55d6a3;margin-right:6px}
+.tube-hud-bottom{position:relative;z-index:3;display:flex;justify-content:center;padding:0 14px 14px;pointer-events:none}
+.tube-hint{padding:6px 12px;border-radius:99px;border:1px solid rgba(195,215,255,.18);background:rgba(8,13,22,.76);backdrop-filter:blur(12px);font:9px 'DM Mono',monospace;letter-spacing:.12em;color:#c7daf8}
+
+.skill-panel{border-radius:24px;padding:26px;position:relative;overflow:hidden}
+.skill-panel h3{font:600 18px 'Space Grotesk',sans-serif;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.skill-panel h3:before{content:"";width:7px;height:7px;border-radius:50%;background:#ef555d;box-shadow:0 0 12px rgba(239,68,68,.8)}
+.skill-accordion{border-top:1px solid rgba(205,218,245,.1);padding:11px 0}
+.skill-accordion:first-of-type{border-top:0;padding-top:0}
+.skill-accordion summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;color:#dce7f7;font-size:12px;font-weight:600;padding:3px 0}
+.skill-accordion summary::-webkit-details-marker{display:none}
+.skill-accordion summary:after{content:"+";display:grid;place-items:center;width:21px;height:21px;border:1px solid var(--line);border-radius:7px;color:#9ebfff;font:14px 'DM Mono',monospace}
+.skill-accordion[open] summary:after{content:"−";background:rgba(52,120,246,.12)}
+.skill-accordion summary span{margin-left:auto;color:#7f91ad;font:8px 'DM Mono',monospace;letter-spacing:.1em}
+.skill-list{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+.skill{font-size:11px;color:#cbd4e3;background:rgba(255,255,255,.035);border:1px solid rgba(195,215,255,.14);border-radius:99px;padding:7px 12px}
+.skill.primary{background:rgba(52,120,246,.11);border-color:rgba(52,120,246,.35);color:#a9c8ff}
+
+/* Contact + Dr. Strange Golden Portal 3D Stage */
+.portal-stage{
+ position:relative;width:100%;height:340px;margin-bottom:20px;
+ border-radius:28px;overflow:hidden;isolation:isolate;
+ border:1px solid rgba(255,183,3,.26);
+ background:radial-gradient(ellipse at 50% 54%,rgba(255,140,0,.18),rgba(52,120,246,.08) 48%,rgba(8,10,16,.96) 80%);
+ box-shadow:0 24px 70px rgba(0,0,0,.35),inset 0 0 60px rgba(255,145,0,.08);
+}
+.portal-stage canvas{display:block;width:100%;height:100%;outline:none;touch-action:pan-y;cursor:grab}
+.portal-stage canvas:active{cursor:grabbing}
+.portal-hud{
+ position:absolute;z-index:4;left:18px;right:18px;bottom:14px;
+ display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none;
+}
+.portal-badge{
+ padding:7px 12px;border-radius:99px;border:1px solid rgba(255,196,77,.3);
+ background:rgba(12,10,8,.76);backdrop-filter:blur(12px);
+ font:9px 'DM Mono',monospace;letter-spacing:.12em;color:#ffd27d;
+}
+.portal-replay{
+ pointer-events:auto;padding:8px 14px;border-radius:99px;
+ border:1px solid rgba(255,196,77,.45);
+ background:linear-gradient(135deg,rgba(255,145,0,.26),rgba(239,68,68,.2));
+ color:#fff3d6;font:600 10px 'DM Mono',monospace;letter-spacing:.1em;cursor:pointer;
+ backdrop-filter:blur(12px);touch-action:manipulation;
+ transition:transform .18s ease,border-color .2s,background .2s;
+}
+.portal-replay:hover{border-color:#ffd27d;background:linear-gradient(135deg,rgba(255,165,0,.42),rgba(239,68,68,.3));transform:translateY(-1px)}
+.portal-replay:active{transform:scale(.95)}
+
+.contact-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;border-radius:28px;padding:clamp(28px,5vw,48px);position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 86% 18%,rgba(239,68,68,.16),transparent 28%),radial-gradient(ellipse at 8% 0%,rgba(52,120,246,.2),transparent 55%),linear-gradient(135deg,rgba(21,30,48,.92),rgba(9,14,24,.92))}
+.contact-panel h2{font:600 clamp(34px,4vw,46px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.055em;margin:12px 0}
+.contact-panel p{color:var(--muted);font-size:14px;max-width:480px}
+.contact-links{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.contact-links a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 15px;border:1px solid rgba(195,215,255,.15);border-radius:15px;background:rgba(8,13,22,.48);font-size:12px;transition:border-color .2s,color .2s,transform .2s}
+.contact-links a:hover{border-color:var(--blue);color:#b8d1ff;transform:translateX(4px)}
+.contact-links strong{font-size:11px;white-space:nowrap}
+
+footer{border-top:1px solid var(--line);padding:25px 0;color:#8792a5;font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.backtop{position:fixed;right:22px;bottom:22px;width:43px;height:43px;border:1px solid rgba(195,215,255,.2);background:rgba(14,21,34,.78);backdrop-filter:blur(20px);border-radius:14px;color:#c9dcff;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s;z-index:30}
+.backtop.show{opacity:1;pointer-events:auto;transform:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--motion-ease),transform .8s var(--motion-ease)}.reveal.in{opacity:1;transform:none}
+.delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}
+:where(button,a,input,summary):focus-visible{outline:2px solid #9bc0ff;outline-offset:4px}
+
+/* Responsive */
+@media(max-width:960px){
+ .hero-grid{grid-template-columns:1fr;gap:16px}.hero-art{order:-1;min-height:460px}
+ .about-grid{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr 1fr}
+ .tube-stage{grid-column:1/-1;min-height:360px}
+ .contact-panel{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ body{perspective:none}.wrap{width:calc(100% - 32px)}.nav{height:68px}
+ .menu-toggle{display:block;order:4}.header-music-btn{margin-left:auto;margin-right:10px}
+ .navlinks{position:absolute;top:68px;left:16px;right:16px;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px;border:1px solid var(--line);border-radius:16px;background:rgba(12,16,25,.97);backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.22s}
+ .navlinks.open{opacity:1;visibility:visible;transform:none}.navlinks a{padding:13px 12px;border-radius:9px}.navlinks a.active:after{display:none}.nav-cta{text-align:center;margin-top:5px}
+ .hero{padding:28px 0 48px}.hero-copy-wrap{padding:26px 22px;border-radius:24px}.hero h1{font-size:clamp(50px,13.5vw,74px)}
+ .hero-art{min-height:430px}.hero-art .orb{width:min(320px,84vw)}.spider-visual.spider-real-model{width:min(320px,86vw);height:380px}
+ .spider-pedestal{width:min(210px,66vw);bottom:20px}.spider-swipe-hint{bottom:54px;font-size:8px}
+ .hero-art-caption{left:12px;right:12px;bottom:10px;padding:8px 10px}.hero-art-caption span{font-size:8px}
+ .spider-fab{right:14px;bottom:56px;width:48px;height:48px}
+ .spider-wheel{width:248px;height:248px;top:46%}.spider-wheel-center{width:94px;height:94px}.spider-wheel-center strong{font-size:12px}
+ .spider-wheel-btn{width:48px;height:48px;margin:-24px 0 0 -24px;font-size:15px}.spider-wheel-btn small{font-size:7px}
+ .spider-wheel-btn[data-index="0"]{transform:translate(0,-82px)}.spider-wheel-btn[data-index="1"]{transform:translate(71px,-41px)}.spider-wheel-btn[data-index="2"]{transform:translate(71px,41px)}.spider-wheel-btn[data-index="3"]{transform:translate(0,82px)}.spider-wheel-btn[data-index="4"]{transform:translate(-71px,41px)}.spider-wheel-btn[data-index="5"]{transform:translate(-71px,-41px)}
+ .float-card{font-size:8px;padding:7px 9px}.float-a{right:12px;top:14px}.float-b{left:12px;top:14px}
+ .section{padding:56px 0}.section-head{display:block;margin-bottom:20px}.section-head p{margin-top:12px}
+ .work-grid{gap:14px;margin-right:-16px;padding-right:16px}.project-card{flex-basis:min(88vw,430px)}.card-visual{height:205px}
+ .skills-grid{grid-template-columns:1fr}.tube-stage{min-height:340px}
+ .portal-stage{height:300px;border-radius:22px}.portal-badge{font-size:8px;padding:6px 9px}.portal-replay{font-size:9px;padding:7px 11px}
+ .contact-panel{padding:24px;gap:20px}.contact-links a{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}.cursor-glow{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top" aria-label="byAchyuta home"><span class="brand-mark">A</span><span>byAchyuta</span></a>
+  <button class="header-music-btn" id="headerMusicToggle" type="button" aria-label="Play Calling theme music" aria-pressed="false" title="Play / pause Calling theme" disabled>
+   <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+   <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+  </button>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  <nav class="navlinks" id="navLinks" aria-label="Main navigation">
+   <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a class="nav-cta" href="#contact">Let's connect ↗</a>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+ <section class="hero" id="top">
+  <div class="hero-glow"></div>
+  <div class="wrap hero-grid">
+   <div class="hero-copy-wrap reveal">
+    <span class="availability">OPEN TO ENTRY-LEVEL ROLES &amp; INTERNSHIPS</span>
+    <div class="eyebrow" style="margin-top:22px">PRODUCT DESIGN · UI/UX · DIGITAL EXPERIENCES</div>
+    <h1>Designing<br>with <span>intent.</span></h1>
+    <div class="role">Product Designer <span class="muted">/</span> UI/UX Designer</div>
+    <p class="hero-copy">I turn everyday problems into thoughtful digital experiences. I enjoy understanding user needs, shaping clear journeys, and creating interfaces that make complex things feel simple.</p>
+    <div class="actions">
+     <a class="btn btn-primary magnetic" href="#work">Explore selected work <span>↘</span></a>
+     <a class="btn btn-quiet" href="#about">A little about me ↗</a>
+    </div>
+   </div>
+
+   <div class="hero-art reveal delay-2" id="heroStage">
+    <div class="orb">
+     <div class="spider-visual spider-real-model" aria-label="Interactive 3D Spider-Man 2099 character. Drag to rotate." role="group">
+      <canvas id="spiderCanvas"></canvas>
+     </div>
+     <div class="spider-pedestal" aria-hidden="true"></div>
+    </div>
+
+    <div class="spider-wheel" id="spiderWheel" role="dialog" aria-label="Spider Protocol radial actions" aria-hidden="true">
+     <svg class="spider-wheel-svg" viewBox="0 0 284 284" aria-hidden="true">
+      <path class="spider-wheel-wedge" data-wedge="0" d="M142,142 L73,22.5 A138,138 0 0,1 211,22.5 Z"/>
+      <path class="spider-wheel-wedge" data-wedge="1" d="M142,142 L211,22.5 A138,138 0 0,1 280,142 Z"/>
+      <path class="spider-wheel-wedge" data-wedge="2" d="M142,142 L280,142 A138,138 0 0,1 211,261.5 Z"/>
+      <path class="spider-wheel-wedge" data-wedge="3" d="M142,142 L211,261.5 A138,138 0 0,1 73,261.5 Z"/>
+      <path class="spider-wheel-wedge" data-wedge="4" d="M142,142 L73,261.5 A138,138 0 0,1 4,142 Z"/>
+      <path class="spider-wheel-wedge" data-wedge="5" d="M142,142 L4,142 A138,138 0 0,1 73,22.5 Z"/>
+     </svg>
+     <div class="spider-wheel-center"><strong id="spiderWheelTitle">Protocol</strong><span id="spiderWheelSub">Select action</span></div>
+     <button class="spider-wheel-btn" type="button" data-index="0" data-spider-action="backflip" data-label="Backflip" aria-pressed="false" aria-label="Backflip"><span>↻</span><small>Flip</small></button>
+     <button class="spider-wheel-btn" type="button" data-index="1" data-spider-action="swing" data-label="Web Swing" aria-pressed="false" aria-label="Web swing"><span>⌁</span><small>Swing</small></button>
+     <button class="spider-wheel-btn" type="button" data-index="2" data-spider-action="sense" data-label="Spider-Sense" aria-pressed="false" aria-label="Spider-sense"><span>◎</span><small>Sense</small></button>
+     <button class="spider-wheel-btn" type="button" data-index="3" data-spider-action="uppercut" data-label="Uppercut" aria-pressed="false" aria-label="Uppercut"><span>↑</span><small>Strike</small></button>
+     <button class="spider-wheel-btn" type="button" data-index="4" data-spider-action="dance" data-label="Dance" aria-pressed="false" aria-label="Spider dance"><span>♫</span><small>Dance</small></button>
+     <button class="spider-wheel-btn" type="button" data-index="5" data-spider-action="miguel" data-label="Miguel 2099" aria-pressed="false" aria-label="Miguel mode"><span>✦</span><small>2099</small></button>
+    </div>
+
+    <button class="spider-fab" id="spiderFab" type="button" aria-label="Toggle Spider Protocol actions" aria-expanded="false" aria-controls="spiderWheel" title="Spider Protocol actions">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M17 10h.01M7 14h10"/></svg>
+    </button>
+
+    <div class="spider-swipe-hint">↔ <span>SWIPE TO ROTATE</span></div>
+    <div class="hero-art-caption"><span>SPIDER-MAN 2099 / 3D RIG</span><span id="spiderStatus" aria-live="polite">INITIALIZING RIG...</span></div>
+    <div class="float-card float-a">USER FIRST / 01</div>
+    <div class="float-card float-b">THOUGHTFUL BY DESIGN</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="work">
+  <div class="wrap">
+   <div class="section-head reveal">
+    <div><div class="eyebrow">01 / SELECTED WORK</div><h2>Ideas into experiences.</h2></div>
+    <p>Three self-initiated product design projects exploring real-world needs, clearer journeys, and practical digital experiences.</p>
+   </div>
+   <div class="work-carousel-bar">
+    <span class="work-slide-status" id="workSlideStatus" aria-live="polite">01 / 03</span>
+    <div class="work-carousel-controls">
+     <button type="button" id="workPrev" aria-label="Previous project" disabled>←</button>
+     <button type="button" id="workNext" aria-label="Next project">→</button>
+    </div>
+   </div>
+   <div class="work-grid" id="workTrack">
+    <article class="project-card reveal" data-tilt>
+     <a class="card-visual-link" href="projects/worknexus.html" aria-label="Open WorkNexus case study">
+      <div class="card-visual">
+       <div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Find trusted local experts</b><div class="mini-metric">Home services</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div>
+       <div class="visual-lines"></div>
+       <div class="visual-top"><span>01 / SERVICE MARKETPLACE</span><span class="visual-index">CASE 001</span></div>
+       <div class="visual-title">WorkNexus</div><span class="visual-symbol">⌂</span>
+      </div>
+     </a>
+     <div class="card-body">
+      <div class="card-kicker">PRODUCT DESIGN · DESKTOP + MOBILE</div>
+      <h3>WorkNexus India</h3>
+      <p class="card-goal">Make local home services more accessible, transparent, and trustworthy.</p>
+      <div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span><span class="tool">GOOGLE FORMS</span></div>
+      <div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/worknexus.html">View case study <span>↗</span></a></div>
+     </div>
+    </article>
+
+    <article class="project-card reveal delay-1" data-tilt>
+     <a class="card-visual-link" href="projects/agrisathi.html" aria-label="Open AgriSathi case study">
+      <div class="card-visual agri">
+       <div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Your farm, at a glance</b><div class="mini-metric">Farm dashboard</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div>
+       <div class="visual-lines"></div>
+       <div class="visual-top"><span>02 / SMART FARMING</span><span class="visual-index">CASE 002</span></div>
+       <div class="visual-title">AgriSathi</div><span class="visual-symbol">✳</span>
+      </div>
+     </a>
+     <div class="card-body">
+      <div class="card-kicker">UI/UX DESIGN · ANDROID APP</div>
+      <h3>AgriSathi</h3>
+      <p class="card-goal">Bring useful farming information and everyday planning tools into one clearer experience.</p>
+      <div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span></div>
+      <div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/agrisathi.html">View case study <span>↗</span></a></div>
+     </div>
+    </article>
+
+    <article class="project-card reveal delay-2" data-tilt>
+     <a class="card-visual-link" href="projects/finsaathi.html" aria-label="Open FinSaathi case study">
+      <div class="card-visual fin">
+       <div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Your money overview</b><div class="mini-metric">₹ 24,850</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div>
+       <div class="visual-lines"></div>
+       <div class="visual-top"><span>03 / PERSONAL FINANCE</span><span class="visual-index">CASE 003</span></div>
+       <div class="visual-title">FinSaathi</div><span class="visual-symbol">₹</span>
+      </div>
+     </a>
+     <div class="card-body">
+      <div class="card-kicker">UI/UX DESIGN · MOBILE APP</div>
+      <h3>FinSaathi</h3>
+      <p class="card-goal">Help young users understand everyday money activity and organise financial goals.</p>
+      <div class="tool-row"><span class="tool">FIGMA</span></div>
+      <div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/finsaathi.html">View case study <span>↗</span></a></div>
+     </div>
+    </article>
+   </div>
+   <p class="work-note reveal">Each card has a custom visual preview. Open a case study for the selected Figma screens, project context, design approach, and current scope.</p>
+  </div>
+ </section>
+
+ <section class="section" id="about">
+  <div class="wrap">
+   <div class="section-head reveal"><div><div class="eyebrow">02 / ABOUT</div><h2>A curious mind. A user-first approach.</h2></div></div>
+   <div class="about-grid">
+    <div class="portrait-placeholder reveal"><img class="portrait-photo" src="assets/profile-photo.webp" alt="Professional portrait of Achyuta, product and UI/UX designer" width="1254" height="1254" loading="lazy"></div>
+    <div class="about-copy reveal delay-1">
+     <h3>Hey, I'm Achyuta — a fresher focused on product and UI/UX design.</h3>
+     <p>I enjoy breaking down everyday challenges, understanding what people need, and shaping those insights into thoughtful user flows and interfaces. My project work brings together problem identification, information architecture, wireframing, visual design, and prototyping.</p>
+     <p>I'm continuing to develop my skills through hands-on product concepts, with a focus on clear interaction patterns, responsive interfaces, and practical design decisions.</p>
+     <div class="facts"><span class="fact">ODISHA, INDIA</span><span class="fact">UI/UX DESIGN</span><span class="fact">OPEN TO INTERNSHIPS + ENTRY-LEVEL ROLES</span></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="skills">
+  <div class="wrap">
+   <div class="section-head reveal">
+    <div><div class="eyebrow">03 / CAPABILITIES</div><h2>What I bring to the table.</h2></div>
+    <p>A practical toolkit for understanding problems, structuring experiences, and crafting clear interfaces.</p>
+   </div>
+   <div class="skills-grid">
+    <div class="tube-stage reveal" id="tubeStage" aria-label="Interactive 3D Spider-Man 2099 stasis containment tube. Drag to rotate.">
+     <div class="tube-hud-top"><span><i></i>STASIS CHAMBER / 2099</span><span>SPECIMEN A-01</span></div>
+     <div class="tube-canvas-wrap"><canvas id="tubeCanvas"></canvas></div>
+     <div class="tube-hud-bottom"><span class="tube-hint">↔ TOUCH &amp; DRAG TO ROTATE</span></div>
+    </div>
+
+    <div class="skill-panel reveal">
+     <h3>Design capabilities</h3>
+     <details class="skill-accordion" open><summary>UX thinking <span>04 SKILLS</span></summary><div class="skill-list"><span class="skill primary">User-centered design</span><span class="skill primary">UX problem identification</span><span class="skill primary">Usability testing</span><span class="skill">Visual hierarchy</span></div></details>
+     <details class="skill-accordion"><summary>Structure &amp; interaction <span>04 SKILLS</span></summary><div class="skill-list"><span class="skill primary">User flows</span><span class="skill primary">Information architecture</span><span class="skill">Interaction design</span><span class="skill primary">Wireframing</span></div></details>
+     <details class="skill-accordion"><summary>Interface craft <span>03 SKILLS</span></summary><div class="skill-list"><span class="skill primary">UI design</span><span class="skill primary">Prototyping</span><span class="skill">Responsive interfaces</span></div></details>
+    </div>
+
+    <div class="skill-panel reveal delay-1">
+     <h3>Tools I use</h3>
+     <details class="skill-accordion" open><summary>Design &amp; prototyping <span>02 TOOLS</span></summary><div class="skill-list"><span class="skill primary">Figma</span><span class="skill primary">FigJam</span></div></details>
+     <details class="skill-accordion"><summary>Research &amp; collaboration <span>03 TOOLS</span></summary><div class="skill-list"><span class="skill">Google Forms</span><span class="skill">Google Sheets</span><span class="skill">Canva</span></div></details>
+     <p class="muted" style="font-size:12px;margin:18px 0 0">Currently developing deeper skills in advanced UX research, accessibility, design systems, and product thinking.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="contact">
+  <div class="wrap">
+   <div class="portal-stage reveal" id="portalStage" aria-label="3D Golden Dimensional Portal with Spider-Man 2099 emerging">
+    <canvas id="portalCanvas"></canvas>
+    <div class="portal-hud">
+     <span class="portal-badge" id="portalStatus">✦ DIMENSIONAL PORTAL / READY</span>
+     <button class="portal-replay" id="portalReplay" type="button">↻ REOPEN PORTAL</button>
+    </div>
+   </div>
+
+   <div class="contact-panel reveal">
+    <div>
+     <div class="eyebrow">04 / CONTACT</div>
+     <h2>Have a thoughtful<br>project in mind?</h2>
+     <p>I'm open to UI/UX design internships, entry-level opportunities, and meaningful collaborations. If you have a product challenge worth solving, let's connect.</p>
+     <a class="btn btn-primary" href="mailto:achyutasaranamohanty3355@gmail.com?subject=Let's%20connect">Email me ↗</a>
+    </div>
+    <div class="contact-links">
+     <a href="mailto:achyutasaranamohanty3355@gmail.com"><span>achyutasaranamohanty3355@gmail.com</span><strong>Send an email ↗</strong></a>
+     <a href="https://www.linkedin.com/in/achyuta-sarana-mohanty-3137ba239/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Connect ↗</strong></a>
+     <a href="https://www.figma.com/design/tzs6LCGLXNYzHa42tD5t7g/Portfolio-Projects?node-id=0-1" target="_blank" rel="noopener noreferrer"><span>Figma</span><strong>View design work ↗</strong></a>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<div class="audio-engine" aria-hidden="true"><div id="callingPlayer"></div></div>
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> byAchyuta. Designed with intent.</span><span class="mono">A / PRODUCT DESIGN</span></div></footer>
+<button class="backtop" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const $=(s,root=document)=>root.querySelector(s),$$=(s,root=document)=>[...root.querySelectorAll(s)];
+$('#year').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Mobile Nav */
+const menu=$('#menuToggle'),nav=$('#navLinks');
+function setMenu(open,{returnFocus=false}={}){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');if(returnFocus)menu.focus()}
+function closeMenu(o={}){setMenu(false,o)}
+menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+$$('#navLinks a').forEach(a=>a.addEventListener('click',()=>closeMenu()));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true')closeMenu({returnFocus:true})});
+document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
+window.addEventListener('resize',()=>{if(window.innerWidth>680)closeMenu()},{passive:true});
+
+/* Project Carousel */
+const workTrack=$('#workTrack'),workCards=$$('.project-card',workTrack||document),workPrev=$('#workPrev'),workNext=$('#workNext'),workSlideStatus=$('#workSlideStatus');
+function syncWorkCarousel(){
+ if(!workTrack||!workCards.length)return;
+ const step=workCards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(workTrack).columnGap||getComputedStyle(workTrack).gap||18);
+ const index=Math.max(0,Math.min(workCards.length-1,Math.round(workTrack.scrollLeft/step)));
+ if(workSlideStatus)workSlideStatus.textContent=String(index+1).padStart(2,'0')+' / '+String(workCards.length).padStart(2,'0');
+ if(workPrev)workPrev.disabled=workTrack.scrollLeft<=4;
+ if(workNext)workNext.disabled=workTrack.scrollLeft+workTrack.clientWidth>=workTrack.scrollWidth-4;
+}
+workPrev?.addEventListener('click',()=>workTrack?.scrollBy({left:-(workCards[0]?.getBoundingClientRect().width||0)-18,behavior:reduce?'auto':'smooth'}));
+workNext?.addEventListener('click',()=>workTrack?.scrollBy({left:(workCards[0]?.getBoundingClientRect().width||0)+18,behavior:reduce?'auto':'smooth'}));
+workTrack?.addEventListener('scroll',syncWorkCarousel,{passive:true});
+window.addEventListener('resize',syncWorkCarousel,{passive:true});
+syncWorkCarousel();
+
+/* Scroll Progress, Reveal & Active Nav */
+const progress=$('#progress'),back=$('#backTop');
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';back.classList.toggle('show',scrollY>550)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+back.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+if('IntersectionObserver'in window&&!reduce){
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+ $$('.reveal').forEach(el=>io.observe(el));
+}else $$('.reveal').forEach(el=>el.classList.add('in'));
+const sections=$$('main section[id]'),links=$$('#navLinks a[href^="#"]');
+if('IntersectionObserver'in window){
+ const navIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
+ sections.forEach(s=>navIO.observe(s));
+}
+
+/* Pointer Glow & Heading Glitch */
+const glow=$('#cursorGlow'),finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(finePointer&&!reduce){
+ window.addEventListener('pointermove',e=>{glow.style.setProperty('--cx',e.clientX+'px');glow.style.setProperty('--cy',e.clientY+'px')},{passive:true});
+ document.querySelectorAll('.magnetic').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.09)+'px,'+((e.clientY-r.top-r.height/2)*.13)+'px) translateY(-2px)'});
+  el.addEventListener('pointerleave',()=>el.style.transform='');
+ });
+}else glow.hidden=true;
+$$('.section-head h2,.hero h1').forEach(h=>{
+ h.addEventListener('pointerenter',()=>h.classList.add('glitch-active'));
+ h.addEventListener('pointerleave',()=>h.classList.remove('glitch-active'));
+});
+
+/* Single-click Calling Theme Player (Continuous Repeat) */
+let callingPlayer=null,callingReady=false,userWantsMusic=false;
+const CALLING_VIDEO_ID='D5d5xinZI3E';
+const headerMusicToggle=document.getElementById('headerMusicToggle');
+function syncHeaderMusic(){
+ if(!headerMusicToggle||!callingReady||!callingPlayer)return;
+ const state=callingPlayer.getPlayerState();
+ const active=(state===YT.PlayerState.PLAYING||state===YT.PlayerState.BUFFERING)&&!callingPlayer.isMuted();
+ headerMusicToggle.setAttribute('aria-pressed',String(active));
+ headerMusicToggle.setAttribute('aria-label',active?'Pause Calling theme music':'Play Calling theme music');
+ headerMusicToggle.title=active?'Pause Calling theme':'Play Calling theme (repeat)';
+}
+window.onYouTubeIframeAPIReady=function(){
+ if(!window.YT||!YT.Player)return;
+ callingPlayer=new YT.Player('callingPlayer',{
+  height:'200',width:'200',videoId:CALLING_VIDEO_ID,
+  playerVars:{autoplay:0,controls:0,playsinline:1,loop:1,playlist:CALLING_VIDEO_ID,rel:0,fs:0,iv_load_policy:3,modestbranding:1,origin:location.origin},
+  events:{
+   onReady:e=>{callingReady=true;if(headerMusicToggle)headerMusicToggle.disabled=false;e.target.setVolume(55);const f=e.target.getIframe();if(f){f.title='Audio-only Calling theme player';f.setAttribute('allow','autoplay; encrypted-media');f.setAttribute('tabindex','-1')}syncHeaderMusic()},
+   onStateChange:e=>{if(e.data===YT.PlayerState.ENDED&&userWantsMusic){e.target.seekTo(0,true);e.target.playVideo()}syncHeaderMusic()},
+   onError:()=>{callingReady=false;if(headerMusicToggle)headerMusicToggle.disabled=true}
+  }
+ });
+};
+const ytApi=document.createElement('script');ytApi.src='https://www.youtube.com/iframe_api';ytApi.async=true;ytApi.onerror=()=>{if(headerMusicToggle)headerMusicToggle.disabled=true};document.head.appendChild(ytApi);
+headerMusicToggle?.addEventListener('click',()=>{
+ if(!callingReady||!callingPlayer)return;
+ const playing=callingPlayer.getPlayerState()===YT.PlayerState.PLAYING&&!callingPlayer.isMuted();
+ if(playing){userWantsMusic=false;callingPlayer.pauseVideo()}
+ else{userWantsMusic=true;callingPlayer.unMute();callingPlayer.setVolume(55);callingPlayer.playVideo()}
+ syncHeaderMusic();
+});
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============================================================================
+   SHARED PROCEDURAL TEXTURES (Unstable-Molecule Hex Suit + Holographic Web + Spark)
+   ============================================================================ */
+function createSuitTextures() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#0c1a38';
+  ctx.fillRect(0, 0, 256, 256);
+  // Subtle tactical hex/micro-weave
+  ctx.strokeStyle = 'rgba(72, 134, 245, 0.24)';
+  ctx.lineWidth = 1.2;
+  const step = 16;
+  for (let y = 0; y < 256; y += step) {
+    for (let x = 0; x < 256; x += step) {
+      const ox = (y / step) % 2 === 0 ? 0 : step * 0.5;
+      ctx.beginPath();
+      ctx.moveTo(x + ox, y);
+      ctx.lineTo(x + ox + step * 0.5, y + step * 0.45);
+      ctx.lineTo(x + ox, y + step * 0.95);
+      ctx.stroke();
+    }
+  }
+  // Subtle crimson energy veins
+  ctx.strokeStyle = 'rgba(239, 68, 68, 0.16)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 256; i += 64) {
+    ctx.beginPath();
+    ctx.moveTo(0, i);
+    ctx.lineTo(256, i + 32);
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 3);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createWebCapeTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 256, 256);
+  const grad = ctx.createLinearGradient(0, 0, 256, 256);
+  grad.addColorStop(0, 'rgba(255, 52, 72, 0.52)');
+  grad.addColorStop(0.7, 'rgba(239, 68, 68, 0.18)');
+  grad.addColorStop(1, 'rgba(239, 68, 68, 0.0)');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.moveTo(0, 10);
+  ctx.lineTo(240, 60);
+  ctx.quadraticCurveTo(190, 180, 110, 248);
+  ctx.lineTo(0, 220);
+  ctx.closePath();
+  ctx.fill();
+
+  // Holographic laser web strands
+  ctx.strokeStyle = 'rgba(255, 110, 122, 0.82)';
+  ctx.lineWidth = 2;
+  for (let i = 0; i <= 6; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, 15 + i * 28);
+    ctx.quadraticCurveTo(110, 45 + i * 24, 235 - i * 18, 60 + i * 30);
+    ctx.stroke();
+  }
+  for (let r = 36; r < 230; r += 34) {
+    ctx.beginPath();
+    ctx.arc(0, 30, r, 0.08, 1.38);
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createSparkTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,235,1)');
+  g.addColorStop(0.25, 'rgba(255,196,60,0.95)');
+  g.addColorStop(0.6, 'rgba(255,105,0,0.45)');
+  g.addColorStop(1, 'rgba(255,60,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const sharedSuitTex = createSuitTextures();
+const sharedCapeTex = createWebCapeTexture();
+const sharedSparkTex = createSparkTexture();
+
+/* ============================================================================
+   SCULPTED ARTICULATED SPIDER-MAN 2099 (MIGUEL O'HARA) 3D RIG FACTORY
+   ============================================================================ */
+function createSpiderMan2099Rig() {
+  const root = new THREE.Group();
+
+  // Materials
+  const suitBlue = new THREE.MeshPhysicalMaterial({
+    color: 0x112752, map: sharedSuitTex, metalness: 0.42, roughness: 0.34,
+    clearcoat: 0.35, clearcoatRoughness: 0.28
+  });
+  const suitDark = new THREE.MeshStandardMaterial({
+    color: 0x070f22, metalness: 0.5, roughness: 0.45
+  });
+  const suitRed = new THREE.MeshPhysicalMaterial({
+    color: 0xe11d38, metalness: 0.35, roughness: 0.26,
+    emissive: 0x5c0612, emissiveIntensity: 0.65, clearcoat: 0.45
+  });
+  const glowRed = new THREE.MeshStandardMaterial({
+    color: 0xff5464, emissive: 0xff1e38, emissiveIntensity: 2.5, roughness: 0.15
+  });
+  const capeMat = new THREE.MeshBasicMaterial({
+    map: sharedCapeTex, transparent: true, opacity: 0.72,
+    side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+
+  // Hips / Pelvis (Master Rig Pivot)
+  const hips = new THREE.Group();
+  hips.position.y = 1.02;
+  root.add(hips);
+
+  const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.15, 0.19, 16), suitDark);
+  pelvis.scale.set(1.12, 1, 0.85);
+  hips.add(pelvis);
+
+  // V-Belt Accent
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.018, 10, 24), suitRed);
+  belt.rotation.x = Math.PI / 2;
+  belt.scale.set(1.08, 0.82, 1);
+  belt.position.y = 0.07;
+  hips.add(belt);
+
+  // Torso (Broad heroic V-taper Miguel O'Hara silhouette)
+  const torso = new THREE.Group();
+  torso.position.y = 0.09;
+  hips.add(torso);
+
+  // Sculpted Lathe Torso Profile (Waist -> Ribcage -> Broad Chest -> Traps)
+  const torsoPts = [
+    new THREE.Vector2(0.01, 0.0),
+    new THREE.Vector2(0.175, 0.02),
+    new THREE.Vector2(0.195, 0.14),
+    new THREE.Vector2(0.255, 0.28),
+    new THREE.Vector2(0.325, 0.44),
+    new THREE.Vector2(0.305, 0.54),
+    new THREE.Vector2(0.16, 0.62),
+    new THREE.Vector2(0.085, 0.65)
+  ];
+  const torsoMesh = new THREE.Mesh(new THREE.LatheGeometry(torsoPts, 24), suitBlue);
+  torsoMesh.scale.set(1.08, 1, 0.72);
+  torso.add(torsoMesh);
+
+  // Pectoral Armor Plates (Left & Right)
+  const pecGeo = new THREE.SphereGeometry(0.15, 16, 14);
+  [-1, 1].forEach(side => {
+    const pec = new THREE.Mesh(pecGeo, suitBlue);
+    pec.scale.set(1.12, 0.78, 0.56);
+    pec.position.set(side * 0.125, 0.43, 0.155);
+    pec.rotation.y = side * -0.22;
+    torso.add(pec);
+  });
+
+  // Sculpted Abdominal Segments
+  for (let i = 0; i < 3; i++) {
+    [-1, 1].forEach(side => {
+      const ab = new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 10), suitDark);
+      ab.scale.set(1.15, 0.72, 0.5);
+      ab.position.set(side * 0.055, 0.13 + i * 0.075, 0.145 + i * 0.008);
+      torso.add(ab);
+    });
+  }
+
+  // Iconic 2099 Crimson Skull-Spider Emblem (ExtrudeGeometry)
+  const emblemShape = new THREE.Shape();
+  emblemShape.moveTo(0, 0.19);
+  emblemShape.lineTo(0.07, 0.14);
+  emblemShape.lineTo(0.21, 0.21);
+  emblemShape.lineTo(0.12, 0.08);
+  emblemShape.lineTo(0.23, 0.03);
+  emblemShape.lineTo(0.11, -0.02);
+  emblemShape.lineTo(0.19, -0.15);
+  emblemShape.lineTo(0.06, -0.09);
+  emblemShape.lineTo(0, -0.23);
+  emblemShape.lineTo(-0.06, -0.09);
+  emblemShape.lineTo(-0.19, -0.15);
+  emblemShape.lineTo(-0.11, -0.02);
+  emblemShape.lineTo(-0.23, 0.03);
+  emblemShape.lineTo(-0.12, 0.08);
+  emblemShape.lineTo(-0.21, 0.21);
+  emblemShape.lineTo(-0.07, 0.14);
+  emblemShape.closePath();
+  const emblemGeo = new THREE.ExtrudeGeometry(emblemShape, { depth: 0.024, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006, bevelSegments: 2 });
+  const emblemFront = new THREE.Mesh(emblemGeo, glowRed);
+  emblemFront.scale.set(0.95, 0.95, 1);
+  emblemFront.position.set(0, 0.37, 0.205);
+  torso.add(emblemFront);
+
+  // Back Spine Tech + Red Back Emblem
+  const emblemBack = new THREE.Mesh(emblemGeo, suitRed);
+  emblemBack.scale.set(0.75, 0.85, 1);
+  emblemBack.rotation.y = Math.PI;
+  emblemBack.position.set(0, 0.38, -0.20);
+  torso.add(emblemBack);
+
+  // Shoulder Collar Red Trim
+  [-1, 1].forEach(side => {
+    const collar = new THREE.Mesh(new THREE.CapsuleGeometry(0.024, 0.2, 6, 10), suitRed);
+    collar.position.set(side * 0.2, 0.55, 0.04);
+    collar.rotation.z = side * 1.1;
+    collar.rotation.y = side * -0.25;
+    torso.add(collar);
+  });
+
+  // Neck & Sculpted 2099 Head
+  const neck = new THREE.Group();
+  neck.position.set(0, 0.63, 0.01);
+  torso.add(neck);
+
+  const neckCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.09, 0.11, 14), suitDark);
+  neckCyl.position.y = 0.03;
+  neck.add(neckCyl);
+
+  const head = new THREE.Group();
+  head.position.set(0, 0.14, 0.01);
+  neck.add(head);
+
+  // Cranium + Tapered Jaw
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.145, 24, 24), suitBlue);
+  skull.scale.set(0.92, 1.08, 1.02);
+  skull.position.y = 0.03;
+  head.add(skull);
+
+  const jaw = new THREE.Mesh(new THREE.ConeGeometry(0.125, 0.16, 16), suitBlue);
+  jaw.rotation.x = Math.PI;
+  jaw.scale.set(0.9, 1, 0.95);
+  jaw.position.set(0, -0.055, 0.02);
+  head.add(jaw);
+
+  // Crimson Brow & Cheek Markings (2099 Mask Pattern)
+  const browV = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.14, 0.04), suitRed);
+  browV.position.set(0, 0.09, 0.13);
+  head.add(browV);
+
+  // Sharp Iconic 2099 Glowing Red Eyes
+  const eyeShape = new THREE.Shape();
+  eyeShape.moveTo(0, 0);
+  eyeShape.lineTo(0.088, 0.042);
+  eyeShape.lineTo(0.076, 0.064);
+  eyeShape.lineTo(0.012, 0.022);
+  eyeShape.lineTo(-0.01, -0.008);
+  eyeShape.closePath();
+  const eyeGeo = new THREE.ExtrudeGeometry(eyeShape, { depth: 0.014, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003 });
+
+  const eyeR = new THREE.Mesh(eyeGeo, glowRed);
+  eyeR.position.set(0.018, 0.01, 0.132);
+  eyeR.rotation.y = 0.24;
+  head.add(eyeR);
+
+  const eyeL = new THREE.Mesh(eyeGeo, glowRed);
+  eyeL.scale.x = -1;
+  eyeL.position.set(-0.018, 0.01, 0.132);
+  eyeL.rotation.y = -0.24;
+  head.add(eyeL);
+
+  // Holographic Laser Web-Cape Wings (Left & Right)
+  const capeGeo = new THREE.PlaneGeometry(0.56, 0.92, 6, 8);
+  const posAttr = capeGeo.attributes.position;
+  for (let i = 0; i < posAttr.count; i++) {
+    const px = posAttr.getX(i);
+    const py = posAttr.getY(i);
+    posAttr.setZ(i, -Math.pow(px + 0.28, 2) * 0.45 + Math.sin(py * 3) * 0.03);
+  }
+  capeGeo.computeVertexNormals();
+  capeGeo.translate(0.28, -0.36, 0);
+
+  const capeR = new THREE.Mesh(capeGeo, capeMat);
+  capeR.position.set(0.14, 0.54, -0.17);
+  capeR.rotation.set(0.12, -0.42, -0.06);
+  torso.add(capeR);
+
+  const capeL = new THREE.Mesh(capeGeo, capeMat);
+  capeL.scale.x = -1;
+  capeL.position.set(-0.14, 0.54, -0.17);
+  capeL.rotation.set(0.12, 0.42, 0.06);
+  torso.add(capeL);
+
+  // Articulated Arms (Shoulder -> Bicep -> Elbow -> Forearm w/ 2099 Talons -> Clawed Hand)
+  function buildArm(side) {
+    const shoulder = new THREE.Group();
+    shoulder.position.set(side * 0.36, 0.52, 0);
+
+    const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 16), suitRed);
+    deltoid.scale.set(1.05, 1.12, 0.95);
+    shoulder.add(deltoid);
+
+    const bicep = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.24, 10, 14), suitBlue);
+    bicep.position.y = -0.17;
+    shoulder.add(bicep);
+
+    const elbow = new THREE.Group();
+    elbow.position.y = -0.33;
+    shoulder.add(elbow);
+
+    const elbowPad = new THREE.Mesh(new THREE.SphereGeometry(0.062, 12, 12), suitDark);
+    elbow.add(elbowPad);
+
+    const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.064, 0.24, 10, 14), suitRed);
+    forearm.position.y = -0.16;
+    elbow.add(forearm);
+
+    // 2099 Signature Forearm Blade Fins (3 sharp glowing crimson blades)
+    for (let b = 0; b < 3; b++) {
+      const blade = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.095, 4), glowRed);
+      blade.position.set(side * 0.075, -0.07 - b * 0.085, -0.015);
+      blade.rotation.z = side * -1.18;
+      elbow.add(blade);
+    }
+
+    // Clawed Hand
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), suitBlue);
+    hand.scale.set(0.85, 1.25, 0.72);
+    hand.position.set(0, -0.33, 0.01);
+    elbow.add(hand);
+
+    torso.add(shoulder);
+    return { shoulder, elbow };
+  }
+  const leftArm = buildArm(-1);
+  const rightArm = buildArm(1);
+
+  // Articulated Legs (Hip -> Thigh -> Knee -> Shin -> Boot)
+  function buildLeg(side) {
+    const hip = new THREE.Group();
+    hip.position.set(side * 0.145, -0.07, 0);
+
+    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.092, 0.34, 10, 16), suitBlue);
+    thigh.position.y = -0.22;
+    hip.add(thigh);
+
+    const thighStripe = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.28, 0.045), suitRed);
+    thighStripe.position.set(side * 0.082, -0.22, 0.02);
+    hip.add(thighStripe);
+
+    const knee = new THREE.Group();
+    knee.position.y = -0.45;
+    hip.add(knee);
+
+    const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(0.072, 12, 12), suitDark);
+    kneeCap.position.z = 0.02;
+    knee.add(kneeCap);
+
+    const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.34, 10, 16), suitRed);
+    shin.position.y = -0.22;
+    knee.add(shin);
+
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.085, 0.23), suitDark);
+    boot.position.set(0, -0.45, 0.055);
+    knee.add(boot);
+
+    const bootToe = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.035, 0.09), suitRed);
+    bootToe.position.set(0, -0.47, 0.14);
+    knee.add(bootToe);
+
+    hips.add(hip);
+    return { hip, knee };
+  }
+  const leftLeg = buildLeg(-1);
+  const rightLeg = buildLeg(1);
+
+  function setOverdrive(on) {
+    glowRed.emissiveIntensity = on ? 4.4 : 2.5;
+    suitRed.emissiveIntensity = on ? 1.4 : 0.65;
+    capeMat.opacity = on ? 0.95 : 0.72;
+  }
+
+  return {
+    root, hips, torso, neck, head,
+    armL: leftArm.shoulder, elbowL: leftArm.elbow,
+    armR: rightArm.shoulder, elbowR: rightArm.elbow,
+    legL: leftLeg.hip, kneeL: leftLeg.knee,
+    legR: rightLeg.hip, kneeR: rightLeg.knee,
+    capeL, capeR, setOverdrive
+  };
+}
+
+function attachDragOrbit(el, state, sensitivity = 0.011) {
+  let down = false, lastX = 0;
+  el.addEventListener('pointerdown', e => { down = true; lastX = e.clientX; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    state.vel = dx * sensitivity;
+    state.targetY += state.vel;
+  });
+  const end = () => { down = false; };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  return () => down;
+}
+
+function createVisibilityTracker(el) {
+  let visible = true;
+  if ('IntersectionObserver' in window && el) {
+    const obs = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? true; }, { threshold: 0.02 });
+    obs.observe(el);
+  }
+  return () => visible;
+}
+
+/* ============================================================================
+   SCENE 1: HERO SPIDER-MAN 2099 + ANCHORED RADIAL FAB PROTOCOL
+   ============================================================================ */
+(function initHeroScene() {
+  const canvas = document.getElementById('spiderCanvas');
+  const stageEl = document.getElementById('heroStage');
+  const statusEl = document.getElementById('spiderStatus');
+  const spiderFab = document.getElementById('spiderFab');
+  const spiderWheel = document.getElementById('spiderWheel');
+  const wheelTitle = document.getElementById('spiderWheelTitle');
+  const wheelSub = document.getElementById('spiderWheelSub');
+  const buttons = [...document.querySelectorAll('[data-spider-action]')];
+  const wedges = [...document.querySelectorAll('[data-wedge]')];
+
+  function setWheelOpen(open) {
+    if (!spiderWheel || !spiderFab) return;
+    spiderWheel.classList.toggle('is-open', open);
+    spiderWheel.setAttribute('aria-hidden', String(!open));
+    spiderFab.setAttribute('aria-expanded', String(open));
+  }
+  spiderFab?.addEventListener('click', e => { e.stopPropagation(); setWheelOpen(!spiderWheel?.classList.contains('is-open')); });
+  document.addEventListener('click', e => {
+    if (spiderWheel?.classList.contains('is-open') && !spiderWheel.contains(e.target) && !spiderFab?.contains(e.target)) setWheelOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && spiderWheel?.classList.contains('is-open')) { setWheelOpen(false); spiderFab?.focus(); }
+  });
+
+  if (!canvas) return;
+  try {
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.22;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(0, 1.32, 4.75);
+    camera.lookAt(0, 1.08, 0);
+
+    scene.add(new THREE.AmbientLight(0x88b0f0, 0.85));
+    const keyLight = new THREE.DirectionalLight(0x7cb4ff, 2.5);
+    keyLight.position.set(3, 5, 4);
+    scene.add(keyLight);
+    const rimLight = new THREE.PointLight(0xef4444, 3.6, 12);
+    rimLight.position.set(-2.4, 2.3, -2.0);
+    scene.add(rimLight);
+    const fillLight = new THREE.PointLight(0x3478f6, 2.5, 12);
+    fillLight.position.set(2.4, 1.2, 2.5);
+    scene.add(fillLight);
+
+    const rig = createSpiderMan2099Rig();
+    scene.add(rig.root);
+
+    // Spider-Sense Concentric Rings
+    const senseMat = new THREE.MeshBasicMaterial({ color: 0x79a8ff, transparent: true, opacity: 0.85 });
+    const senseRing = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.016, 12, 48), senseMat);
+    senseRing.rotation.x = Math.PI / 2;
+    senseRing.position.y = 1.78;
+    senseRing.visible = false;
+    scene.add(senseRing);
+
+    // Laser Web Line (for Web Swing)
+    const webMat = new THREE.MeshBasicMaterial({ color: 0xff5a6a, transparent: true, opacity: 0.9 });
+    const webLine = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 3.2, 8), webMat);
+    webLine.visible = false;
+    scene.add(webLine);
+
+    function resize() {
+      const w = canvas.clientWidth || 320, h = canvas.clientHeight || 400;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const orbit = { targetY: -0.35, curY: -0.35, vel: 0 };
+    const isDragging = attachDragOrbit(canvas, orbit, 0.012);
+    const isVisible = createVisibilityTracker(stageEl);
+
+    let activeAction = null, actionStart = 0, miguelMode = false;
+    const durations = { backflip: 1050, swing: 1350, sense: 1100, uppercut: 850, dance: 1900, miguel: 900 };
+    const statusMap = { backflip: 'BACKFLIP / EXECUTING', swing: 'WEB SWING / ENGAGED', sense: 'SPIDER-SENSE / ACTIVE', uppercut: 'UPPERCUT / STRIKE', dance: 'DANCE MODE / ACTIVE', miguel: 'MIGUEL 2099 / OVERDRIVE' };
+
+    function syncWedges(idx) {
+      wedges.forEach((w, i) => {
+        w.classList.toggle('is-active', i === idx && i !== 5);
+        w.classList.toggle('is-miguel', i === 5 && miguelMode);
+      });
+    }
+
+    if (statusEl) statusEl.textContent = '2099 RIG READY / TAP FAB';
+
+    buttons.forEach(btn => {
+      btn.addEventListener('pointerenter', () => { if (wheelTitle) wheelTitle.textContent = btn.dataset.label || 'Protocol'; });
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const act = btn.dataset.spiderAction, idx = Number(btn.dataset.index);
+        if (wheelTitle) wheelTitle.textContent = btn.dataset.label || 'Protocol';
+        if (act === 'miguel') {
+          miguelMode = !miguelMode;
+          activeAction = miguelMode ? 'miguel' : null;
+          actionStart = performance.now();
+          rig.setOverdrive(miguelMode);
+          rimLight.intensity = miguelMode ? 7.2 : 3.6;
+          buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.spiderAction === 'miguel' && miguelMode)));
+          syncWedges(miguelMode ? 5 : -1);
+          if (wheelSub) wheelSub.textContent = miguelMode ? 'Overdrive on' : 'Standby';
+          if (statusEl) statusEl.textContent = miguelMode ? statusMap.miguel : 'MIGUEL 2099 / OFF';
+          setTimeout(() => setWheelOpen(false), 340);
+          return;
+        }
+        activeAction = act;
+        actionStart = performance.now();
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn || (b.dataset.spiderAction === 'miguel' && miguelMode))));
+        syncWedges(idx);
+        if (wheelSub) wheelSub.textContent = 'Executing';
+        if (statusEl) statusEl.textContent = statusMap[act] || 'ACTIVE';
+        setTimeout(() => setWheelOpen(false), 280);
+      });
+    });
+
+    function heroIdlePose(t) {
+      rig.hips.position.set(0, 1.02 + (reduceMotion ? 0 : Math.sin(t * 2.1) * 0.03), 0);
+      rig.hips.rotation.set(0.05, 0, 0);
+      rig.torso.rotation.set(0.06, 0, 0);
+      rig.head.rotation.set(-0.04, Math.sin(t * 0.9) * 0.08, 0);
+      rig.armL.rotation.set(0.14, 0, 0.2 + (reduceMotion ? 0 : Math.sin(t * 2.1) * 0.03));
+      rig.elbowL.rotation.set(-0.42, 0, 0);
+      rig.armR.rotation.set(0.14, 0, -0.2 - (reduceMotion ? 0 : Math.sin(t * 2.1) * 0.03));
+      rig.elbowR.rotation.set(-0.42, 0, 0);
+      rig.legL.rotation.set(-0.08, 0.08, 0.07);
+      rig.kneeL.rotation.set(0.14, 0, 0);
+      rig.legR.rotation.set(0.06, -0.08, -0.07);
+      rig.kneeR.rotation.set(0.08, 0, 0);
+      rig.capeL.rotation.y = 0.42 + Math.sin(t * 3.0) * 0.08;
+      rig.capeR.rotation.y = -0.42 - Math.sin(t * 3.0) * 0.08;
+      senseRing.visible = false;
+      webLine.visible = false;
+    }
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      if (!isVisible()) return;
+      const t = now * 0.001;
+
+      if (!isDragging()) {
+        orbit.targetY += orbit.vel;
+        orbit.vel *= 0.92;
+        if (!reduceMotion && !activeAction) orbit.targetY += 0.0032;
+      }
+      orbit.curY += (orbit.targetY - orbit.curY) * 0.12;
+      rig.root.rotation.y = orbit.curY;
+
+      heroIdlePose(t);
+
+      if (activeAction) {
+        const dur = durations[activeAction] || 950;
+        const p = Math.min(1, (now - actionStart) / dur);
+        const s = Math.sin(p * Math.PI);
+
+        if (activeAction === 'backflip') {
+          rig.hips.position.y = 1.02 + s * 0.95;
+          rig.hips.rotation.x = -p * Math.PI * 2;
+          rig.torso.rotation.x = 0.45 * s;
+          rig.armL.rotation.x = -1.6 * s; rig.elbowL.rotation.x = -1.1 * s;
+          rig.armR.rotation.x = -1.6 * s; rig.elbowR.rotation.x = -1.1 * s;
+          rig.legL.rotation.x = -1.15 * s; rig.kneeL.rotation.x = 1.65 * s;
+          rig.legR.rotation.x = -1.15 * s; rig.kneeR.rotation.x = 1.65 * s;
+        } else if (activeAction === 'swing') {
+          const sw = Math.sin(p * Math.PI * 2);
+          rig.hips.position.x = sw * 0.52;
+          rig.hips.position.y = 1.18 + Math.abs(sw) * 0.28;
+          rig.hips.rotation.z = -sw * 0.38;
+          rig.torso.rotation.x = 0.22;
+          rig.armR.rotation.set(-2.55, 0, -0.18); rig.elbowR.rotation.x = -0.15;
+          rig.armL.rotation.set(0.45, 0, 0.55); rig.elbowL.rotation.x = -0.75;
+          rig.legL.rotation.x = -0.85; rig.kneeL.rotation.x = 1.35;
+          rig.legR.rotation.x = 0.28; rig.kneeR.rotation.x = 0.55;
+          webLine.visible = true;
+          webLine.position.set(rig.hips.position.x + 0.22, rig.hips.position.y + 2.05, 0.15);
+          webLine.rotation.z = -sw * 0.24;
+        } else if (activeAction === 'sense') {
+          senseRing.visible = true;
+          const sc = 0.35 + p * 2.2;
+          senseRing.scale.set(sc, sc, sc);
+          senseMat.opacity = (1 - p) * 0.95;
+          rig.hips.position.y = 0.92 - s * 0.16;
+          rig.torso.rotation.x = 0.32 * s;
+          rig.head.rotation.y = Math.sin(p * Math.PI * 4) * 0.48;
+          rig.legL.rotation.x = -0.55 * s; rig.kneeL.rotation.x = 0.95 * s;
+          rig.legR.rotation.x = -0.55 * s; rig.kneeR.rotation.x = 0.95 * s;
+          rig.armL.rotation.set(-0.6 * s, 0, 0.65 * s);
+          rig.armR.rotation.set(-0.6 * s, 0, -0.65 * s);
+        } else if (activeAction === 'uppercut') {
+          rig.hips.position.y = 1.02 + s * 0.62;
+          rig.hips.rotation.y = s * 0.72;
+          rig.torso.rotation.x = -0.2 * s;
+          rig.armR.rotation.set(-2.85 * s, 0, -0.15); rig.elbowR.rotation.x = -0.35 * s;
+          rig.armL.rotation.set(0.75 * s, 0, 0.45); rig.elbowL.rotation.x = -0.95 * s;
+          rig.legR.rotation.x = -0.65 * s; rig.kneeR.rotation.x = 1.15 * s;
+        } else if (activeAction === 'dance') {
+          const d = Math.sin(p * Math.PI * 6);
+          rig.hips.position.y = 1.0 + Math.abs(d) * 0.16;
+          rig.hips.rotation.z = d * 0.18;
+          rig.torso.rotation.y = d * 0.26;
+          rig.armL.rotation.set(-0.65, 0, 0.45 + d * 0.65); rig.elbowL.rotation.x = -1.1;
+          rig.armR.rotation.set(-0.65, 0, -0.45 + d * 0.65); rig.elbowR.rotation.x = -1.1;
+          rig.legL.rotation.x = d * 0.38; rig.kneeL.rotation.x = Math.max(0, -d * 0.7);
+          rig.legR.rotation.x = -d * 0.38; rig.kneeR.rotation.x = Math.max(0, d * 0.7);
+        } else if (activeAction === 'miguel') {
+          rig.hips.position.y = 1.08 + Math.sin(t * 3.5) * 0.05;
+          rig.torso.rotation.x = 0.12;
+          rig.armL.rotation.set(-0.25, 0, 0.48); rig.elbowL.rotation.x = -0.65;
+          rig.armR.rotation.set(-0.25, 0, -0.48); rig.elbowR.rotation.x = -0.65;
+        }
+
+        if (p >= 1 && activeAction !== 'miguel') {
+          activeAction = null;
+          buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.spiderAction === 'miguel' && miguelMode)));
+          syncWedges(miguelMode ? 5 : -1);
+          if (wheelTitle) wheelTitle.textContent = miguelMode ? 'Miguel 2099' : 'Protocol';
+          if (wheelSub) wheelSub.textContent = miguelMode ? 'Overdrive on' : 'Select action';
+          if (statusEl) statusEl.textContent = miguelMode ? 'MIGUEL 2099 / READY' : '2099 RIG READY / TAP FAB';
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+  } catch (e) {
+    if (statusEl) statusEl.textContent = '3D WEBGL UNAVAILABLE';
+  }
+})();
+
+/* ============================================================================
+   SCENE 2: SKILLS SECTION 3D CONTAINMENT TUBE (TOUCH-ROTATABLE STASIS TANK)
+   ============================================================================ */
+(function initTubeScene() {
+  const canvas = document.getElementById('tubeCanvas');
+  const stageEl = document.getElementById('tubeStage');
+  if (!canvas) return;
+  try {
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+    camera.position.set(0, 1.25, 4.5);
+    camera.lookAt(0, 1.12, 0);
+
+    scene.add(new THREE.AmbientLight(0x78a8ff, 0.9));
+    const topLight = new THREE.PointLight(0x4cc9f0, 4.2, 10);
+    topLight.position.set(0, 2.7, 1.2);
+    scene.add(topLight);
+    const botLight = new THREE.PointLight(0x3478f6, 3.8, 10);
+    botLight.position.set(0, -0.2, 1.5);
+    scene.add(botLight);
+    const redAccent = new THREE.PointLight(0xef4444, 2.5, 8);
+    redAccent.position.set(-1.6, 1.4, -1.2);
+    scene.add(redAccent);
+
+    // Master Turntable Group (Rotates on finger touch / drag)
+    const chamberGroup = new THREE.Group();
+    scene.add(chamberGroup);
+
+    // Floating Spider-Man 2099 in Stasis
+    const rig = createSpiderMan2099Rig();
+    rig.root.scale.setScalar(0.84);
+    rig.root.position.y = 0.22;
+    chamberGroup.add(rig.root);
+
+    // Metallic Top & Bottom Stasis Caps
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0x162238, metalness: 0.85, roughness: 0.25 });
+    const ringGlowMat = new THREE.MeshBasicMaterial({ color: 0x56b4ff });
+    const redRingMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+
+    const baseCap = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 1.02, 0.22, 32), metalMat);
+    baseCap.position.y = 0.02;
+    chamberGroup.add(baseCap);
+
+    const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 0.92, 0.2, 32), metalMat);
+    topCap.position.y = 2.34;
+    chamberGroup.add(topCap);
+
+    const lowerRing = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.022, 12, 48), ringGlowMat);
+    lowerRing.rotation.x = Math.PI / 2;
+    lowerRing.position.y = 0.14;
+    chamberGroup.add(lowerRing);
+
+    const upperRing = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.022, 12, 48), redRingMat);
+    upperRing.rotation.x = Math.PI / 2;
+    upperRing.position.y = 2.22;
+    chamberGroup.add(upperRing);
+
+    // Transparent Physical Glass Containment Cylinder
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x8cc8ff, transparent: true, opacity: 0.18,
+      metalness: 0.1, roughness: 0.08, transmission: 0.35,
+      side: THREE.DoubleSide, depthWrite: false
+    });
+    const glassTube = new THREE.Mesh(new THREE.CylinderGeometry(0.87, 0.87, 2.1, 32, 1, true), glassMat);
+    glassTube.position.y = 1.18;
+    chamberGroup.add(glassTube);
+
+    // Vertical Struts (3 sleek sci-fi framing pillars)
+    for (let i = 0; i < 3; i++) {
+      const ang = (i * Math.PI * 2) / 3 + 0.5;
+      const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 2.18, 8), metalMat);
+      strut.position.set(Math.cos(ang) * 0.92, 1.18, Math.sin(ang) * 0.92);
+      chamberGroup.add(strut);
+    }
+
+    // Rising Bio-Stasis Bubbles / Energy Particles
+    const bCount = 55;
+    const bPos = new Float32Array(bCount * 3);
+    for (let i = 0; i < bCount; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 0.2 + Math.random() * 0.58;
+      bPos[i * 3] = Math.cos(a) * r;
+      bPos[i * 3 + 1] = 0.2 + Math.random() * 1.95;
+      bPos[i * 3 + 2] = Math.sin(a) * r;
+    }
+    const bGeo = new THREE.BufferGeometry();
+    bGeo.setAttribute('position', new THREE.BufferAttribute(bPos, 3));
+    const bubbles = new THREE.Points(bGeo, new THREE.PointsMaterial({
+      color: 0x88ccff, size: 0.055, map: sharedSparkTex,
+      transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    chamberGroup.add(bubbles);
+
+    function resize() {
+      const w = canvas.clientWidth || 280, h = canvas.clientHeight || 360;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const orbit = { targetY: 0.25, curY: 0.25, vel: 0 };
+    const isDragging = attachDragOrbit(canvas, orbit, 0.014);
+    const isVisible = createVisibilityTracker(stageEl);
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      if (!isVisible()) return;
+      const t = now * 0.001;
+
+      if (!isDragging()) {
+        orbit.targetY += orbit.vel;
+        orbit.vel *= 0.93;
+        if (!reduceMotion) orbit.targetY += 0.004;
+      }
+      orbit.curY += (orbit.targetY - orbit.curY) * 0.12;
+      chamberGroup.rotation.y = orbit.curY;
+
+      // Zero-Gravity Stasis Pose
+      rig.hips.position.y = 1.06 + (reduceMotion ? 0 : Math.sin(t * 1.5) * 0.08);
+      rig.hips.rotation.x = 0.14;
+      rig.torso.rotation.x = 0.08 + Math.sin(t * 1.5) * 0.04;
+      rig.head.rotation.x = 0.18;
+      rig.armL.rotation.set(-0.22, 0, 0.34 + Math.sin(t * 1.3) * 0.06);
+      rig.elbowL.rotation.x = -0.58;
+      rig.armR.rotation.set(-0.22, 0, -0.34 - Math.sin(t * 1.3) * 0.06);
+      rig.elbowR.rotation.x = -0.58;
+      rig.legL.rotation.set(-0.25, 0, 0.09); rig.kneeL.rotation.x = 0.45;
+      rig.legR.rotation.set(-0.08, 0, -0.09); rig.kneeR.rotation.x = 0.28;
+      rig.capeL.rotation.y = 0.48 + Math.sin(t * 2.2) * 0.12;
+      rig.capeR.rotation.y = -0.48 - Math.sin(t * 2.2) * 0.12;
+
+      // Animate rising bubbles
+      if (!reduceMotion) {
+        const arr = bGeo.attributes.position.array;
+        for (let i = 0; i < bCount; i++) {
+          arr[i * 3 + 1] += 0.0065;
+          if (arr[i * 3 + 1] > 2.15) arr[i * 3 + 1] = 0.2;
+        }
+        bGeo.attributes.position.needsUpdate = true;
+      }
+
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+  } catch (e) {}
+})();
+
+/* ============================================================================
+   SCENE 3: DR. STRANGE GOLDEN SLING-RING PORTAL + SPIDER-MAN 2099 EMERGING
+   ============================================================================ */
+(function initPortalScene() {
+  const canvas = document.getElementById('portalCanvas');
+  const stageEl = document.getElementById('portalStage');
+  const statusEl = document.getElementById('portalStatus');
+  const replayBtn = document.getElementById('portalReplay');
+  if (!canvas) return;
+  try {
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.28;
+    renderer.localClippingEnabled = true;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    camera.position.set(0, 1.38, 5.2);
+    camera.lookAt(0, 1.15, 0);
+
+    scene.add(new THREE.AmbientLight(0x8aa8e8, 0.65));
+    const portalLight = new THREE.PointLight(0xffa500, 0, 14);
+    portalLight.position.set(0, 1.35, -0.35);
+    scene.add(portalLight);
+    const frontRim = new THREE.DirectionalLight(0xffd27d, 1.8);
+    frontRim.position.set(2.5, 3.2, 3.5);
+    scene.add(frontRim);
+    const blueBack = new THREE.PointLight(0x3478f6, 2.2, 10);
+    blueBack.position.set(-2.5, 1.8, 2.2);
+    scene.add(blueBack);
+
+    const world = new THREE.Group();
+    scene.add(world);
+
+    // Portal Group (at z = -0.65)
+    const portalGroup = new THREE.Group();
+    portalGroup.position.set(0, 1.32, -0.65);
+    world.add(portalGroup);
+
+    // Dark Dimensional Core
+    const coreMat = new THREE.MeshBasicMaterial({ color: 0x0b0704, transparent: true, opacity: 0.92, side: THREE.DoubleSide });
+    const portalCore = new THREE.Mesh(new THREE.CircleGeometry(1.18, 48), coreMat);
+    portalGroup.add(portalCore);
+
+    // Fiery Multi-Ring Eldritch Halo
+    const ringMat1 = new THREE.MeshBasicMaterial({ color: 0xffb703, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending });
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.045, 16, 64), ringMat1);
+    portalGroup.add(ring1);
+
+    const ringMat2 = new THREE.MeshBasicMaterial({ color: 0xff6b00, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending });
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.29, 0.025, 12, 64), ringMat2);
+    portalGroup.add(ring2);
+
+    const ringMat3 = new THREE.MeshBasicMaterial({ color: 0xfff0b3, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending });
+    const ring3 = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.016, 10, 64), ringMat3);
+    portalGroup.add(ring3);
+
+    // 260 Swirling Tangential Golden Sparks (Dr. Strange Sling-Ring Effect)
+    const sparkCount = 260;
+    const sparkPos = new Float32Array(sparkCount * 3);
+    const sparkData = [];
+    for (let i = 0; i < sparkCount; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 0.028 + Math.random() * 0.048;
+      const life = Math.random();
+      const spread = (Math.random() - 0.5) * 0.25;
+      sparkData.push({ angle, speed, life, spread, radiusOffset: (Math.random() - 0.5) * 0.14 });
+      sparkPos[i * 3] = Math.cos(angle) * 1.24;
+      sparkPos[i * 3 + 1] = Math.sin(angle) * 1.24;
+      sparkPos[i * 3 + 2] = 0;
+    }
+    const sparkGeo = new THREE.BufferGeometry();
+    sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+    const sparkMat = new THREE.PointsMaterial({
+      size: 0.16, map: sharedSparkTex, color: 0xffc44d,
+      transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    const sparks = new THREE.Points(sparkGeo, sparkMat);
+    portalGroup.add(sparks);
+
+    // Clipping plane at portal Z so Spider-Man cleanly emerges from inside the portal
+    const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.65);
+
+    const rig = createSpiderMan2099Rig();
+    rig.root.traverse(obj => {
+      if (obj.isMesh && obj.material) {
+        obj.material = obj.material.clone();
+        obj.material.clippingPlanes = [clipPlane];
+      }
+    });
+    world.add(rig.root);
+
+    function resize() {
+      const w = canvas.clientWidth || 640, h = canvas.clientHeight || 340;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const orbit = { targetY: 0, curY: 0, vel: 0 };
+    const isDragging = attachDragOrbit(canvas, orbit, 0.008);
+    const isVisible = createVisibilityTracker(stageEl);
+
+    let seqStart = performance.now(), triggeredOnce = false;
+    function triggerPortal() {
+      seqStart = performance.now();
+      orbit.targetY = 0;
+      if (statusEl) statusEl.textContent = '✦ OPENING GOLDEN PORTAL...';
+    }
+    replayBtn?.addEventListener('click', triggerPortal);
+
+    // Auto-trigger when user scrolls into the Contact section
+    if ('IntersectionObserver' in window && stageEl) {
+      const trigObs = new IntersectionObserver(entries => {
+        if (entries[0]?.isIntersecting && !triggeredOnce) {
+          triggeredOnce = true;
+          triggerPortal();
+        }
+      }, { threshold: 0.25 });
+      trigObs.observe(stageEl);
+    }
+
+    function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      if (!isVisible()) return;
+      const t = now * 0.001;
+      const elapsed = reduceMotion ? 4.0 : (now - seqStart) * 0.001;
+
+      if (!isDragging()) {
+        orbit.targetY += orbit.vel;
+        orbit.vel *= 0.9;
+        orbit.targetY = Math.max(-0.55, Math.min(0.55, orbit.targetY));
+      }
+      orbit.curY += (orbit.targetY - orbit.curY) * 0.1;
+      world.rotation.y = orbit.curY;
+      // Keep clipping plane synced with world Y rotation
+      clipPlane.normal.set(Math.sin(orbit.curY), 0, Math.cos(orbit.curY)).normalize();
+      clipPlane.constant = 0.65;
+
+      // Phase 1 (0.0s -> 1.1s): Golden Portal Spirals Open
+      const openP = Math.min(1, elapsed / 1.1);
+      const pScale = easeOutCubic(openP);
+      portalGroup.scale.setScalar(Math.max(0.001, pScale));
+      portalLight.intensity = pScale * 7.5;
+      ring1.rotation.z = t * 2.2;
+      ring2.rotation.z = -t * 3.1;
+
+      // Update Tangential Golden Sparks
+      const arr = sparkGeo.attributes.position.array;
+      for (let i = 0; i < sparkCount; i++) {
+        const d = sparkData[i];
+        d.angle += d.speed;
+        d.life += 0.024;
+        if (d.life > 1) d.life = 0;
+        const rBase = 1.22 + d.radiusOffset;
+        const fling = d.life * 0.42;
+        const tx = -Math.sin(d.angle), ty = Math.cos(d.angle);
+        arr[i * 3] = Math.cos(d.angle) * (rBase + fling * 0.35) + tx * fling;
+        arr[i * 3 + 1] = Math.sin(d.angle) * (rBase + fling * 0.35) + ty * fling - d.life * d.life * 0.18;
+        arr[i * 3 + 2] = d.spread * (1 + d.life);
+      }
+      sparkGeo.attributes.position.needsUpdate = true;
+
+      // Phase 2 (0.85s -> 2.45s): Spider-Man 2099 Leaps & Steps Out of Portal
+      const emergeP = Math.max(0, Math.min(1, (elapsed - 0.85) / 1.6));
+      const e = easeOutCubic(emergeP);
+      rig.root.position.z = -1.65 + e * 2.55; // emerges from behind portal (-1.65) to front (+0.90)
+      const hop = Math.sin(emergeP * Math.PI);
+
+      if (emergeP < 1) {
+        // Dynamic emerging stride / leap pose
+        rig.hips.position.y = 1.02 + hop * 0.38;
+        rig.hips.rotation.x = 0.25 * (1 - e * 0.5);
+        rig.torso.rotation.x = 0.24 * (1 - e * 0.6);
+        rig.head.rotation.x = -0.15;
+        rig.armL.rotation.set(-0.75 * hop + 0.15, 0, 0.42); rig.elbowL.rotation.x = -0.75;
+        rig.armR.rotation.set(0.55 * hop + 0.1, 0, -0.38); rig.elbowR.rotation.x = -0.65;
+        rig.legL.rotation.set(-0.85 * hop - 0.1, 0, 0.08); rig.kneeL.rotation.x = 1.15 * hop + 0.12;
+        rig.legR.rotation.set(0.42 * hop + 0.05, 0, -0.08); rig.kneeR.rotation.x = 0.55 * hop + 0.1;
+        rig.capeL.rotation.y = 0.68 + hop * 0.35;
+        rig.capeR.rotation.y = -0.68 - hop * 0.35;
+      } else {
+        // Heroic Arrived Ready Stance in Front of Crackling Golden Portal
+        rig.hips.position.y = 1.0 + Math.sin(t * 2.2) * 0.025;
+        rig.hips.rotation.x = 0.08;
+        rig.torso.rotation.x = 0.08;
+        rig.head.rotation.set(-0.05, Math.sin(t * 1.1) * 0.1, 0);
+        rig.armL.rotation.set(0.18, 0, 0.26); rig.elbowL.rotation.x = -0.52;
+        rig.armR.rotation.set(0.18, 0, -0.26); rig.elbowR.rotation.x = -0.52;
+        rig.legL.rotation.set(-0.18, 0.1, 0.1); rig.kneeL.rotation.x = 0.28;
+        rig.legR.rotation.set(0.14, -0.1, -0.1); rig.kneeR.rotation.x = 0.18;
+        rig.capeL.rotation.y = 0.46 + Math.sin(t * 3.4) * 0.1;
+        rig.capeR.rotation.y = -0.46 - Math.sin(t * 3.4) * 0.1;
+        if (statusEl && statusEl.textContent.includes('OPENING')) {
+          statusEl.textContent = '✦ SPIDER-MAN 2099 ARRIVED / DRAG TO ORBIT';
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+  } catch (e) {
+    if (statusEl) statusEl.textContent = '3D PORTAL UNAVAILABLE';
+  }
+})();
+</script>
+</body></html>
