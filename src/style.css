@@ -61,3 +61,79 @@
   .site-header .music-orb{width:34px;height:34px;flex-basis:34px}
   .site-header>.header-actions .menu-toggle{display:block}
 }
+
+
+/* Final header baseline correction: every desktop header item shares one 44px center line. */
+@media(min-width:761px){
+  .site-header{
+    height:76px;
+    display:grid;
+    grid-template-columns:max-content minmax(0,1fr) max-content;
+    align-items:center;
+  }
+  .site-header>.brand,
+  .site-header>.nav-links,
+  .site-header>.header-actions{
+    height:44px;
+    min-height:44px;
+    align-self:center;
+    align-items:center;
+    margin:0;
+    transform:none;
+  }
+  .site-header>.brand{
+    display:flex;
+    line-height:1;
+  }
+  .site-header>.nav-links{
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    gap:clamp(11px,1.65vw,25px);
+    line-height:1;
+  }
+  .site-header>.nav-links>a{
+    display:inline-flex;
+    height:44px;
+    min-height:44px;
+    align-items:center;
+    justify-content:center;
+    line-height:1;
+    margin:0;
+    padding-top:0;
+    padding-bottom:0;
+    vertical-align:middle;
+  }
+  .site-header>.nav-links>.classic-style-link{
+    height:44px;
+    min-height:44px;
+    padding:0 14px;
+  }
+  .site-header>.header-actions{
+    display:flex;
+    justify-self:end;
+    justify-content:flex-end;
+    line-height:1;
+  }
+  .site-header>.header-actions .music-control-glass{
+    height:44px;
+    min-height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0;
+    padding-top:2px;
+    padding-bottom:2px;
+    box-sizing:border-box;
+  }
+  .site-header>.header-actions .music-orb{
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    display:grid;
+    place-items:center;
+    line-height:1;
+    padding:0;
+    margin:0;
+  }
+}
