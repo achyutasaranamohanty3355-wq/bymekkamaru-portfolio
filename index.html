@@ -189,18 +189,20 @@ body{animation:pageSoftIn .55s cubic-bezier(.2,.7,.25,1) both}
 .hero-art[data-action="sense"] .spider-visual{animation:spiderSense .9s ease-in-out}
 .hero-art[data-action="uppercut"] .spider-visual{animation:spiderUppercut .55s ease-out}
 .hero-art[data-action="dance"] .spider-visual{animation:spiderDance 1s ease-in-out}
-.hero-art[data-action="miguel"] .spider-visual{filter:drop-shadow(0 0 24px rgba(239,68,68,.8));animation:spiderMiguel .8s ease-in-out}
+.hero-art[data-action="wave"] .spider-visual{animation:spiderWave .9s ease-in-out}
 .hero-art[data-action="sense"]:after{content:'';position:absolute;inset:8%;border:2px solid rgba(121,168,255,.7);border-radius:50%;animation:senseRing .9s ease-out}
-.hero-art[data-action="miguel"] .orb{border-color:rgba(239,68,68,.65);box-shadow:inset 0 0 80px rgba(239,68,68,.16),0 0 75px rgba(239,68,68,.2)}
+.hero-art[data-action="wave"] .orb{border-color:rgba(239,68,68,.65);box-shadow:inset 0 0 80px rgba(239,68,68,.16),0 0 75px rgba(239,68,68,.2)}
 @keyframes spiderFlip{to{transform:rotateY(360deg) rotateZ(18deg)}}
 @keyframes spiderSwing{0%,100%{transform:rotate(0)}25%{transform:translate(24px,-18px) rotate(22deg)}70%{transform:translate(-18px,8px) rotate(-18deg)}}
 @keyframes spiderSense{50%{transform:scale(1.13)}}
 @keyframes spiderUppercut{45%{transform:translateY(-55px) scale(1.08)}}
 @keyframes spiderDance{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-14deg) translateY(-10px)}50%{transform:rotate(14deg) translateY(-2px)}75%{transform:rotate(-8deg) translateY(-9px)}}
-@keyframes spiderMiguel{50%{transform:scale(1.12);filter:brightness(1.3)}}
+@keyframes spiderWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) translateY(-6px)}50%{transform:rotate(10deg) translateY(-3px)}75%{transform:rotate(-6deg)}}
+.hero-art[data-action="idle"] .spider-visual{animation:spiderModelIdle 4s ease-in-out infinite}
+@keyframes spiderModelIdle{0%,100%{transform:translateY(2px) rotate(-.5deg)}50%{transform:translateY(-7px) rotate(.6deg)}}
 @keyframes senseRing{to{transform:scale(1.6);opacity:0}}
 @media(max-width:900px){.spider-console{max-width:560px}.spider-visual{width:170px;height:170px}}
-@media(max-width:680px){.spider-console{margin:18px 0 0;padding:13px}.spider-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.spider-action{min-height:40px;font-size:9px}.spider-audio{grid-template-columns:1fr;gap:9px}.spider-audio-controls{justify-content:flex-start}.spider-volume{width:100px}.spider-visual{width:155px;height:155px}}
+@media(max-width:680px){.spider-console{margin:18px 0 0;padding:13px}.spider-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.spider-action{min-height:40px;font-size:9px}.spider-audio{grid-template-columns:1fr;gap:9px}.spider-audio-controls{justify-content:flex-start}.spider-volume{width:100px}.hero-art .spider-visual{width:190px;height:270px}}
 @media(prefers-reduced-motion:reduce){.spider-visual,.hero-art[data-action] .spider-visual,.hero-art[data-action]:after{animation:none!important;transition:none!important}}
 
 /* Android/touch animation hardening + restrained glitch */
@@ -291,10 +293,10 @@ main{transform-style:preserve-3d}
 .spider-visual.spider-real-model{transform-origin:50% 78%;animation:spiderModelIdle 7.5s ease-in-out infinite;will-change:transform}
 .spider-real-model iframe{background:transparent!important;mix-blend-mode:normal}
 @keyframes spiderModelIdle{0%,100%{transform:translateY(1px) rotate(-.25deg)}50%{transform:translateY(-4px) rotate(.3deg)}}
-/* Full textured, rigged 3D hero model hosted by Sketchfab. */
+/* Lightweight local Spider Protocol illustration and motion study. */
 .hero-art .orb{width:min(390px,84vw);overflow:visible}
-.spider-visual.spider-real-model{position:relative;width:min(390px,88vw);height:430px;display:block;filter:drop-shadow(0 18px 32px rgba(0,0,0,.42));border:0;background:transparent}
-.spider-real-model iframe{display:block;width:100%;height:100%;border:0;background:transparent;border-radius:18px}
+.hero-art .spider-visual{width:min(260px,70vw);height:370px;filter:drop-shadow(0 18px 32px rgba(0,0,0,.42));background:transparent}
+.spider-visual svg{width:100%;height:100%;display:block;overflow:visible}
 .hero-art-caption{z-index:6}
 .hero-art-caption span{font-size:9px;letter-spacing:.1em;color:var(--blue2)}
 .hero-art-caption a{font:600 11px 'Space Grotesk',sans-serif;color:#dce8ff;text-decoration:none}
@@ -712,15 +714,48 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 </div>
 <section class="hero" id="top"><div class="hero-glow"></div><div class="wrap hero-grid"><div class="hero-copy-wrap reveal"><span class="availability">OPEN TO ENTRY-LEVEL ROLES & INTERNSHIPS</span><div class="eyebrow" style="margin-top:22px">PRODUCT DESIGN · UI/UX · DIGITAL EXPERIENCES</div><h1>Designing<br>with <span>intent.</span></h1><div class="role">Product Designer <span class="muted">/</span> UI/UX Designer</div><p class="hero-copy">I turn everyday problems into thoughtful digital experiences. I enjoy understanding user needs, shaping clear journeys, and creating interfaces that make complex things feel simple.</p><div class="actions"><a class="btn btn-primary magnetic" href="#work">Explore selected work <span>↘</span></a><a class="btn btn-quiet" href="#about">A little about me ↗</a></div>
 <div class="spider-console reveal" aria-label="Spider action control panel">
- <div class="spider-console-head"><strong>SPIDER PROTOCOL</strong><span>LIVE RIG ACTIONS</span></div>
- <div class="spider-actions" id="spiderActions" aria-label="Available rigged Spider-Man animations">
-  <span class="spider-action spider-action-loading" aria-live="polite">Loading rig actions…</span>
+ <div class="spider-console-head"><strong>SPIDER PROTOCOL</strong><span>LOCAL MOTION ACTIONS</span></div>
+ <div class="spider-actions" id="spiderActions" aria-label="Animated Spider hero actions">
+  <button class="spider-action active" type="button" data-action="idle" aria-pressed="true">01 / IDLE</button>
+  <button class="spider-action" type="button" data-action="swing" aria-pressed="false">02 / WEB SWING</button>
+  <button class="spider-action" type="button" data-action="backflip" aria-pressed="false">03 / BACKFLIP</button>
+  <button class="spider-action" type="button" data-action="dance" aria-pressed="false">04 / DANCE</button>
+  <button class="spider-action" type="button" data-action="uppercut" aria-pressed="false">05 / UPPERCUT</button>
+  <button class="spider-action" type="button" data-action="wave" aria-pressed="false">06 / WAVE</button>
  </div>
- <div class="spider-status" id="spiderStatus" aria-live="polite">SYSTEM READY — SELECT AN ACTION</div>
-
-</div></div><div class="hero-art reveal delay-2"><div class="orb"><div class="spider-visual spider-real-model" aria-label="Interactive full-body Spider-Man 3D model. Drag to rotate." role="group">
- <iframe id="spiderModelFrame" title="Interactive rigged Spider-Man animation model on Sketchfab" src="about:blank" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe>
-</div><div class="spider-pedestal" aria-hidden="true"></div></div><div class="spider-swipe-hint">↔ <span>SWIPE TO ROTATE</span></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>SPIDER-MAN RIG ANIMATION / CREATOR CREDIT</span><a href="https://sketchfab.com/3d-models/spider-man-2014-the-amazing-spider-man-2-b295516856864aefb7a32be51738bf18" target="_blank" rel="noopener noreferrer">View model &amp; creator ↗</a></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
+ <div class="spider-status" id="spiderStatus" aria-live="polite">IDLE ROUTINE ACTIVE · CSS MOTION PREVIEW</div>
+</div></div><div class="hero-art reveal delay-2"><div class="orb"><div class="spider-visual" aria-label="Stylized red and blue spider-themed hero illustration with selectable motion effects" role="img">
+ <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+   <linearGradient id="suitRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5364"/><stop offset=".55" stop-color="#c51d37"/><stop offset="1" stop-color="#68152d"/></linearGradient>
+   <linearGradient id="suitBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#427eff"/><stop offset="1" stop-color="#101d4e"/></linearGradient>
+   <radialGradient id="maskGlow"><stop stop-color="#ff8d98"/><stop offset="1" stop-color="#a8112a"/></radialGradient>
+  </defs>
+  <g stroke="#0a1022" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none">
+   <path d="M116 151 L72 218 L48 278 M184 151 L228 218 L252 278"/>
+   <path d="M126 276 L103 344 L89 395 M174 276 L197 344 L211 395"/>
+  </g>
+  <g stroke="#d83a50" stroke-width="7" stroke-linecap="round" fill="none">
+   <path d="M116 151 L72 218 L48 278 M184 151 L228 218 L252 278"/>
+   <path d="M126 276 L103 344 L89 395 M174 276 L197 344 L211 395"/>
+  </g>
+  <path d="M107 130 Q150 108 193 130 L211 246 Q184 284 150 292 Q116 284 89 246Z" fill="url(#suitRed)" stroke="#ff8792" stroke-width="3"/>
+  <path d="M105 150 L77 216 L95 228 L126 184 M195 150 L223 216 L205 228 L174 184" fill="url(#suitBlue)" stroke="#7da8ff" stroke-width="3"/>
+  <path d="M126 275 L112 347 L139 354 L150 294 L161 354 L188 347 L174 275" fill="url(#suitBlue)" stroke="#7da8ff" stroke-width="3"/>
+  <path d="M108 45 Q150 10 192 45 L204 94 Q191 132 150 143 Q109 132 96 94Z" fill="url(#maskGlow)" stroke="#ff8792" stroke-width="3"/>
+  <path d="M112 82 Q130 67 145 82 L137 103 Q121 106 112 82Z M188 82 Q170 67 155 82 L163 103 Q179 106 188 82Z" fill="#f7fbff" stroke="#17213d" stroke-width="5"/>
+  <g stroke="#f7a0a9" stroke-width="1.7" opacity=".65" fill="none">
+   <path d="M150 17V137 M102 51L198 112 M198 51L102 112 M96 94L204 94"/>
+   <path d="M108 147L150 194L192 147 M95 183L150 226L205 183 M91 222L150 258L209 222"/>
+  </g>
+  <g fill="#11182b" stroke="#ff9ba4" stroke-width="1.5">
+   <path d="M150 177 L160 193 L150 216 L140 193Z"/>
+   <path d="M150 187 L135 177 L123 182 L139 194Z M150 187 L165 177 L177 182 L161 194Z"/>
+  </g>
+  <g stroke="#ffb2ba" stroke-width="2" opacity=".6" fill="none"><path d="M150 193L117 169 M150 193L183 169 M150 193L111 207 M150 193L189 207"/></g>
+  <path d="M80 395L98 395L106 407L72 407Z M202 395L220 395L228 407L194 407Z" fill="#15234f" stroke="#7199f4" stroke-width="3"/>
+ </svg>
+</div><div class="spider-pedestal" aria-hidden="true"></div></div><div class="spider-swipe-hint">✦ <span>SELECT AN ACTION TO TEST THE MOTION</span></div><div class="hero-profile-label">SPIDER PROTOCOL / MOTION STUDY</div><div class="hero-art-caption"><span>STYLIZED HERO / LOCAL CSS ANIMATIONS</span></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">01 / SELECTED WORK</div><h2>Ideas into experiences.</h2></div><p>Three self-initiated product design projects exploring real-world needs, clearer journeys, and practical digital experiences.</p></div><div class="work-carousel-bar"><span class="work-slide-status" id="workSlideStatus" aria-live="polite">01 / 03</span><div class="work-carousel-controls"><button type="button" id="workPrev" aria-label="Previous project" disabled>←</button><button type="button" id="workNext" aria-label="Next project">→</button></div></div><div class="work-grid" id="workTrack">
 <article class="project-card reveal" data-tilt><a class="card-visual-link" href="projects/worknexus.html" aria-label="Open WorkNexus case study"><div class="card-visual"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Find trusted local experts</b><div class="mini-metric">Home services</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>01 / SERVICE MARKETPLACE</span><span class="visual-index">CASE 001</span></div><div class="visual-title">WorkNexus</div><span class="visual-symbol">⌂</span></div></a><div class="card-body"><div class="card-kicker">PRODUCT DESIGN · DESKTOP + MOBILE</div><h3>WorkNexus India</h3><p class="card-goal">Make local home services more accessible, transparent, and trustworthy.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span><span class="tool">GOOGLE FORMS</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/worknexus.html">View case study <span>↗</span></a></div></div></article>
 <article class="project-card reveal delay-1" data-tilt><a class="card-visual-link" href="projects/agrisathi.html" aria-label="Open AgriSathi case study"><div class="card-visual agri"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Your farm, at a glance</b><div class="mini-metric">Farm dashboard</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>02 / SMART FARMING</span><span class="visual-index">CASE 002</span></div><div class="visual-title">AgriSathi</div><span class="visual-symbol">✳</span></div></a><div class="card-body"><div class="card-kicker">UI/UX DESIGN · ANDROID APP</div><h3>AgriSathi</h3><p class="card-goal">Bring useful farming information and everyday planning tools into one clearer experience.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/agrisathi.html">View case study <span>↗</span></a></div></div></article>
@@ -770,119 +805,28 @@ const glow=$('#cursorGlow');if(matchMedia('(hover:hover) and (pointer:fine)').ma
 
 /* Spider Protocol — controls are built only from clips returned by the live rig. */
 const spiderStage=document.querySelector('.hero-art');
-let spiderButtons=[],spiderViewerApi=null,spiderModelAnimations=[],spiderModelReady=false,spiderCurrentClip=null,spiderActionTimer=null;
 const spiderStatus=document.getElementById('spiderStatus');
-const spiderModelFrame=document.getElementById('spiderModelFrame');
 const spiderActions=document.getElementById('spiderActions');
-function setSpiderModelStatus(message){if(spiderStatus)spiderStatus.textContent=message;}
-function animationName(anim){return String(anim?.[1]||'Animation').trim();}
-function buildSpiderRigButtons(animations){
- if(!spiderActions)return;
- spiderActions.replaceChildren();
- spiderButtons=[];
- animations.forEach((clip,index)=>{
-  const button=document.createElement('button');
-  button.type='button';
-  button.className='spider-action';
-  button.dataset.clipIndex=String(index);
-  button.setAttribute('aria-pressed','false');
-  button.setAttribute('aria-label','Play rig animation: '+animationName(clip));
-  button.textContent=animationName(clip);
-  button.addEventListener('click',()=>runSpiderAction(clip,button));
-  spiderActions.appendChild(button);
-  spiderButtons.push(button);
+const spiderActionButtons=[...document.querySelectorAll('.spider-action[data-action]')];
+const spiderActionLabels={idle:'IDLE',swing:'WEB SWING',backflip:'BACKFLIP',dance:'DANCE',uppercut:'UPPERCUT',wave:'WAVE'};
+function playSpiderAction(action){
+ if(!spiderStage||!spiderActionLabels[action])return;
+ spiderStage.removeAttribute('data-action');
+ void spiderStage.offsetWidth;
+ spiderStage.setAttribute('data-action',action);
+ spiderActionButtons.forEach(button=>{
+  const active=button.dataset.action===action;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
  });
- if(animations.length>1){
-  const randomButton=document.createElement('button');
-  randomButton.type='button';
-  randomButton.className='spider-action spider-action-random';
-  randomButton.textContent='✧ Random available clip';
-  randomButton.setAttribute('aria-label','Play a random available rig animation');
-  randomButton.addEventListener('click',()=>{
-   const pool=spiderModelAnimations.filter(clip=>clip[0]!==spiderCurrentClip);
-   const clip=pool[Math.floor(Math.random()*pool.length)]||spiderModelAnimations[0];
-   const target=spiderButtons.find(button=>button.dataset.clipIndex===String(spiderModelAnimations.indexOf(clip)));
-   runSpiderAction(clip,target);
-  });
-  spiderActions.appendChild(randomButton);
- }
+ if(spiderStatus)spiderStatus.textContent=action==='idle'?'IDLE ROUTINE ACTIVE · CSS MOTION PREVIEW':'MOTION PREVIEW · '+spiderActionLabels[action];
 }
-function playSpiderClip(clip,button){
- if(!spiderViewerApi||!spiderModelReady||!clip)return false;
- clearTimeout(spiderActionTimer);
- spiderViewerApi.setCurrentAnimationByUID(clip[0],err=>{
-  if(err){setSpiderModelStatus('CLIP SELECTION FAILED: '+animationName(clip));return;}
-  spiderViewerApi.setCycleMode('one',cycleErr=>{
-   if(cycleErr){setSpiderModelStatus('PLAYBACK MODE FAILED: '+animationName(clip));return;}
-   spiderViewerApi.play(playErr=>{
-    if(playErr){setSpiderModelStatus('PLAYBACK FAILED: '+animationName(clip));return;}
-    spiderCurrentClip=clip[0];
-    spiderButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-    if(spiderStage)spiderStage.dataset.action='rig-clip';
-    setSpiderModelStatus('PLAYING RIG CLIP: '+animationName(clip).toUpperCase());
-    const duration=Number(clip[2])||3;
-    spiderActionTimer=setTimeout(()=>startSpiderIdle(),Math.max(1200,duration*1000+250));
-   });
-  });
- });
- return true;
-}
-function startSpiderIdle(){
- if(!spiderViewerApi||!spiderModelReady||!spiderModelAnimations.length)return;
- const idle=spiderModelAnimations.find(a=>/secondary idle|idle/i.test(animationName(a)))||spiderModelAnimations[0];
- spiderViewerApi.setCurrentAnimationByUID(idle[0],err=>{
-  if(err){setSpiderModelStatus('MODEL READY / IDLE CLIP UNAVAILABLE');return;}
-  spiderViewerApi.setCycleMode('loopOne',cycleErr=>{
-   if(cycleErr){setSpiderModelStatus('MODEL READY / IDLE LOOP UNAVAILABLE');return;}
-   spiderViewerApi.play(()=>{});
-   spiderCurrentClip=idle[0];
-   spiderButtons.forEach(button=>button.setAttribute('aria-pressed','false'));
-   if(spiderStage)spiderStage.removeAttribute('data-action');
-   setSpiderModelStatus('AUTO IDLE: '+animationName(idle).toUpperCase()+' / '+spiderModelAnimations.length+' RIG ACTIONS AVAILABLE');
-  });
- });
-}
-function runSpiderAction(clip,button){
- if(!spiderModelReady||!spiderViewerApi){setSpiderModelStatus('MODEL IS STILL LOADING — TRY AGAIN IN A MOMENT');return;}
- if(!clip||!spiderModelAnimations.some(item=>item[0]===clip[0])){setSpiderModelStatus('THIS CLIP IS NOT AVAILABLE IN THE CURRENT RIG');return;}
- playSpiderClip(clip,button);
-}
-function initSpiderModel(){
- if(!spiderModelFrame||!window.Sketchfab){setSpiderModelStatus('SKETCHFAB API SCRIPT NOT AVAILABLE');return;}
- const client=new Sketchfab('1.12.1',spiderModelFrame);
- client.init('b295516856864aefb7a32be51738bf18',{
-  autostart:1,preload:1,transparent:1,autospin:0,
-  ui_controls:0,ui_infos:0,ui_watermark:1,ui_watermark_link:1,
-  ui_hint:1,ui_help:0,ui_fullscreen:0,ui_annotations:0,ui_theme:'dark',
-  success:api=>{
-   spiderViewerApi=api;
-   api.addEventListener('viewerready',()=>{
-    try{api.setBackground({transparent:true},()=>{});}catch(e){}
-    api.getAnimations((err,animations)=>{
-     if(err){setSpiderModelStatus('MODEL LOADED BUT CLIP LIST FAILED');return;}
-     spiderModelAnimations=animations||[];
-     if(!spiderModelAnimations.length){if(spiderActions)spiderActions.textContent='No rigged animation clips found.';setSpiderModelStatus('MODEL LOADED — NO ANIMATION TRACKS FOUND');return;}
-     buildSpiderRigButtons(spiderModelAnimations);
-     spiderModelReady=true;
-     setSpiderModelStatus('MODEL READY / '+spiderModelAnimations.length+' RIG ACTIONS FOUND');
-     startSpiderIdle();
-    });
-   });
-   api.addEventListener('animationEnded',()=>{clearTimeout(spiderActionTimer);startSpiderIdle();});
-   api.addEventListener('viewerstart',()=>setSpiderModelStatus('3D VIEWER STARTED / READING RIG ACTIONS'));
-   api.start();
-  },
-  error:()=>setSpiderModelStatus('SKETCHFAB VIEWER INIT FAILED — CHECK MODEL ACCESS')
- });
-}
-const sketchfabApiScript=document.createElement('script');
-sketchfabApiScript.src='https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js';
-sketchfabApiScript.async=true;
-sketchfabApiScript.onload=initSpiderModel;
-sketchfabApiScript.onerror=()=>setSpiderModelStatus('SKETCHFAB API SCRIPT FAILED TO LOAD');
-document.head.appendChild(sketchfabApiScript);
-/* Rig action buttons are bound when the viewer returns its actual animation list. */
-/* Viewer transparency is requested at init and reinforced after viewerready. */
+spiderActions?.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-action]');
+ if(!button)return;
+ playSpiderAction(button.dataset.action);
+});
+playSpiderAction('idle');
 
 /* Audio-only Calling theme player. Playback is controlled from the single header component. */
 let callingPlayer=null,callingReady=false;
