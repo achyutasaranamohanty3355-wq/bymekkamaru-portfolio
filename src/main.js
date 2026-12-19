@@ -250,24 +250,56 @@ $('#protocolActions').addEventListener('click', e => {
 });
 initScene();
 
-// YouTube IFrame API controls: the single music icon opens the complete control tray.
+// Single-button YouTube music control: click to play, click again to pause.
 let ytPlayer, ytReady = false, wantsPlay = false;
-const musicToggle = $('#musicToggle'), musicPopover = $('#musicPopover');
+const musicToggle = $('#musicToggle');
+const songId = 'D5d5xinZI3E';
+function updateMusicButton(playing) {
+  musicToggle.textContent = playing ? 'Ⅱ' : '♫';
+  musicToggle.setAttribute('aria-label', playing ? 'Pause Calling theme' : 'Play Calling theme');
+  musicToggle.setAttribute('aria-pressed', String(playing));
+  musicToggle.classList.toggle('is-playing', playing);
+}
 musicToggle.addEventListener('click', () => {
-  const open = musicToggle.getAttribute('aria-expanded') !== 'true';
-  musicToggle.setAttribute('aria-expanded', String(open));
-  musicToggle.setAttribute('aria-label', open ? 'Close music controls' : 'Open music controls');
-  musicPopover.hidden = !open;
-  musicToggle.classList.toggle('is-open', open);
+  if (!ytReady) {
+    wantsPlay = !wantsPlay;
+    updateMusicButton(wantsPlay);
+    return;
+  }
+  const playing = ytPlayer.getPlayerState() === YT.PlayerState.PLAYING;
+  if (playing) {
+    wantsPlay = false;
+    ytPlayer.pauseVideo();
+  } else {
+    wantsPlay = true;
+    ytPlayer.playVideo();
+  }
 });
 window.onYouTubeIframeAPIReady = () => {
-  ytPlayer = new YT.Player('youtubePlayer', {height:'0',width:'0',videoId:'D5d5xinZI3E',playerVars:{playsinline:1,controls:0,rel:0},events:{
-    onReady:()=>{ytReady=true;$('#musicPlay').textContent='▶';$('#musicMute').textContent='♫';if(wantsPlay)ytPlayer.playVideo();},
-    onStateChange:event=>{const playing=event.data===YT.PlayerState.PLAYING;$('#musicPlay').textContent=playing?'Ⅱ':'▶';$('#musicPlay').setAttribute('aria-label',playing?'Pause music':'Play music');musicToggle.classList.toggle('is-playing',playing);},
-    onError:()=>{$('#musicPlay').textContent='!';$('#musicPlay').setAttribute('aria-label','Music unavailable');}
-  }});
+  ytPlayer = new YT.Player('youtubePlayer', {
+    height: '0', width: '0', videoId: songId,
+    playerVars: { playsinline: 1, controls: 0, rel: 0, loop: 1, playlist: songId },
+    events: {
+      onReady: () => {
+        ytReady = true;
+        if (wantsPlay) ytPlayer.playVideo();
+      },
+      onStateChange: event => {
+        const playing = event.data === YT.PlayerState.PLAYING;
+        updateMusicButton(playing);
+        if (event.data === YT.PlayerState.ENDED && wantsPlay) {
+          ytPlayer.seekTo(0, true);
+          ytPlayer.playVideo();
+        }
+      },
+      onError: () => {
+        wantsPlay = false;
+        updateMusicButton(false);
+        musicToggle.setAttribute('aria-label', 'Calling theme unavailable');
+      }
+    }
+  });
 };
-const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.appendChild(api);
-$('#musicPlay').addEventListener('click',()=>{wantsPlay=true;if(!ytReady){$('#musicPlay').textContent='…';return;}if(ytPlayer.getPlayerState()===YT.PlayerState.PLAYING)ytPlayer.pauseVideo();else ytPlayer.playVideo();});
-$('#musicMute').addEventListener('click',()=>{if(!ytReady)return;if(ytPlayer.isMuted()){ytPlayer.unMute();$('#musicMute').textContent='♫';$('#musicMute').setAttribute('aria-label','Mute music');}else{ytPlayer.mute();$('#musicMute').textContent='×';$('#musicMute').setAttribute('aria-label','Unmute music');}});
-document.addEventListener('click',event=>{if(!event.target.closest('.music-control')&&musicToggle.getAttribute('aria-expanded')==='true'){musicToggle.setAttribute('aria-expanded','false');musicPopover.hidden=true;musicToggle.classList.remove('is-open');}});
+const api = document.createElement('script');
+api.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(api);
