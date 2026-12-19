@@ -1,0 +1,35 @@
+{
+  "redirects": [
+    {
+      "source": "/projects/worknexus",
+      "destination": "/projects/worknexus.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects/worknexus/",
+      "destination": "/projects/worknexus.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects/agrisathi",
+      "destination": "/projects/agrisathi.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects/agrisathi/",
+      "destination": "/projects/agrisathi.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects/finsaathi",
+      "destination": "/projects/finsaathi.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects/finsaathi/",
+      "destination": "/projects/finsaathi.html",
+      "permanent": true
+    }
+  ],
+  "trailingSlash": false
+}
