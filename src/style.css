@@ -26,3 +26,38 @@
 .music-popover .icon-button{border:1px solid rgba(255,105,105,.55);background:rgba(226,54,54,.1);box-shadow:0 0 10px rgba(226,54,54,.16)}
 .music-popover .icon-button:hover{background:#e23636;border-color:#ff8585;box-shadow:0 0 14px rgba(226,54,54,.65)}
 @media(max-width:640px){.header-actions .music-control-glass{gap:7px;padding:4px 5px 4px 10px}.header-actions .music-control-glass .music-label{display:inline;font-size:7px}.music-orb{width:34px;height:34px;flex-basis:34px}.music-popover{right:-4px}}
+
+
+/* Spider-Verse header alignment — keep the brand, navigation and music control on one centered row. */
+.site-header{
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr) max-content;
+  column-gap:clamp(14px,2vw,30px);
+}
+.site-header>.brand{white-space:nowrap;align-self:center}
+.site-header>.nav-links{justify-content:center;align-items:center;align-self:center;gap:clamp(11px,1.65vw,25px);white-space:nowrap}
+.site-header>.nav-links>a:not(.classic-style-link){display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+.site-header>.nav-links>.classic-style-link{min-height:42px;padding:0 14px;white-space:nowrap}
+.site-header>.header-actions{justify-self:end;align-self:center;white-space:nowrap}
+.site-header .music-control-glass{min-height:44px;box-sizing:border-box}
+.site-header .music-label{display:inline-flex;align-items:center;line-height:1;white-space:nowrap}
+.site-header .music-orb{display:grid;place-items:center;flex:0 0 31px;line-height:1;padding:0}
+@media(max-width:1020px) and (min-width:761px){
+  .site-header{column-gap:12px;padding-inline:20px}
+  .site-header>.nav-links{gap:10px;font-size:10px}
+  .site-header>.nav-links>.classic-style-link{padding-inline:10px;font-size:10px}
+  .site-header .music-control-glass{gap:7px;padding-left:10px}
+  .site-header .music-label{font-size:7px}
+}
+@media(max-width:760px){
+  .site-header{display:flex;justify-content:space-between;gap:12px}
+  .site-header>.nav-links{display:none;position:absolute;top:65px;left:18px;right:18px;z-index:90;flex-direction:column;align-items:stretch;gap:8px;padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(12,12,20,.97);backdrop-filter:blur(18px);box-shadow:0 18px 45px rgba(0,0,0,.42)}
+  .site-header>.nav-links.is-open{display:flex}
+  .site-header>.nav-links>a{justify-content:flex-start;min-height:40px}
+  .site-header>.nav-links>.classic-style-link{align-self:flex-start}
+  .site-header>.header-actions{margin-left:auto}
+  .site-header>.header-actions .music-label{display:none}
+  .site-header .music-control-glass{padding:4px}
+  .site-header .music-orb{width:34px;height:34px;flex-basis:34px}
+  .site-header>.header-actions .menu-toggle{display:block}
+}
