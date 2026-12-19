@@ -1,7 +1,7 @@
 let THREE, OrbitControls;
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger.js';
-import './style.css';
+import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.14.2/index.js';
+import { ScrollTrigger } from 'https://cdn.jsdelivr.net/npm/gsap@3.14.2/ScrollTrigger.js';
+
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s) => document.querySelector(s);
@@ -189,8 +189,8 @@ async function initScene() {
   try {
     // Load the 3D engine separately so the portfolio's initial UI bundle stays lighter.
     const [threeModule, orbitModule] = await Promise.all([
-      import('three'),
-      import('three/addons/controls/OrbitControls.js')
+      import('https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js'),
+      import('https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/controls/OrbitControls.js')
     ]);
     THREE = threeModule;
     OrbitControls = orbitModule.OrbitControls;
