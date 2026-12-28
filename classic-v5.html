@@ -695,6 +695,55 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 @media(max-width:680px){.upgrade-notice-wrap{padding-top:14px;padding-bottom:2px}.upgrade-notice{padding:15px 16px 16px;border-radius:17px}.upgrade-notice:after{border-radius:16px}.upgrade-notice p{font-size:12px;line-height:1.65}.upgrade-kicker{font-size:10px;letter-spacing:.14em}.upgrade-phase{font-size:8px;letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){.upgrade-notice,.upgrade-notice:before,.upgrade-indicator{animation:none!important}.upgrade-notice{backdrop-filter:none;-webkit-backdrop-filter:none}}
 
+
+/* Blue-theme hero replacement: an animated design-system constellation, no 3D character. */
+.design-orbit{width:min(360px,78vw);aspect-ratio:1;overflow:visible;isolation:isolate;background:radial-gradient(circle at 50% 48%,rgba(69,132,255,.2),rgba(22,43,78,.12) 42%,rgba(9,16,29,.05) 72%);border:1px solid rgba(145,184,255,.2);box-shadow:inset 0 0 75px rgba(73,139,255,.12),0 0 90px rgba(52,120,246,.1);animation:orbitBreathe 7s ease-in-out infinite}
+.design-orbit:before{inset:10%;border:1px solid rgba(143,181,255,.14);background:radial-gradient(circle at 70% 25%,rgba(126,177,255,.12),transparent 45%);animation:spin 34s linear infinite}
+.design-orbit:after{inset:-7%;border:1px dashed rgba(115,164,255,.2);background:transparent;animation:spin 52s linear infinite reverse}
+.orbit-track{position:absolute;z-index:0;inset:17%;border:1px solid rgba(121,168,255,.26);border-radius:50%;transform:rotate(-28deg) scaleY(.62);pointer-events:none}
+.orbit-track-two{inset:8%;border-color:rgba(94,150,255,.16);transform:rotate(34deg) scaleY(.7)}
+.orbit-core{position:absolute;z-index:3;left:50%;top:50%;width:43%;aspect-ratio:1;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(193,215,255,.3);border-radius:28px;background:linear-gradient(145deg,rgba(30,49,79,.84),rgba(8,16,30,.82));box-shadow:0 20px 55px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.12),0 0 36px rgba(70,135,255,.16);backdrop-filter:blur(18px);animation:coreFloat 5.8s ease-in-out infinite}
+.orbit-core strong{font:700 clamp(54px,8vw,78px)/.9 'Space Grotesk',sans-serif;letter-spacing:-.12em;color:#e5efff;text-shadow:0 0 30px rgba(117,169,255,.5)}
+.orbit-core strong span{color:var(--blue2)}
+.core-kicker,.core-caption{font:8px 'DM Mono',monospace;letter-spacing:.14em;color:#a9c8ff}
+.core-caption{margin-top:9px;font-size:7px;color:#c1cde2}
+.orbit-node{position:absolute;z-index:4;width:94px;min-height:66px;padding:10px;border:1px solid rgba(178,204,255,.24);border-radius:13px;background:rgba(12,22,39,.78);box-shadow:0 14px 32px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(14px)}
+.orbit-node span{display:block;margin-bottom:8px;font:8px 'DM Mono',monospace;color:#91b8ff}
+.orbit-node i,.orbit-node b,.orbit-node em{display:block;height:4px;margin:5px 0;border-radius:5px;background:linear-gradient(90deg,rgba(111,165,255,.75),rgba(111,165,255,.12))}
+.orbit-node i:nth-of-type(2),.orbit-node b:nth-of-type(2),.orbit-node em:nth-of-type(2){width:68%}
+.orbit-node i:nth-of-type(3),.orbit-node b:nth-of-type(3),.orbit-node em:nth-of-type(3){width:42%}
+.node-one{left:-3%;top:19%;transform:rotate(-7deg);animation:nodeDriftA 7s ease-in-out infinite}
+.node-two{right:-5%;top:24%;transform:rotate(7deg);animation:nodeDriftB 8s ease-in-out infinite}
+.node-three{left:34%;bottom:-2%;transform:rotate(-3deg);animation:nodeDriftC 7.5s ease-in-out infinite}
+.node-two b{background:linear-gradient(90deg,rgba(93,220,190,.7),rgba(93,220,190,.12))}
+.node-three em{background:linear-gradient(90deg,rgba(185,145,255,.7),rgba(185,145,255,.12))}
+.orbit-spark{position:absolute;z-index:2;color:#b9d4ff;text-shadow:0 0 16px rgba(121,168,255,.9);animation:sparkPulse 3.8s ease-in-out infinite}
+.spark-one{right:18%;bottom:22%;font-size:22px}.spark-two{left:18%;top:29%;font-size:17px;animation-delay:-1.8s}
+.hero-art .hero-profile-label{top:calc(50% + 188px);background:rgba(10,18,32,.88);border-color:rgba(145,184,255,.22)}
+.hero-art .hero-art-caption{bottom:0;left:18px;right:18px}
+.hero-art .hero-art-caption span{color:#91b8ff}
+.hero-art .hero-art-caption a{white-space:nowrap}
+@keyframes orbitBreathe{0%,100%{box-shadow:inset 0 0 75px rgba(73,139,255,.1),0 0 60px rgba(52,120,246,.08)}50%{box-shadow:inset 0 0 95px rgba(73,139,255,.18),0 0 100px rgba(52,120,246,.16)}}
+@keyframes coreFloat{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -9px;rotate:2deg}}
+@keyframes nodeDriftA{0%,100%{translate:0 0}50%{translate:-5px -9px}}
+@keyframes nodeDriftB{0%,100%{translate:0 0}50%{translate:6px -7px}}
+@keyframes nodeDriftC{0%,100%{translate:0 0}50%{translate:0 7px}}
+@keyframes sparkPulse{0%,100%{opacity:.4;scale:.8}50%{opacity:1;scale:1.18}}
+@media(max-width:680px){
+ .hero-art{height:340px;order:-1}
+ .design-orbit{width:min(290px,76vw)}
+ .orbit-node{width:76px;min-height:58px;padding:8px}
+ .hero-art .hero-profile-label{top:calc(50% + 152px)}
+ .hero-art .hero-art-caption{display:flex;left:0;right:0;bottom:-2px;padding:11px 12px}
+ .hero-art .hero-art-caption span{font-size:7px}
+ .hero-art .hero-art-caption a{font-size:9px}
+ .float-card{font-size:8px;padding:8px 10px}
+ .float-a{top:2px;right:-3px}.float-b{left:-4px;bottom:76px}.float-c{right:-3px;bottom:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ .design-orbit,.design-orbit:before,.design-orbit:after,.orbit-core,.orbit-node,.orbit-spark{animation:none!important}
+}
+
 </style>
 </head>
 <body><div style="position:fixed;z-index:9999;right:18px;bottom:18px"><a href="/" style="display:inline-flex;padding:12px 16px;border:1px solid #ef4444;border-radius:12px;background:rgba(12,14,22,.9);color:#fff;text-decoration:none;font:11px monospace;box-shadow:0 0 18px rgba(239,68,68,.35)">← SPIDER-VERSE UPGRADE</a></div><a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div><div class="cursor-glow" id="cursorGlow"></div>
@@ -705,9 +754,14 @@ body:after{content:"";position:fixed;z-index:-1;top:0;right:0;width:210px;height
 </div><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button><nav class="navlinks" id="navLinks" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a class="nav-cta spider-upgrade-link" href="/#home" aria-label="Open Spider-Verse upgraded portfolio">SPIDER-VERSE UPGRADE ↗</a><a class="nav-cta" href="#contact">Let's connect ↗</a></nav></div></header>
 <main id="main">
 <section class="hero" id="top"><div class="hero-glow"></div><div class="wrap hero-grid"><div class="hero-copy-wrap reveal"><span class="availability">OPEN TO ENTRY-LEVEL ROLES & INTERNSHIPS</span><div class="eyebrow" style="margin-top:22px">PRODUCT DESIGN · UI/UX · DIGITAL EXPERIENCES</div><h1>Designing<br>with <span>intent.</span></h1><div class="role">Product Designer <span class="muted">/</span> UI/UX Designer</div><p class="hero-copy">I turn everyday problems into thoughtful digital experiences. I enjoy understanding user needs, shaping clear journeys, and creating interfaces that make complex things feel simple.</p><div class="actions"><a class="btn btn-primary magnetic" href="#work">Explore selected work <span>↘</span></a><a class="btn btn-quiet" href="#about">A little about me ↗</a><a class="btn btn-quiet spider-return-link" href="/#home">← Return to Spider-Man theme</a></div>
-</div><div class="hero-art reveal delay-2"><div class="orb"><div class="spider-visual spider-real-model" aria-label="Interactive full-body Spider-Man 3D model. Drag to rotate." role="group">
- <iframe id="spiderModelFrame" title="Interactive rigged Spider-Man animation model on Sketchfab" src="about:blank" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe>
-</div><div class="spider-pedestal" aria-hidden="true"></div></div><div class="spider-swipe-hint">↔ <span>SWIPE TO ROTATE</span></div><div class="hero-profile-label">SPIDER PROTOCOL / ONLINE</div><div class="hero-art-caption"><span>SPIDER-MAN RIG ANIMATION / CREATOR CREDIT</span><a href="https://sketchfab.com/3d-models/spider-man-2014-the-amazing-spider-man-2-b295516856864aefb7a32be51738bf18" target="_blank" rel="noopener noreferrer">View model &amp; creator ↗</a></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
+</div><div class="hero-art reveal delay-2"><div class="orb design-orbit" aria-label="Animated design system illustration">
+ <div class="orbit-track orbit-track-one"></div><div class="orbit-track orbit-track-two"></div>
+ <div class="orbit-node node-one"><span>01</span><i></i><i></i><i></i></div>
+ <div class="orbit-node node-two"><span>02</span><b></b><b></b><b></b></div>
+ <div class="orbit-node node-three"><span>03</span><em></em><em></em><em></em></div>
+ <div class="orbit-core"><span class="core-kicker">DESIGN / SYSTEM</span><strong>A<span>•</span></strong><span class="core-caption">THINK · DESIGN · REFINE</span></div>
+ <span class="orbit-spark spark-one">✳</span><span class="orbit-spark spark-two">✦</span>
+ </div><div class="hero-profile-label">PRODUCT DESIGN / IN MOTION</div><div class="hero-art-caption"><span>USER-CENTERED THINKING / VISUAL CRAFT</span><a href="#work">Explore selected work ↗</a></div><div class="float-card float-a">USER FIRST / 01</div><div class="float-card float-b">THOUGHTFUL BY DESIGN</div><div class="float-card float-c">✳ PRODUCT THINKING</div></div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">01 / SELECTED WORK</div><h2>Ideas into experiences.</h2></div><p>Four selected design projects, including product concepts and a focused visual screen-redesign showcase.</p></div><div class="work-carousel-bar"><span class="work-slide-status" id="workSlideStatus" aria-live="polite">01 / 04</span><div class="work-carousel-controls"><button type="button" id="workPrev" aria-label="Previous project" disabled>←</button><button type="button" id="workNext" aria-label="Next project">→</button></div></div><div class="work-grid" id="workTrack">
 <article class="project-card reveal" data-tilt><a class="card-visual-link" href="projects/worknexus.html" aria-label="Open WorkNexus case study"><div class="card-visual"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Find trusted local experts</b><div class="mini-metric">Home services</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>01 / SERVICE MARKETPLACE</span><span class="visual-index">CASE 001</span></div><div class="visual-title">WorkNexus</div><span class="visual-symbol">⌂</span></div></a><div class="card-body"><div class="card-kicker">PRODUCT DESIGN · DESKTOP + MOBILE</div><h3>WorkNexus India</h3><p class="card-goal">Make local home services more accessible, transparent, and trustworthy.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span><span class="tool">GOOGLE FORMS</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/worknexus.html">View case study <span>↗</span></a></div></div></article>
 <article class="project-card reveal delay-1" data-tilt><a class="card-visual-link" href="projects/agrisathi.html" aria-label="Open AgriSathi case study"><div class="card-visual agri"><div class="mini-ui" aria-hidden="true"><div class="mini-panel"><b>Your farm, at a glance</b><div class="mini-metric">Farm dashboard</div><i></i><i></i><i></i></div><div class="mini-side"><span></span><span></span><span></span></div></div><div class="visual-lines"></div><div class="visual-top"><span>02 / SMART FARMING</span><span class="visual-index">CASE 002</span></div><div class="visual-title">AgriSathi</div><span class="visual-symbol">✳</span></div></a><div class="card-body"><div class="card-kicker">UI/UX DESIGN · ANDROID APP</div><h3>AgriSathi</h3><p class="card-goal">Bring useful farming information and everyday planning tools into one clearer experience.</p><div class="tool-row"><span class="tool">FIGMA</span><span class="tool">FIGJAM</span></div><div class="card-bottom"><span class="card-status">CONCEPT / UI IN PROGRESS</span><a class="card-link" href="projects/agrisathi.html">View case study <span>↗</span></a></div></div></article>
@@ -756,35 +810,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if('Intersec
 const sections=$$('main section[id]'),links=$$('#navLinks a[href^="#"]');if('IntersectionObserver'in window){const navIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>navIO.observe(s))}
 const glow=$('#cursorGlow');if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){window.addEventListener('pointermove',e=>{glow.style.setProperty('--cx',e.clientX+'px');glow.style.setProperty('--cy',e.clientY+'px')},{passive:true})}else{glow.hidden=true}$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<900||reduce)return;const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%')})});
 
-/* Keep the original interactive 3D model, with its default idle animation and drag-to-rotate behavior. */
-const spiderModelFrame=document.getElementById('spiderModelFrame');
-function initSpiderModel(){
- if(!spiderModelFrame||!window.Sketchfab)return;
- const client=new Sketchfab('1.12.1',spiderModelFrame);
- client.init('b295516856864aefb7a32be51738bf18',{
-  autostart:1,preload:1,transparent:1,autospin:0,
-  ui_controls:0,ui_infos:0,ui_watermark:1,ui_watermark_link:1,
-  ui_hint:1,ui_help:0,ui_fullscreen:0,ui_annotations:0,ui_theme:'dark',
-  success:api=>{
-   api.addEventListener('viewerready',()=>{
-    try{api.setBackground({transparent:true},()=>{});}catch(e){}
-    api.getAnimations((err,animations)=>{
-     if(err||!animations?.length)return;
-     const idle=animations.find(a=>/secondary idle|idle/i.test(String(a?.[1]||'')))||animations[0];
-     api.setCurrentAnimationByUID(idle[0],()=>api.setCycleMode('loopOne',()=>api.play(()=>{})));
-    });
-   });
-   api.start();
-  },
-  error:()=>{}
- });
-}
-const sketchfabApiScript=document.createElement('script');
-sketchfabApiScript.src='https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js';
-sketchfabApiScript.async=true;
-sketchfabApiScript.onload=initSpiderModel;
-document.head.appendChild(sketchfabApiScript);
-
+/* Blue-theme hero is a CSS-native animated design composition; no external 3D model is loaded. */
 /* Audio-only Calling theme player. Playback is controlled from the single header component. */
 let callingPlayer=null,callingReady=false;
 const headerMusicPlay=document.getElementById('headerMusicPlay');
