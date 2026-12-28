@@ -45,12 +45,6 @@ let renderer, scene, camera, controls, avatar, raf, visible = true, sceneTime = 
 let activeMove = 'idle', moveStarted = 0, userInteracting = false, resumeTimer;
 // Reuse the reduced-motion preference declared above.
 
-const protocolButtons = [...document.querySelectorAll('.protocol-action')];
-
-function status(message) {
-  $('#clipStatus').textContent = message;
-  $('#protocolNote').textContent = message;
-}
 function mat(color, metalness = .05, roughness = .62) {
   return new THREE.MeshStandardMaterial({ color, metalness, roughness });
 }
@@ -118,12 +112,6 @@ function resetPose() {
   });
   avatar.rotation.set(0, 0, 0); avatar.position.y = -.1;
 }
-function playMove(key) {
-  if (!avatar) return;
-  activeMove = key; moveStarted = sceneTime;
-  protocolButtons.forEach(b => b.classList.toggle('active', b.dataset.action === key));
-  status('ACTIVE ROUTINE: ' + key.replace('uppercut', 'uppercut').toUpperCase() + ' · PROCEDURAL');
-}
 function animateAvatar(time) {
   if (!avatar) return;
   const t = time - moveStarted, s = Math.sin, c = Math.cos;
@@ -176,8 +164,6 @@ function animateAvatar(time) {
 function setFallback(message) {
   fallback.hidden = false; loaderUI.classList.add('hidden');
   $('#loaderText').textContent = message;
-  status('PROCEDURAL CHARACTER UNAVAILABLE — FALLBACK MODE');
-  protocolButtons.forEach(b => b.disabled = true);
 }
 function resize() {
   if (!renderer || !camera) return;
@@ -218,9 +204,7 @@ async function initScene() {
     });
     avatar = createProceduralHero(); scene.add(avatar);
     fallback.hidden = true; loaderUI.classList.add('hidden');
-    protocolButtons.forEach(b => b.disabled = false);
-    playMove('idle');
-    status('6 SCRIPTED ACTIONS READY · NO CLIP FILES REQUIRED');
+    activeMove = 'idle'; moveStarted = 0;
     resize();
     const clock = new THREE.Clock();
     const render = () => {
@@ -243,11 +227,6 @@ async function initScene() {
     setFallback('3D NOT SUPPORTED — VISUAL FALLBACK ACTIVE');
   }
 }
-$('#protocolActions').addEventListener('click', e => {
-  const button = e.target.closest('button[data-action]');
-  if (!button || button.disabled) return;
-  playMove(button.dataset.action);
-});
 initScene();
 
 // Single-button YouTube music control: click to play, click again to pause.
