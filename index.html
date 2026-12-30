@@ -14,13 +14,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <title>byAchyuta — UI/UX Designer</title>
-</head>
+<style>
+.resume-nav-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border:1px solid rgba(226,54,54,.8);border-radius:12px;background:rgba(226,54,54,.12);color:#fff;font:11px var(--mono);letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 14px rgba(226,54,54,.2)}
+.resume-nav-link:hover,.resume-nav-link:focus-visible{border-color:#ff8585;background:rgba(226,54,54,.22);outline:none}
+.resume-section{scroll-margin-top:92px}
+.resume-figure{width:min(100%,900px);margin:28px auto 0;padding:14px;background:linear-gradient(145deg,rgba(226,54,54,.2),rgba(30,58,138,.2));border:1px solid rgba(226,54,54,.35);border-radius:18px;box-shadow:0 18px 55px rgba(0,0,0,.32)}
+.resume-document{display:block;width:100%;height:auto;background:#f7f9fc;border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.24)}
+.resume-figure figcaption{text-align:center;color:#c7c7d4;font:9px var(--mono);letter-spacing:.12em;padding:13px 4px 3px}
+@media(max-width:640px){.resume-nav-link{align-self:flex-start}.resume-figure{padding:7px;border-radius:12px}.resume-figure figcaption{font-size:7px}}
+</style></head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="byAchyuta home"><span class="brand-mark">A<span>•</span></span><span>byAchyuta</span></a>
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a class="classic-style-link" href="/classic-v5.html">V5 / CLASSIC ↗</a>
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a class="resume-nav-link" href="#resume">RESUME ↗</a><a class="classic-style-link" href="/classic-v5.html">V5 / CLASSIC ↗</a>
     </nav>
     <div class="header-actions">
       <div class="music-control music-control-glass" role="group" aria-label="Calling theme music">
@@ -78,6 +86,10 @@
     </section>
 
     <section class="section-wrap contact-section" id="contact"><p class="eyebrow">04 / SEND A SIGNAL</p><h2 class="glitch" data-text="LET'S BUILD SOMETHING">LET'S BUILD<br>SOMETHING.</h2><p>Have a role, project or idea in mind? Let's talk.</p><a class="button button-red" href="mailto:achyutasaranamohanty@gmail.com">Get in touch ↗</a><div class="contact-links"><a href="https://www.linkedin.com/in/achyuta-sarana-mohanty-3137ba239/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/achyutasaranamohanty3355-wq" target="_blank" rel="noreferrer">GITHUB ↗</a></div></section>
+<section class="section-wrap content-section resume-section" id="resume" aria-labelledby="resume-heading">
+      <div class="section-heading"><p class="eyebrow">05 / THE DOCUMENT</p><h2 class="glitch" id="resume-heading" data-text="MY RESUME">MY RESUME</h2><p class="section-intro">A clear, high-resolution view of my current master resume.</p></div>
+      <figure class="resume-figure"><img class="resume-document" src="/resume.svg" alt="Full one-page resume of Achyuta Sarana Mohanty, UI/UX Designer" width="1400" height="1980" loading="lazy" decoding="async"><figcaption>ACHYUTA SARANA MOHANTY · UI/UX DESIGNER</figcaption></figure>
+    </section>
   </main>
   <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">A<span>•</span></span><span>byAchyuta</span></a><span>© <span id="year"></span> ACHYUTA SARANA MOHANTY</span><a href="#home">BACK TO TOP ↑</a></footer>
   <div id="youtubePlayer" class="youtube-player" aria-hidden="true"></div>
