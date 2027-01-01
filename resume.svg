@@ -1,98 +1,93 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1980" viewBox="0 0 1400 1980" role="img" aria-labelledby="title desc">
-<title id="title">Achyuta Sarana Mohanty — UI/UX Designer Resume</title>
-<desc id="desc">One-page resume with professional summary, core skills, selected projects, internships, training, education and languages.</desc>
-<defs><linearGradient id="accent" x1="0" x2="1"><stop stop-color="#3478f6"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs>
-<rect width="1400" height="1980" fill="#f7f9fc"/>
-<rect x="0" y="0" width="1400" height="20" fill="url(#accent)"/>
-<g font-family="Arial,Helvetica,sans-serif" fill="#172033">
-<text x="88" y="125" font-size="58" font-weight="700" letter-spacing="1">ACHYUTA SARANA MOHANTY</text>
-<text x="90" y="174" font-size="27" font-weight="700" fill="#3478f6" letter-spacing="2">UI/UX DESIGNER  |  PRODUCT &amp; INTERFACE DESIGN</text>
-<text x="90" y="222" font-size="21" fill="#4b5567">Puri, Odisha, India  |  +91 82609 12014  |  achyutasaranamohanty3355@gmail.com</text>
-<text x="90" y="258" font-size="19" fill="#4b5567">LinkedIn: linkedin.com/in/achyuta-sarana-mohanty-3137ba239  |  Portfolio: bymekkamaru-portfolio.vercel.app</text>
-<text x="90" y="300" font-size="18" font-weight="700" fill="#263b5b">TARGET ROLES: UI/UX Designer  |  Junior UI/UX Designer  |  UI Designer  |  Product Designer (Entry Level)</text>
-<path d="M90 332H1310" stroke="#cbd5e1" stroke-width="2"/>
-<text x="90" y="390" font-size="25" font-weight="700" fill="#3478f6" letter-spacing="2">PROFESSIONAL SUMMARY</text>
-<text x="90" y="430" font-size="21">2025 Computer Science graduate and entry-level UI/UX designer with hands-on project</text>
-<text x="90" y="461" font-size="21">experience across Android apps, a local-services marketplace and a storytelling app redesign.</text>
-<text x="90" y="492" font-size="21">Skilled in UX research, user flows, wireframing, information architecture, interaction design,</text>
-<text x="90" y="523" font-size="21">visual hierarchy, high-fidelity prototyping and prototype QA. Combines user-centred problem</text>
-<text x="90" y="554" font-size="21">solving with front-end fundamentals to create clear, consistent interfaces.</text>
-<path d="M90 590H1310" stroke="#cbd5e1" stroke-width="2"/>
-<path d="M690 620V1735" stroke="#d6deea" stroke-width="2"/>
-<!-- left column -->
-<text x="90" y="650" font-size="25" font-weight="700" fill="#3478f6" letter-spacing="2">CORE SKILLS</text>
-<text x="90" y="696" font-size="21" font-weight="700">UX DESIGN</text>
-<text x="90" y="730" font-size="19">UX research, problem identification, personas,</text>
-<text x="90" y="759" font-size="19">journey mapping, information architecture, user</text>
-<text x="90" y="788" font-size="19">flows, wireframing, interaction design, usability</text>
-<text x="90" y="817" font-size="19">review and prototype QA.</text>
-<text x="90" y="866" font-size="21" font-weight="700">UI DESIGN</text>
-<text x="90" y="900" font-size="19">Android UI design, visual hierarchy, typography,</text>
-<text x="90" y="929" font-size="19">component systems, design consistency, responsive</text>
-<text x="90" y="958" font-size="19">layouts, Day/Night theming and high-fidelity</text>
-<text x="90" y="987" font-size="19">prototyping.</text>
-<text x="90" y="1036" font-size="21" font-weight="700">TOOLS &amp; TECHNOLOGY</text>
-<text x="90" y="1070" font-size="19">Figma, FigJam, Adobe XD, Illustrator, Photoshop,</text>
-<text x="90" y="1099" font-size="19">HTML5, CSS3, JavaScript and Bootstrap.</text>
-<text x="90" y="1170" font-size="25" font-weight="700" fill="#3478f6" letter-spacing="2">INTERNSHIPS &amp; TRAINING</text>
-<text x="90" y="1216" font-size="20" font-weight="700">UI/UX Design &amp; Front-End Development</text>
-<text x="90" y="1247" font-size="19" fill="#3478f6">Arrow Multimedia  |  Course-cum-Internship  |  6 months</text>
-<text x="90" y="1281" font-size="18">Completed training in Figma, Adobe XD, Illustrator</text>
-<text x="90" y="1309" font-size="18">and front-end development. Practised wireframing,</text>
-<text x="90" y="1337" font-size="18">user flows, interface design, clickable prototyping,</text>
-<text x="90" y="1365" font-size="18">and responsive HTML, CSS, JavaScript and Bootstrap.</text>
-<text x="90" y="1420" font-size="20" font-weight="700">Photoshop &amp; Image Editing</text>
-<text x="90" y="1451" font-size="19" fill="#3478f6">OCCAC Tower, Acharya Vihar, Bhubaneswar  |  Internship  |  6 months</text>
-<text x="90" y="1485" font-size="18">Completed a six-month Photoshop internship involving</text>
-<text x="90" y="1513" font-size="18">image editing, retouching, colour correction and</text>
-<text x="90" y="1541" font-size="18">preparation of visual assets for digital use.</text>
-<text x="90" y="1620" font-size="25" font-weight="700" fill="#3478f6" letter-spacing="2">EDUCATION</text>
-<text x="90" y="1664" font-size="19" font-weight="700">B.Tech, Computer Science</text>
-<text x="90" y="1692" font-size="18">GITA Autonomous College, Bhubaneswar, Odisha  |  2025</text>
-<text x="90" y="1730" font-size="18" font-weight="700">Higher Secondary</text>
-<text x="90" y="1758" font-size="17">Samanta Chandra Sekhar Mahavidyalay, Puri  |  2019–2021  |  75%</text>
-<text x="90" y="1796" font-size="18" font-weight="700">Matriculation</text>
-<text x="90" y="1824" font-size="17">Saraswati Sishu Vidya Mandira, Ghoda Bazar, Puri  |  2019  |  70%</text>
-<text x="90" y="1880" font-size="18" font-weight="700" fill="#3478f6">LANGUAGES: Odia, Hindi, English  |  CAREER LEVEL: Fresher / Entry-level</text>
-<!-- right column -->
-<text x="735" y="650" font-size="25" font-weight="700" fill="#3478f6" letter-spacing="2">SELECTED PROJECTS</text>
-<text x="735" y="700" font-size="23" font-weight="700">Convico Redesign</text>
-<text x="735" y="731" font-size="18" fill="#3478f6">Android Storytelling App  |  Figma</text>
-<text x="735" y="770" font-size="19">Redesigned 96 Android screens for a Gen Z</text>
-<text x="735" y="799" font-size="19">storytelling app in Day and Night modes. Refined</text>
-<text x="735" y="828" font-size="19">the five-item navigation, content hierarchy, profile</text>
-<text x="735" y="857" font-size="19">visuals, reusable components and reader states;</text>
-<text x="735" y="886" font-size="19">connected 10 prototype flows and completed manual</text>
-<text x="735" y="915" font-size="19">interaction QA.</text>
-<text x="735" y="948" font-size="17" font-weight="700" fill="#526174">PROTOTYPE / DESIGN: Interactive prototype</text>
-<path d="M735 976H1310" stroke="#e0e6ef" stroke-width="2"/>
-<text x="735" y="1020" font-size="23" font-weight="700">WorkNexus</text>
-<text x="735" y="1051" font-size="18" fill="#3478f6">Local Home Services Marketplace  |  Figma, Google Forms</text>
-<text x="735" y="1090" font-size="19">Designed a two-sided customer-and-partner</text>
-<text x="735" y="1119" font-size="19">marketplace for Tier 2 and Tier 3 cities. Analysed</text>
-<text x="735" y="1148" font-size="19">50+ survey responses; 60% preferred cash payments.</text>
-<text x="735" y="1177" font-size="19">Created personas, journey maps, information</text>
-<text x="735" y="1206" font-size="19">architecture, booking flows and responsive screens</text>
-<text x="735" y="1235" font-size="19">focused on trust and price transparency.</text>
-<text x="735" y="1268" font-size="17" font-weight="700" fill="#526174">PROTOTYPE / DESIGN: Desktop wireframe | Android prototype</text>
-<path d="M735 1296H1310" stroke="#e0e6ef" stroke-width="2"/>
-<text x="735" y="1340" font-size="23" font-weight="700">FinSaathi</text>
-<text x="735" y="1371" font-size="18" fill="#3478f6">Personal Finance &amp; UPI App  |  Figma</text>
-<text x="735" y="1410" font-size="19">Designed 25 Android screens for students, freshers</text>
-<text x="735" y="1439" font-size="19">and young professionals, including onboarding,</text>
-<text x="735" y="1468" font-size="19">home dashboard, UPI activity and transaction history.</text>
-<text x="735" y="1497" font-size="19">Built reusable light/dark components and clear</text>
-<text x="735" y="1526" font-size="19">navigation for everyday finance tasks.</text>
-<text x="735" y="1559" font-size="17" font-weight="700" fill="#526174">PROTOTYPE / DESIGN: Mobile prototype</text>
-<path d="M735 1587H1310" stroke="#e0e6ef" stroke-width="2"/>
-<text x="735" y="1631" font-size="23" font-weight="700">AgriSathi</text>
-<text x="735" y="1662" font-size="18" fill="#3478f6">Smart Farming Companion  |  Figma</text>
-<text x="735" y="1701" font-size="19">Designed 25 Android screens for a farmer-focused</text>
-<text x="735" y="1730" font-size="19">companion, including language selection, farmer</text>
-<text x="735" y="1759" font-size="19">setup and a home dashboard. Organised farming</text>
-<text x="735" y="1788" font-size="19">information through reusable UI components and</text>
-<text x="735" y="1817" font-size="19">clear navigation.</text>
-<text x="735" y="1850" font-size="17" font-weight="700" fill="#526174">PROTOTYPE / DESIGN: Mobile prototype</text>
-</g>
-<rect x="0" y="1955" width="1400" height="25" fill="url(#accent)"/>
-</svg>
+<title id="title">Achyuta Sarana Mohanty — Entry-Level UI/UX Designer Resume</title><desc id="desc">One-page fresher resume with profile, design skills, AI-assisted workflow, projects, internships, education and languages.</desc>
+<defs><linearGradient id="accent" x1="0" x2="1"><stop stop-color="#3478f6"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs><rect width="1400" height="1980" fill="#f7f9fc"/><rect width="1400" height="20" fill="url(#accent)"/>
+<text x="90" y="105" font-size="55" font-weight="700" fill="#14243a" letter-spacing="1">ACHYUTA SARANA MOHANTY</text>
+<text x="92" y="153" font-size="25" font-weight="700" fill="#3478f6" letter-spacing="1">ENTRY-LEVEL UI/UX DESIGNER  |  PRODUCT &amp;amp; INTERFACE DESIGN</text>
+<text x="92" y="198" font-size="19" font-weight="400" fill="#4b5567">Puri, Odisha, India  |  +91 82609 12014  |  achyutasaranamohanty3355@gmail.com</text>
+<text x="92" y="231" font-size="17" font-weight="400" fill="#4b5567">LinkedIn: linkedin.com/in/achyuta-sarana-mohanty-3137ba239</text>
+<text x="92" y="260" font-size="17" font-weight="400" fill="#4b5567">Portfolio: bymekkamaru-portfolio.vercel.app</text>
+<path d="M90 290H1310" stroke="#cbd5e1" stroke-width="2"/>
+<text x="90" y="340" font-size="24" font-weight="700" fill="#3478f6" letter-spacing="2">PROFILE</text>
+<path d="M90 355H650" stroke="#d7dfeb" stroke-width="2"/>
+<text x="90" y="378" font-size="18" font-weight="400" fill="#273244">2025 B.Tech Computer Science graduate pursuing entry-level UI/UX and Product Design roles.</text>
+<text x="90" y="405" font-size="18" font-weight="400" fill="#273244">Hands-on project experience designing Android apps and a two-sided services marketplace,</text>
+<text x="90" y="432" font-size="18" font-weight="400" fill="#273244">with skills in UX research, information architecture, wireframing, interaction design and</text>
+<text x="90" y="459" font-size="18" font-weight="400" fill="#273244">high-fidelity prototyping.</text>
+<path d="M690 445V1875" stroke="#d6deea" stroke-width="2"/>
+<text x="90" y="500" font-size="24" font-weight="700" fill="#3478f6" letter-spacing="2">CORE SKILLS</text>
+<path d="M90 515H650" stroke="#d7dfeb" stroke-width="2"/>
+<text x="90" y="550" font-size="20" font-weight="700" fill="#172033">UX DESIGN</text>
+<text x="90" y="580" font-size="17" font-weight="400" fill="#273244">UX research, survey analysis, problem identification,</text>
+<text x="90" y="606" font-size="17" font-weight="400" fill="#273244">personas, journey mapping, information architecture,</text>
+<text x="90" y="632" font-size="17" font-weight="400" fill="#273244">user flows, wireframing, usability review and prototype QA.</text>
+<text x="90" y="690" font-size="20" font-weight="700" fill="#172033">UI &amp;amp; INTERACTION DESIGN</text>
+<text x="90" y="720" font-size="17" font-weight="400" fill="#273244">Android UI design, visual hierarchy, typography,</text>
+<text x="90" y="746" font-size="17" font-weight="400" fill="#273244">reusable components, design consistency, Day/Night</text>
+<text x="90" y="772" font-size="17" font-weight="400" fill="#273244">theming and high-fidelity prototyping.</text>
+<text x="90" y="830" font-size="20" font-weight="700" fill="#172033">DESIGN &amp;amp; AI TOOLS</text>
+<text x="90" y="860" font-size="17" font-weight="400" fill="#273244">Figma, FigJam, Adobe XD, Illustrator, Photoshop,</text>
+<text x="90" y="886" font-size="17" font-weight="400" fill="#273244">Perplexity (research), ChatGPT (ideation, design</text>
+<text x="90" y="912" font-size="17" font-weight="400" fill="#273244">exploration and critique), Canva (rough visual concepts).</text>
+<text x="90" y="970" font-size="20" font-weight="700" fill="#172033">FRONT-END</text>
+<text x="90" y="1000" font-size="17" font-weight="400" fill="#273244">HTML5, CSS3, JavaScript and Bootstrap.</text>
+<text x="90" y="1080" font-size="24" font-weight="700" fill="#3478f6" letter-spacing="2">INTERNSHIPS &amp;amp; TRAINING</text>
+<path d="M90 1095H650" stroke="#d7dfeb" stroke-width="2"/>
+<text x="90" y="1125" font-size="18" font-weight="700" fill="#172033">UI/UX Design &amp;amp; Front-End Development</text>
+<text x="90" y="1153" font-size="16" font-weight="700" fill="#3478f6">Arrow Multimedia  |  Course-cum-Internship  |  6 months</text>
+<text x="90" y="1184" font-size="16" font-weight="400" fill="#273244">Training in Figma, Adobe XD, Illustrator and front-end</text>
+<text x="90" y="1208" font-size="16" font-weight="400" fill="#273244">development; practised wireframing, user flows, interface</text>
+<text x="90" y="1232" font-size="16" font-weight="400" fill="#273244">design, clickable prototyping and responsive web layouts.</text>
+<text x="90" y="1290" font-size="18" font-weight="700" fill="#172033">Photoshop &amp;amp; Image Editing</text>
+<text x="90" y="1318" font-size="16" font-weight="700" fill="#3478f6">OCCAC Tower, Acharya Vihar  |  Internship  |  6 months</text>
+<text x="90" y="1348" font-size="16" font-weight="400" fill="#273244">Image editing, retouching, colour correction and</text>
+<text x="90" y="1372" font-size="16" font-weight="400" fill="#273244">preparation of visual assets for digital use.</text>
+<text x="90" y="1440" font-size="24" font-weight="700" fill="#3478f6" letter-spacing="2">EDUCATION</text>
+<path d="M90 1455H650" stroke="#d7dfeb" stroke-width="2"/>
+<text x="90" y="1480" font-size="18" font-weight="700" fill="#172033">B.Tech, Computer Science</text>
+<text x="90" y="1507" font-size="16" font-weight="400" fill="#172033">GITA Autonomous College, Bhubaneswar  |  2025</text>
+<text x="90" y="1550" font-size="18" font-weight="700" fill="#172033">Higher Secondary</text>
+<text x="90" y="1577" font-size="16" font-weight="400" fill="#172033">Samanta Chandra Sekhar Mahavidyalay, Puri</text>
+<text x="90" y="1603" font-size="16" font-weight="400" fill="#172033">2019–2021  |  75%</text>
+<text x="90" y="1648" font-size="18" font-weight="700" fill="#172033">Matriculation</text>
+<text x="90" y="1675" font-size="16" font-weight="400" fill="#172033">Saraswati Sishu Vidya Mandira, Ghoda Bazar, Puri</text>
+<text x="90" y="1701" font-size="16" font-weight="400" fill="#172033">2019  |  70%</text>
+<text x="90" y="1770" font-size="18" font-weight="700" fill="#3478f6">LANGUAGES</text>
+<text x="90" y="1800" font-size="17" font-weight="400" fill="#172033">Odia  |  Hindi  |  English</text>
+<text x="735" y="340" font-size="24" font-weight="700" fill="#3478f6" letter-spacing="2">SELECTED PROJECTS</text>
+<path d="M735 355H1310" stroke="#d7dfeb" stroke-width="2"/>
+<text x="735" y="395" font-size="23" font-weight="700" fill="#172033">Convico Redesign</text>
+<text x="735" y="426" font-size="17" font-weight="700" fill="#3478f6">Android Storytelling App  |  Figma</text>
+<text x="735" y="462" font-size="17" font-weight="400" fill="#273244">Redesigned 96 Android screens for a Gen Z storytelling</text>
+<text x="735" y="488" font-size="17" font-weight="400" fill="#273244">app across Day and Night modes. Refined five-item</text>
+<text x="735" y="514" font-size="17" font-weight="400" fill="#273244">navigation, content hierarchy, profile visuals, reusable</text>
+<text x="735" y="540" font-size="17" font-weight="400" fill="#273244">components and reader states; connected 10 prototype</text>
+<text x="735" y="566" font-size="17" font-weight="400" fill="#273244">flows and completed manual interaction QA.</text>
+<path d="M735 605H1310" stroke="#e0e6ef" stroke-width="2"/>
+<text x="735" y="650" font-size="23" font-weight="700" fill="#172033">WorkNexus</text>
+<text x="735" y="681" font-size="16" font-weight="700" fill="#3478f6">Local Home Services Marketplace  |  Figma, Google Forms</text>
+<text x="735" y="717" font-size="17" font-weight="400" fill="#273244">Designed a two-sided customer-and-partner marketplace</text>
+<text x="735" y="743" font-size="17" font-weight="400" fill="#273244">for Tier 2 and Tier 3 cities. Analysed 50+ survey responses;</text>
+<text x="735" y="769" font-size="17" font-weight="400" fill="#273244">60% preferred cash payments. Created personas, journey</text>
+<text x="735" y="795" font-size="17" font-weight="400" fill="#273244">maps, information architecture, booking flows and</text>
+<text x="735" y="821" font-size="17" font-weight="400" fill="#273244">responsive screens focused on trust and price transparency.</text>
+<path d="M735 860H1310" stroke="#e0e6ef" stroke-width="2"/>
+<text x="735" y="905" font-size="23" font-weight="700" fill="#172033">FinSaathi</text>
+<text x="735" y="936" font-size="17" font-weight="700" fill="#3478f6">Personal Finance &amp;amp; UPI App  |  Figma</text>
+<text x="735" y="972" font-size="17" font-weight="400" fill="#273244">Designed 25 Android screens for students, freshers and</text>
+<text x="735" y="998" font-size="17" font-weight="400" fill="#273244">young professionals, covering onboarding, home dashboard,</text>
+<text x="735" y="1024" font-size="17" font-weight="400" fill="#273244">UPI activity and transaction history. Built reusable</text>
+<text x="735" y="1050" font-size="17" font-weight="400" fill="#273244">light/dark components and clear navigation for everyday</text>
+<text x="735" y="1076" font-size="17" font-weight="400" fill="#273244">finance tasks.</text>
+<path d="M735 1115H1310" stroke="#e0e6ef" stroke-width="2"/>
+<text x="735" y="1160" font-size="23" font-weight="700" fill="#172033">AgriSathi</text>
+<text x="735" y="1191" font-size="17" font-weight="700" fill="#3478f6">Smart Farming Companion  |  Figma</text>
+<text x="735" y="1227" font-size="17" font-weight="400" fill="#273244">Designed 25 Android screens for a farmer-focused</text>
+<text x="735" y="1253" font-size="17" font-weight="400" fill="#273244">companion, including language selection, farmer setup and</text>
+<text x="735" y="1279" font-size="17" font-weight="400" fill="#273244">a home dashboard. Organised farming information with</text>
+<text x="735" y="1305" font-size="17" font-weight="400" fill="#273244">reusable UI components and clear navigation.</text>
+<text x="735" y="1390" font-size="22" font-weight="700" fill="#3478f6" letter-spacing="2">DESIGN PROCESS</text>
+<text x="735" y="1430" font-size="16" font-weight="400" fill="#273244">Research &amp; discovery → Perplexity for secondary research</text>
+<text x="735" y="1460" font-size="16" font-weight="400" fill="#273244">Ideation &amp; critique → ChatGPT for exploring and evaluating ideas</text>
+<text x="735" y="1490" font-size="16" font-weight="400" fill="#273244">Visual exploration → Canva for rough concepts and layouts</text>
+<text x="735" y="1520" font-size="16" font-weight="400" fill="#273244">Design execution → Figma for wireframes, UI and prototypes</text>
+<rect x="0" y="1955" width="1400" height="25" fill="url(#accent)"/></svg>
