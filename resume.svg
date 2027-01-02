@@ -9,10 +9,12 @@
 <path d="M90 290H1310" stroke="#cbd5e1" stroke-width="2"/>
 <text x="90" y="340" font-size="24" font-weight="700" fill="#3478f6" letter-spacing="2">PROFILE</text>
 <path d="M90 355H650" stroke="#d7dfeb" stroke-width="2"/>
-<text x="90" y="378" font-size="18" font-weight="400" fill="#273244">2025 B.Tech Computer Science graduate pursuing entry-level UI/UX and Product Design roles.</text>
-<text x="90" y="405" font-size="18" font-weight="400" fill="#273244">Hands-on project experience designing Android apps and a two-sided services marketplace,</text>
-<text x="90" y="432" font-size="18" font-weight="400" fill="#273244">with skills in UX research, information architecture, wireframing, interaction design and</text>
-<text x="90" y="459" font-size="18" font-weight="400" fill="#273244">high-fidelity prototyping.</text>
+<text x="90" y="378" font-size="16" font-weight="400" fill="#273244">2025 B.Tech Computer Science graduate pursuing</text>
+<text x="90" y="402" font-size="16" font-weight="400" fill="#273244">entry-level UI/UX and Product Design roles.</text>
+<text x="90" y="426" font-size="16" font-weight="400" fill="#273244">Designed Android apps and a two-sided services</text>
+<text x="90" y="450" font-size="16" font-weight="400" fill="#273244">marketplace; skilled in UX research, information</text>
+<text x="90" y="474" font-size="16" font-weight="400" fill="#273244">architecture, wireframing, interaction design and</text>
+<text x="90" y="498" font-size="16" font-weight="400" fill="#273244">high-fidelity prototyping.</text>
 <path d="M690 445V1875" stroke="#d6deea" stroke-width="2"/>
 <text x="90" y="500" font-size="24" font-weight="700" fill="#3478f6" letter-spacing="2">CORE SKILLS</text>
 <path d="M90 515H650" stroke="#d7dfeb" stroke-width="2"/>
